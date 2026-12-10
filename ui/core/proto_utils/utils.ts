@@ -1069,11 +1069,13 @@ export const specToClass: Record<Spec, Class> = {
 const druidRaces = [
 	Race.RaceTauren,
 	Race.RaceNightElf,
+	Race.RaceTroll,
 ];
 const hunterRaces = [
 	Race.RaceBloodElf,
 	Race.RaceDraenei,
 	Race.RaceDwarf,
+	Race.RaceGnome,
 	Race.RaceNightElf,
 	Race.RaceOrc,
 	Race.RaceTauren,
@@ -1092,12 +1094,14 @@ const paladinRaces = [
 	Race.RaceDraenei,
 	Race.RaceDwarf,
 	Race.RaceHuman,
+	Race.RaceUndead,
 ];
 const priestRaces = [
 	Race.RaceTroll,
 	Race.RaceBloodElf,
 	Race.RaceDraenei,
 	Race.RaceDwarf,
+	Race.RaceGnome,
 	Race.RaceHuman,
 	Race.RaceNightElf,
 	Race.RaceUndead,
@@ -1115,6 +1119,7 @@ const rogueRaces = [
 const shamanRaces = [
 	Race.RaceOrc,
 	Race.RaceDraenei,
+	Race.RaceDwarf,
 	Race.RaceTauren,
 	Race.RaceTroll,
 ];
@@ -1126,6 +1131,7 @@ const warlockRaces = [
 	Race.RaceUndead,
 ];
 const warriorRaces = [
+	Race.RaceBloodElf,
 	Race.RaceDraenei,
 	Race.RaceDwarf,
 	Race.RaceGnome,

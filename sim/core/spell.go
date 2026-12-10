@@ -90,6 +90,9 @@ type Spell struct {
 
 	castTimeFn func(spell *Spell) time.Duration // allows to override CastTime()
 
+	// the cast config's IgnoreHaste (as the cast function applies it), read by X56LockIfCastNow only
+	X56IgnoreHaste bool
+
 	// Performs a cast of this spell.
 	castFn CastSuccessFunc
 
@@ -163,6 +166,13 @@ func (unit *Unit) RegisterSpell(config SpellConfig) *Spell {
 		config.DamageMultiplierAdditive = 1
 	} else if config.DamageMultiplierAdditive != 0 && config.DamageMultiplier == 0 {
 		config.DamageMultiplier = 1
+	}
+	// SPELL_DMG_MULT (station switch): multiplies DamageMultiplier of the listed player spells, direct and periodic
+	if X37SpellDmgMult != nil && unit.Type == PlayerUnit && config.DamageMultiplier != 0 {
+		if f, ok := X37SpellDmgMult[config.ActionID.SpellID]; ok {
+			config.DamageMultiplier *= f
+			X37MarkUsed(fmt.Sprintf("SPELL_DMG_MULT spell %d", config.ActionID.SpellID))
+		}
 	}
 
 	if (config.DamageMultiplier != 0 || config.ThreatMultiplier != 0) && config.ProcMask == ProcMaskUnknown {
@@ -269,6 +279,7 @@ func (unit *Unit) RegisterSpell(config SpellConfig) *Spell {
 	if spell.DefaultCast.GCD == 0 && spell.DefaultCast.CastTime == 0 {
 		config.Cast.IgnoreHaste = true
 	}
+	spell.X56IgnoreHaste = config.Cast.IgnoreHaste
 
 	if spell.DefaultCast == emptyCast {
 		if config.ExtraCastCondition == nil && config.Cast.CD.Timer == nil && config.Cast.SharedCD.Timer == nil {
@@ -488,6 +499,11 @@ func (spell *Spell) CanCast(sim *Simulation, target *Unit) bool {
 		return false
 	}
 
+	// MOVE_WINDOWS (station switch): a player casts nothing with a cast time in or into a movement window
+	if X49MoveSet && spell.Unit.Type == PlayerUnit && X49MoveBlocks(sim.CurrentTime, spell.CastTime()) {
+		return false
+	}
+
 	if !BothTimersReady(spell.CD.Timer, spell.SharedCD.Timer, sim) {
 		//if sim.Log != nil {
 		//	sim.Log("Cant cast because of CDs")
@@ -572,6 +588,22 @@ func (spell *Spell) EffectiveCastTime() time.Duration {
 	// TODO: this is wrong for spells like shadowfury, that have a GCD of less than 1s
 	return max(spell.Unit.SpellGCD(),
 		spell.Unit.ApplyCastSpeedForSpell(spell.DefaultCast.EffectiveTime(), spell))
+}
+
+// X56LockIfCastNow: how long a cast of this spell started now keeps its caster from the next rotation decision, as
+// makeCastFunc and Cast.EffectiveTime (cast.go) fix it at the cast's start: the GCD (hasted unless the cast ignores
+// haste; at least GCDMin when not 0) or the cast time (DefaultCast.CastTime with the unit's cast speed and the spell's
+// CastTimeMultiplier), the longer. Read by the Fire Elemental's expiry guard (sim/shaman/whitemane_waits.go) only.
+func (spell *Spell) X56LockIfCastNow() time.Duration {
+	gcd, ct := spell.DefaultCast.GCD, spell.DefaultCast.CastTime
+	if !spell.X56IgnoreHaste {
+		gcd = spell.Unit.ApplyCastSpeed(gcd)
+		ct = spell.Unit.ApplyCastSpeedForSpell(ct, spell)
+	}
+	if gcd != 0 {
+		gcd = max(GCDMin, gcd)
+	}
+	return max(gcd, ct, 0)
 }
 
 // Time until the cast is finished (ignoring GCD)

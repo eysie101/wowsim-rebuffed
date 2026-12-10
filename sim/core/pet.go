@@ -82,6 +82,11 @@ func NewPet(name string, owner *Character, baseStats stats.Stats, statInheritanc
 	pet.AddStats(baseStats)
 	pet.addUniversalStatDependencies()
 	pet.PseudoStats.InFrontOfTarget = owner.PseudoStats.InFrontOfTarget
+	// PET_DMG_MULT (station switch): <pet name prefix>=<factor>, applied once here at construction instead of in
+	// Enable (Enable runs per summon and would compound)
+	if X37PetDmgMult != nil {
+		x37ApplyPetDmgMult(&pet, name)
+	}
 
 	return pet
 }

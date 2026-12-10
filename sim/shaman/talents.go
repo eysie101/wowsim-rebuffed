@@ -10,7 +10,8 @@ import (
 
 func (shaman *Shaman) ApplyTalents() {
 	// We are going to treat this like a snapshot if you have the glyph.
-	if shaman.HasMajorGlyph(proto.ShamanMajorGlyph_GlyphOfTotemOfWrath) && shaman.Talents.TotemOfWrath {
+	// station mode: without the talent requirement unless TOW_GLYPH_TALENT=1, as the command-line sim had it
+	if shaman.HasMajorGlyph(proto.ShamanMajorGlyph_GlyphOfTotemOfWrath) && (shaman.Talents.TotemOfWrath || core.StationMode && !core.X50ToWGlyphTalent) {
 		shaman.AddStat(stats.SpellPower, 280*0.3)
 	}
 
@@ -36,7 +37,11 @@ func (shaman *Shaman) ApplyTalents() {
 		shaman.MultiplyStat(stats.Intellect, 1.0+0.02*float64(shaman.Talents.AncestralKnowledge))
 	}
 	if shaman.Talents.MentalQuickness > 0 {
-		shaman.AddStatDependency(stats.AttackPower, stats.SpellPower, 0.1*float64(shaman.Talents.MentalQuickness))
+		mqShare := 0.1 * float64(shaman.Talents.MentalQuickness)
+		if core.X37MQShareSet { // MQ_SHARE (station switch): the total AP -> SP share
+			mqShare = core.X37MQShare
+		}
+		shaman.AddStatDependency(stats.AttackPower, stats.SpellPower, mqShare)
 	}
 	if shaman.Talents.MentalDexterity > 0 {
 		shaman.AddStatDependency(stats.Intellect, stats.AttackPower, []float64{0, 0.33, 0.66, 1}[shaman.Talents.MentalDexterity])
@@ -149,7 +154,15 @@ func (shaman *Shaman) applyElementalDevastation() {
 	}
 
 	critBonus := 3.0 * float64(shaman.Talents.ElementalDevastation) * core.CritRatingPerCritChance
-	procAura := shaman.NewTemporaryStatsAura("Elemental Devastation Proc", core.ActionID{SpellID: 30160}, stats.Stats{stats.MeleeCrit: critBonus}, time.Second*10)
+	procStats := stats.Stats{stats.MeleeCrit: critBonus}
+	if core.X43EDSpellCrit { // ED_SPELL_CRIT (station switch): the proc raises spell crit too
+		procStats[stats.SpellCrit] = critBonus
+	}
+	procAura := shaman.NewTemporaryStatsAura("Elemental Devastation Proc", core.ActionID{SpellID: 30160}, procStats, time.Second*10)
+	edMask := core.ProcMaskSpellDamage
+	if core.X37EDMaskSet { // ED_MASK (station switch): which crits trigger Elemental Devastation
+		edMask = core.X37EDMask
+	}
 
 	shaman.RegisterAura(core.Aura{
 		Label:    "Elemental Devastation",
@@ -158,7 +171,7 @@ func (shaman *Shaman) applyElementalDevastation() {
 			aura.Activate(sim)
 		},
 		OnSpellHitDealt: func(aura *core.Aura, sim *core.Simulation, spell *core.Spell, result *core.SpellResult) {
-			if !spell.ProcMask.Matches(core.ProcMaskSpellDamage) {
+			if !spell.ProcMask.Matches(edMask) {
 				return
 			}
 			if !result.Outcome.Matches(core.OutcomeCrit) {
@@ -334,7 +347,7 @@ func (shaman *Shaman) applyFlurry() {
 	procAura := shaman.RegisterAura(core.Aura{
 		Label:     "Flurry Proc",
 		ActionID:  core.ActionID{SpellID: 16280},
-		Duration:  time.Second * 15,
+		Duration:  core.X37FlurryDuration, // 15 s; FLURRY_DURATION (station switch), unset in station mode: never expires
 		MaxStacks: 3,
 		OnGain: func(aura *core.Aura, sim *core.Simulation) {
 			shaman.MultiplyMeleeSpeed(sim, bonus)
@@ -429,8 +442,11 @@ func (shaman *Shaman) applyMaelstromWeapon() {
 		},
 	})
 
-	ppmm := shaman.AutoAttacks.NewPPMManager(core.TernaryFloat64(shaman.HasSetBonus(ItemSetWorldbreakerBattlegear, 4), 2.4, 2.0)*
-		float64(shaman.Talents.MaelstromWeapon), core.ProcMaskMelee)
+	mwPPM := core.TernaryFloat64(shaman.HasSetBonus(ItemSetWorldbreakerBattlegear, 4), 2.4, 2.0) * float64(shaman.Talents.MaelstromWeapon)
+	if core.X37MWPPMSet { // MW_PPM (station switch): the total Maelstrom Weapon PPM
+		mwPPM = core.X37MWPPM
+	}
+	ppmm := shaman.AutoAttacks.NewPPMManager(mwPPM, core.ProcMaskMelee)
 	// This aura is hidden, just applies stacks of the proc aura.
 	shaman.RegisterAura(core.Aura{
 		Label:    "MaelstromWeapon",

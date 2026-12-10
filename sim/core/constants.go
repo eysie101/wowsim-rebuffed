@@ -6,7 +6,9 @@ import (
 
 const CharacterLevel = 80
 
-const GCDMin = time.Second * 1
+// GCDMin is the hasted-GCD floor; a variable so the station switch GCD_MIN can set it (x37_switches.go).
+var GCDMin = time.Second * 1
+
 const GCDDefault = time.Millisecond * 1500
 
 const DefaultAttackPowerPerDPS = 14.0

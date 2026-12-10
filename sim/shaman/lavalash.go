@@ -11,6 +11,8 @@ import (
 // Totem IDs
 const (
 	VentureCoFlameSlicer                      = 38367
+	SavageGladiatorsTotemOfIndomitability     = 42593
+	HatefulGladiatorsTotemOfIndomitability    = 42606
 	DeadlyGladiatorsTotemOfIndomitability     = 42607
 	FuriousGladiatorsTotemOfIndomitability    = 42608
 	RelentlessGladiatorsTotemOfIndomitability = 42609
@@ -34,6 +36,12 @@ func (shaman *Shaman) registerLavaLashSpell() {
 
 	var indomitabilityAura *core.Aura
 	switch shaman.Ranged().ID {
+	// Client data (item cache, Spell.dbc): 42593 equip 60543 -> 60544 Savage Aggression 94 attack power for 6 s, 42606
+	// equip 60546 -> 60547 Hateful Aggression 106 for 6 s; both records equal Deadly's 60548 / 60549 except the values.
+	case SavageGladiatorsTotemOfIndomitability:
+		indomitabilityAura = shaman.NewTemporaryStatsAura("Savage Aggression", core.ActionID{SpellID: 60544}, stats.Stats{stats.AttackPower: 94}, time.Second*6)
+	case HatefulGladiatorsTotemOfIndomitability:
+		indomitabilityAura = shaman.NewTemporaryStatsAura("Hateful Aggression", core.ActionID{SpellID: 60547}, stats.Stats{stats.AttackPower: 106}, time.Second*6)
 	case DeadlyGladiatorsTotemOfIndomitability:
 		indomitabilityAura = shaman.NewTemporaryStatsAura("Deadly Aggression", core.ActionID{SpellID: 60549}, stats.Stats{stats.AttackPower: 120}, time.Second*10)
 	case FuriousGladiatorsTotemOfIndomitability:

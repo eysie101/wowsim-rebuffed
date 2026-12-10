@@ -319,7 +319,8 @@ type MeleeHasteBuffOnlyPet interface {
 func applyPetBuffEffects(petAgent PetAgent, raidBuffs *proto.RaidBuffs, partyBuffs *proto.PartyBuffs, individualBuffs *proto.IndividualBuffs) {
 	// Summoned pets, like Mage Water Elemental, aren't around to receive raid buffs.
 	if pet := petAgent.GetPet(); pet.IsGuardian() {
-		if partyBuffs.HeroicPresence {
+		// station mode: guardians get no Heroic Presence; the Fire Elemental's own rule is in the shaman package
+		if partyBuffs.HeroicPresence && !StationMode {
 			pet.AddStats(heroicPresenceStats)
 			inheritance := pet.statInheritance
 			pet.statInheritance = func(ownerStats stats.Stats) stats.Stats {
@@ -329,7 +330,9 @@ func applyPetBuffEffects(petAgent PetAgent, raidBuffs *proto.RaidBuffs, partyBuf
 		return
 	}
 	if _, ok := petAgent.(MeleeHasteBuffOnlyPet); ok {
-		applyMeleeHasteBuff(petAgent.GetCharacter(), raidBuffs)
+		if !stationWolfHaste(petAgent.GetPet(), raidBuffs) {
+			applyMeleeHasteBuff(petAgent.GetCharacter(), raidBuffs)
+		}
 		return
 	}
 

@@ -12,7 +12,7 @@ import (
 
 func TestWhitemaneSundialTriggers(t *testing.T) {
 	const player = "] [Enha (#1)] "
-	const fights = 10
+	const fights = 30 // enough Lightning Shield orbs among the triggers for every seed set
 	triggers := map[string]int{}
 	procs, flametongues := 0, 0
 	for seed := int64(1); seed <= fights; seed++ {

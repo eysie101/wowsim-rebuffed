@@ -44,6 +44,10 @@ type ProcTrigger struct {
 }
 
 func ApplyProcTriggerCallback(unit *Unit, aura *Aura, config ProcTrigger) {
+	// PROC_OVERRIDE (station switch): chance / icd / maskadd of the trigger with this item id; x37_switches.go
+	if X37ProcOverrides != nil {
+		x37ApplyProcOverride(&config)
+	}
 	var icd Cooldown
 	if config.ICD != 0 {
 		icd = Cooldown{
@@ -189,10 +193,19 @@ func (character *Character) NewTemporaryStatsAura(auraLabel string, actionID Act
 }
 
 func (character *Character) ScaleItemEffect(value float64) float64 {
-	if character.itemEffectScale == 0 || character.itemEffectScale == 1 {
+	return scaleItemEffect(value, character.itemEffectScale)
+}
+
+// ScaleEffect is ScaleItemEffect for code that reads an equipped item outside its item effect (relics in class code).
+func (item *Item) ScaleEffect(value float64) float64 {
+	return scaleItemEffect(value, item.EffectScale)
+}
+
+func scaleItemEffect(value float64, scale float64) float64 {
+	if scale == 0 || scale == 1 {
 		return value
 	}
-	return math.Round(value * character.itemEffectScale)
+	return math.Round(value * scale)
 }
 
 func (character *Character) ScaleItemEffectStats(s stats.Stats) stats.Stats {
@@ -245,7 +258,9 @@ func (character *Character) NewTemporaryStatsAuraWrapped(auraLabel string, actio
 		modConfig(&config)
 	}
 
-	return character.GetOrRegisterAura(config)
+	aura := character.GetOrRegisterAura(config)
+	aura.TempStatBonus = buffs // read by the Fire Elemental's expiry guard only
+	return aura
 }
 
 func ApplyFixedUptimeAura(aura *Aura, uptime float64, tickLength time.Duration, startTime time.Duration) {

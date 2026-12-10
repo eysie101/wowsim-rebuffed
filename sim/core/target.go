@@ -206,6 +206,12 @@ type AttackTable struct {
 	NatureDamageTakenMultiplier  float64
 	HauntSEDamageTakenMultiplier float64
 	HealingDealtMultiplier       float64
+
+	// FE_HIT / FE_SPELL_MISS (station switches): set only on the Greater Fire Elemental's tables against an enemy;
+	// zero values = the default mechanics
+	x37FEHit                       bool
+	x37FEMeleeCrit, x37FESpellCrit float64
+	x37ExtraSpellMiss              float64
 }
 
 func NewAttackTable(attacker *Unit, defender *Unit) *AttackTable {
@@ -230,8 +236,26 @@ func NewAttackTable(attacker *Unit, defender *Unit) *AttackTable {
 		table.BaseGlanceChance = UnitLevelFloat64(defender.Level, 0.06, 0.12, 0.18, 0.24)
 
 		table.GlanceMultiplier = UnitLevelFloat64(defender.Level, 0.95, 0.95, 0.85, 0.75)
+		// GLANCE_WHITEMANE=1 (station switch): 0.70 against a +3 target (combat log: glance / plain hit 0.692 +- 0.009)
+		if GlanceWhitemane && defender.Level >= 83 {
+			table.GlanceMultiplier = 0.70
+		}
 		table.MeleeCritSuppression = UnitLevelFloat64(defender.Level, 0, 0.01, 0.02, 0.048)
 		table.SpellCritSuppression = UnitLevelFloat64(defender.Level, 0, 0, 0.003, 0.021)
+		// GLANCE_CHANCE (station switch): replaces the level-83 glance chance for a player attacker
+		if X37GlanceChanceSet && attacker.Type == PlayerUnit && defender.Level >= 83 {
+			table.BaseGlanceChance = X37GlanceChance
+		}
+		// FE_HIT / FE_SPELL_MISS (station switches): the Greater Fire Elemental's final melee crit, glance and spell crit
+		// chances, and an extra miss chance on its spells
+		if (X37FEHitSet || X37FESpellMissSet) && x37IsFireElemental(attacker) {
+			if X37FEHitSet {
+				table.x37FEHit = true
+				table.x37FEMeleeCrit, table.BaseGlanceChance, table.x37FESpellCrit = X37FEHit[0], X37FEHit[1], X37FEHit[2]
+			}
+			table.x37ExtraSpellMiss = X37FESpellMiss
+			X37MarkUsed("FE switches")
+		}
 	} else {
 		// Assumes defender (the Player) is level 80.
 		table.BaseSpellMissChance = 0.05

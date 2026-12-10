@@ -141,6 +141,8 @@ type Shaman struct {
 	EarthShield            *core.Spell
 
 	waterShieldManaMetrics *core.ResourceMetrics
+
+	x37URProcOn bool // UR_PROC (station switch): set by AddRaidBuffs
 }
 
 // Implemented by each Shaman spec.
@@ -204,7 +206,15 @@ func (shaman *Shaman) AddRaidBuffs(raidBuffs *proto.RaidBuffs) {
 	}
 
 	if shaman.Talents.UnleashedRage > 0 {
-		raidBuffs.UnleashedRage = true
+		if core.X37URProc {
+			// UR_PROC=1 (station switch): Unleashed Rage is a 10 s +10 % AP aura refreshed by own melee crits, not a
+			// permanent raid buff. The permanent flag is cleared; the proc acts only when no other 10 % AP aura
+			// (Trueshot Aura, Abomination's Might) is up, as those do not stack (x37_switches.go)
+			raidBuffs.UnleashedRage = false
+			shaman.x37URProcOn = !(raidBuffs.TrueshotAura || raidBuffs.AbominationsMight)
+		} else {
+			raidBuffs.UnleashedRage = true
+		}
 	}
 
 	if shaman.Talents.ElementalOath > 0 {
@@ -245,7 +255,11 @@ func (shaman *Shaman) Initialize() {
 	shaman.registerCallOfTheElements()
 
 	shaman.registerBloodlustCD()
+	if core.StationMode {
+		shaman.registerWhitemaneWaits() // whitemane_waits.go: cooldown waits of the command-line sim
+	}
 	shaman.registerLavaSurge()
+	shaman.registerX37() // UR_PROC, CAST_SWING_RESET: x37_switches.go, nothing registered while they are off
 
 	shaman.NewTemporaryStatsAura("DC Pre-Pull SP Proc", core.ActionID{SpellID: 60494}, stats.Stats{stats.SpellPower: 765}, time.Second*10)
 }
@@ -280,8 +294,11 @@ func (shaman *Shaman) RegisterHealingSpells() {
 }
 
 func (shaman *Shaman) Reset(sim *core.Simulation) {
-	for i := range shaman.TotemExpirations {
-		shaman.TotemExpirations[i] = sim.Environment.PrepullStartTime()
+	// station mode keeps the command-line behaviour: the totem expirations carry over from the previous iteration
+	if !core.StationMode {
+		for i := range shaman.TotemExpirations {
+			shaman.TotemExpirations[i] = sim.Environment.PrepullStartTime()
+		}
 	}
 	if shaman.Totems.Fire == proto.FireTotem_TotemOfWrath {
 		shaman.applyToWDebuff(sim)

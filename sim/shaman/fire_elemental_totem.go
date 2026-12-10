@@ -30,8 +30,10 @@ func (shaman *Shaman) registerFireElementalTotem() {
 		},
 		Cast: core.CastConfig{
 			DefaultCast: core.Cast{
-				GCD: core.GCDDefault,
+				GCD: core.TernaryDuration(core.X37FETotemGCDSet, core.X37FETotemGCD, core.GCDDefault),
 			},
+			// FE_TOTEM_GCD=<s> unhasted, <s>h hasted (station switch); unset = 1.5 s hasted
+			IgnoreHaste: core.X37FETotemGCDSet && !core.X37FETotemGCDHasted,
 			CD: core.Cooldown{
 				Timer:    shaman.NewTimer(),
 				Duration: time.Minute * time.Duration(core.TernaryFloat64(shaman.HasMajorGlyph(proto.ShamanMajorGlyph_GlyphOfFireElementalTotem), 5, 10)),

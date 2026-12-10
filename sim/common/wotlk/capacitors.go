@@ -319,13 +319,13 @@ func init() {
 		})
 
 		core.MakeProcTriggerAura(&character.Unit, core.ProcTrigger{
-			Name:       name + " Trigger",
-			Callback:   core.CallbackOnSpellHitDealt,
-			ProcMask:   core.ProcMaskMeleeOrProc,
-			Outcome:    core.OutcomeLanded,
-			ActionID:   core.ActionID{ItemID: itemID},
-			ProcChance: 0.2,
-			ICD:        time.Second / 2,
+			Name:     name + " Trigger",
+			Callback: core.CallbackOnSpellHitDealt,
+			ProcMask: core.ProcMaskMeleeOrProc,
+			Outcome:  core.OutcomeLanded,
+			ActionID: core.ActionID{ItemID: itemID},
+			PPM:      2.5,
+			ICD:      time.Second / 2,
 			Handler: func(sim *core.Simulation, spell *core.Spell, result *core.SpellResult) {
 				if spell == mhSpell || spell == ohSpell { // can't proc itself
 					return

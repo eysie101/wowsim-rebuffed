@@ -60,8 +60,8 @@ dps_results: {
 dps_results: {
  key: "TestBloodTank-AllItems-ArmataStrigoi-130031"
  value: {
-  dps: 2471.48358
-  tps: 7447.03596
+  dps: 2467.20529
+  tps: 7417.92695
  }
 }
 dps_results: {

@@ -476,6 +476,16 @@ func registerPotionCD(agent Agent, consumes *proto.Consumes) {
 	}
 	if defaultMCD.Spell != nil {
 		defaultMCD.Spell.Flags |= SpellFlagCombatPotion
+		// COMBAT_POTION (station switch): unset = the default path below
+		switch X51CombatPotionMode {
+		case "none":
+			return
+		case "at":
+			at := X51CombatPotionAt
+			defaultMCD.ShouldActivate = func(sim *Simulation, _ *Character) bool { return sim.CurrentTime >= at }
+		case "proc":
+			defaultMCD.ShouldActivate = func(_ *Simulation, c *Character) bool { return X51TrinketProcActive(c) }
+		}
 		character.AddMajorCooldown(defaultMCD)
 	}
 }
@@ -864,6 +874,10 @@ func registerConjuredCD(agent Agent, consumes *proto.Consumes) {
 				}
 			},
 			OnSpellHitDealt: func(aura *Aura, sim *Simulation, spell *Spell, result *SpellResult) {
+				if StationMode {
+					stationFlameCapProc(flameCapProc, sim, spell, result)
+					return
+				}
 				if result.Landed() && spell.ProcMask.Matches(ProcMaskWhiteHit) && !spell.ProcMask.Matches(ProcMaskMeleeOrRangedSpecial) && !spell.Flags.Matches(SpellFlagTriggered) {
 					flameCapProc.Cast(sim, result.Target)
 				}

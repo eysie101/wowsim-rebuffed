@@ -165,6 +165,11 @@ func (spell *Spell) makeCastFunc(config CastConfig) CastSuccessFunc {
 				spell.Unit.newHardcastAction(sim)
 			}
 
+			// CAST_SWING_RESET (station switch): hook set only by the shaman when the switch is on
+			if spell.Unit.X37HardcastStart != nil {
+				spell.Unit.X37HardcastStart(sim, spell)
+			}
+
 			return true
 		}
 

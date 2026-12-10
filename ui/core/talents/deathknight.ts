@@ -148,6 +148,11 @@ export const deathknightGlyphsConfig: GlyphsConfig = {
 		},
 	},
 	minorGlyphs: {
+		[DeathknightMinorGlyph.GlyphOfArmyOfTheDead]: {
+			name: 'Glyph of Army of the Dead',
+			description: 'Your Army of the Dead ghouls no longer taunt their targets.',
+			iconUrl: 'https://wow.zamimg.com/images/wow/icons/large/spell_deathknight_armyofthedead.jpg',
+		},
 		[DeathknightMinorGlyph.GlyphOfBloodTap]: {
 			name: 'Glyph of Blood Tap',
 			description: 'Your Blood Tap no longer causes damage to you.',

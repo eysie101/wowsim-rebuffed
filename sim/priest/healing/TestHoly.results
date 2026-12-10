@@ -299,7 +299,7 @@ dps_results: {
  key: "TestHoly-AllItems-ForethoughtTalisman-40258"
  value: {
   tps: 33.51171
-  hps: 4840.71194
+  hps: 4836.98444
  }
 }
 dps_results: {
@@ -698,7 +698,7 @@ dps_results: {
  key: "TestHoly-AllItems-TalismanofTrollDivinity-37734"
  value: {
   tps: 33.63202
-  hps: 4726.39807
+  hps: 4783.1168
  }
 }
 dps_results: {

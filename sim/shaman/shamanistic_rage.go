@@ -52,7 +52,7 @@ func (shaman *Shaman) registerShamanisticRageCD() {
 			DefaultCast: core.Cast{
 				GCD: core.GCDDefault,
 			},
-			IgnoreHaste: true,
+			IgnoreHaste: !core.X37SRGCDHasted, // SR_GCD_HASTED=1 (station switch): hasted down to the GCD floor
 			CD: core.Cooldown{
 				Timer:    shaman.NewTimer(),
 				Duration: time.Minute * 1,

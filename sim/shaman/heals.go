@@ -317,7 +317,7 @@ func (shaman *Shaman) registerChainHealSpell() {
 	bonusHeal := 0 +
 		core.TernaryFloat64(shaman.Ranged().ID == 28523, 87, 0) +
 		core.TernaryFloat64(shaman.Ranged().ID == 38368, 102, 0) +
-		core.TernaryFloat64(shaman.Ranged().ID == 45114, 243, 0)
+		core.TernaryFloat64(shaman.Ranged().ID == 45114, shaman.Ranged().ScaleEffect(243), 0)
 
 	manaDiscount := 0 +
 		core.TernaryFloat64(shaman.Ranged().ID == 40709, 78, 0)

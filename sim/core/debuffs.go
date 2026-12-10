@@ -9,6 +9,10 @@ import (
 )
 
 func applyDebuffEffects(target *Unit, targetIdx int, debuffs *proto.Debuffs, raid *proto.Raid) {
+	// station mode: every raid debuff is on every target, as the command-line sim had it
+	if StationMode {
+		targetIdx = 0
+	}
 	if debuffs.Misery && targetIdx == 0 {
 		MakePermanent(MiseryAura(target, 3))
 	}
@@ -216,7 +220,8 @@ func JudgementOfWisdomAura(target *Unit) *Aura {
 				return // Phantom spells (Romulo's, Lightning Capacitor, etc.) don't proc JoW.
 			}
 
-			if spell.Flags.Matches(SpellFlagTriggered) {
+			// station mode: no spell counts as triggered (the command-line sim had no such flag)
+			if !StationMode && spell.Flags.Matches(SpellFlagTriggered) {
 				return
 			}
 

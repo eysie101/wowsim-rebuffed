@@ -281,7 +281,7 @@ func (dk *Deathknight) sigilOfTheDarkRiderBonus() float64 {
 }
 
 func (dk *Deathknight) sigilOfAwarenessBonus() float64 {
-	return core.TernaryFloat64(dk.Ranged().ID == 40207, 420, 0)
+	return core.TernaryFloat64(dk.Ranged().ID == 40207, dk.Ranged().ScaleEffect(420), 0)
 }
 
 func (dk *Deathknight) sigilOfTheFrozenConscienceBonus() float64 {
@@ -297,11 +297,13 @@ func (dk *Deathknight) sigilOfArthriticBindingBonus() float64 {
 }
 
 func (dk *Deathknight) sigilOfTheVengefulHeartDeathCoil() float64 {
-	return core.TernaryFloat64(dk.Ranged().ID == 45254, 380, 0)
+	return core.TernaryFloat64(dk.Ranged().ID == 45254, dk.Ranged().ScaleEffect(380), 0)
 }
 
 func (dk *Deathknight) sigilOfTheVengefulHeartFrostStrike() float64 {
-	return core.TernaryFloat64(dk.Ranged().ID == 45254, 205, 0) // (1 / 0.55) * 113
+	// (1 / 0.55) * 113. Not scaled: the upgraded copy's spell 9250010 keeps the 205-point modifier; only its tooltip
+	// number (113 -> 120) changes, and which of the two the server applies is not measured yet.
+	return core.TernaryFloat64(dk.Ranged().ID == 45254, 205, 0)
 }
 
 func addEnchantEffect(id int32, effect func(core.Agent)) {

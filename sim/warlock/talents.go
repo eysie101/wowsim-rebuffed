@@ -184,23 +184,21 @@ func (warlock *Warlock) setupDecimation() {
 		},
 	})
 
-	decimation := warlock.RegisterAura(core.Aura{
-		Label:    "Decimation Talent Hidden Aura",
-		Duration: core.NeverExpires,
+	// Whitemane 2026-11-18: Decimation procs on the hit that takes the target below 35 % health. In a health-based
+	// fight the sim enters its 35 % phase only at the next time step, so the hit's own damage (already counted in
+	// DamageTaken here) is checked against the same line the phase uses.
+	core.MakePermanent(warlock.RegisterAura(core.Aura{
+		Label: "Decimation Talent Hidden Aura",
 		OnSpellHitDealt: func(aura *core.Aura, sim *core.Simulation, spell *core.Spell, result *core.SpellResult) {
-			if result.Landed() && (spell == warlock.ShadowBolt || spell == warlock.Incinerate || spell == warlock.SoulFire) {
+			if !result.Landed() || (spell != warlock.ShadowBolt && spell != warlock.Incinerate && spell != warlock.SoulFire) {
+				return
+			}
+			if sim.IsExecutePhase35() ||
+				(sim.Encounter.EndFightAtHealth > 0 && sim.Encounter.DamageTaken >= 0.65*sim.Encounter.EndFightAtHealth) {
 				warlock.DecimationAura.Activate(sim)
 			}
 		},
-	})
-
-	warlock.RegisterResetEffect(func(sim *core.Simulation) {
-		sim.RegisterExecutePhaseCallback(func(sim *core.Simulation, isExecute int32) {
-			if isExecute == 35 {
-				decimation.Activate(sim)
-			}
-		})
-	})
+	}))
 }
 
 func (warlock *Warlock) setupPyroclasm() {

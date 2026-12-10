@@ -160,6 +160,20 @@ func (dot *Dot) ApplyOrReset(sim *Simulation) {
 	sim.AddPendingAction(dot.tickAction)
 }
 
+// DelayFirstTick moves the first tick of a just applied dot to at after now; later ticks follow at the tick period.
+// The aura's duration stays. (Station switch SEARING_FIRST, Searing Totem's first attack.)
+func (dot *Dot) DelayFirstTick(sim *Simulation, at time.Duration) {
+	oldTickAction := dot.tickAction
+	dot.tickAction = nil      // prevent tickAction.CleanUp() from adding an extra tick
+	oldTickAction.Cancel(sim) // remove old PA ticker
+
+	periodicOptions := dot.basePeriodicOptions()
+	periodicOptions.Period = dot.tickPeriod
+	dot.tickAction = NewPeriodicAction(sim, periodicOptions)
+	dot.tickAction.NextActionAt = sim.CurrentTime + at
+	sim.AddPendingAction(dot.tickAction)
+}
+
 // Like Apply(), but does not reset the tick timer.
 func (dot *Dot) ApplyOrRefresh(sim *Simulation) {
 	dot.TakeSnapshot(sim, false)

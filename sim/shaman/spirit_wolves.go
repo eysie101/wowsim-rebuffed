@@ -2,6 +2,7 @@ package shaman
 
 import (
 	"math"
+	"slices"
 	"strconv"
 	"time"
 
@@ -24,6 +25,10 @@ type SpiritWolves struct {
 func (SpiritWolves *SpiritWolves) EnableWithTimeout(sim *core.Simulation) {
 	SpiritWolves.SpiritWolf1.EnableWithTimeout(sim, SpiritWolves.SpiritWolf1, time.Second*45)
 	SpiritWolves.SpiritWolf2.EnableWithTimeout(sim, SpiritWolves.SpiritWolf2, time.Second*45)
+	if WhitemaneWolfSnapshot { // WOLF_SNAPSHOT=1 (station switch): keep the stats of the summon, still a normal pet
+		freezePetStats(&SpiritWolves.SpiritWolf1.Pet)
+		freezePetStats(&SpiritWolves.SpiritWolf2.Pet)
+	}
 }
 
 func (SpiritWolves *SpiritWolves) CancelGCDTimer(sim *core.Simulation) {
@@ -46,8 +51,12 @@ var spiritWolfBaseStats = stats.Stats{
 }
 
 func (shaman *Shaman) NewSpiritWolf(index int) *SpiritWolf {
+	base := spiritWolfBaseStats
+	if core.X37WolfBaseAPSet { // WOLF_BASE_AP (station switch): base attack power b instead of 311
+		base[stats.AttackPower] = -20 - (642 - core.X37WolfBaseAP)
+	}
 	spiritWolf := &SpiritWolf{
-		Pet:         core.NewPet("Spirit Wolf "+strconv.Itoa(index), &shaman.Character, spiritWolfBaseStats, shaman.makeStatInheritance(), false, false),
+		Pet:         core.NewPet("Spirit Wolf "+strconv.Itoa(index), &shaman.Character, base, shaman.makeStatInheritance(), false, false),
 		shamanOwner: shaman,
 	}
 
@@ -72,6 +81,15 @@ func (shaman *Shaman) NewSpiritWolf(index int) *SpiritWolf {
 
 func (spiritWolf *SpiritWolf) MeleeHasteBuffOnly() {}
 
+// wolfAPShare: the wolves' share of the owner's attack power; in station mode WOLF_AP_COEF (default 0.31, the glyph
+// adds 0.30).
+func wolfAPShare(glyph bool) float64 {
+	if core.StationMode {
+		return core.WolfAPShare(glyph)
+	}
+	return core.TernaryFloat64(glyph, 0.61, 0.31)
+}
+
 const PetExpertiseScale = 3.25
 
 func (shaman *Shaman) makeStatInheritance() core.PetStatInheritance {
@@ -82,7 +100,7 @@ func (shaman *Shaman) makeStatInheritance() core.PetStatInheritance {
 		return stats.Stats{
 			stats.Stamina:     ownerStats[stats.Stamina] * 0.3,
 			stats.Armor:       ownerStats[stats.Armor] * 0.35,
-			stats.AttackPower: ownerStats[stats.AttackPower] * (core.TernaryFloat64(shaman.HasMajorGlyph(proto.ShamanMajorGlyph_GlyphOfFeralSpirit), 0.61, 0.31)),
+			stats.AttackPower: ownerStats[stats.AttackPower] * wolfAPShare(shaman.HasMajorGlyph(proto.ShamanMajorGlyph_GlyphOfFeralSpirit)),
 
 			stats.MeleeHit:  hitRatingFromOwner,
 			stats.Expertise: math.Floor(math.Floor(ownerHitChance)*PetExpertiseScale) * core.ExpertisePerQuarterPercentReduction,
@@ -109,4 +127,13 @@ func (spiritWolf *SpiritWolf) Reset(sim *core.Simulation) {
 
 func (spiritWolf *SpiritWolf) GetPet() *core.Pet {
 	return &spiritWolf.Pet
+}
+
+// freezePetStats stops a summoned pet from following its owner's stat changes (it keeps what it inherited at the
+// summon) without making it a guardian - guardians get no raid buffs in WoWSims, which a first version of the
+// WOLF_SNAPSHOT switch got wrong (about -190 DPS from missing buffs on the wolves).
+func freezePetStats(pet *core.Pet) {
+	if i := slices.Index(pet.Owner.DynamicStatsPets, pet); i >= 0 {
+		pet.Owner.DynamicStatsPets = slices.Delete(pet.Owner.DynamicStatsPets, i, i+1)
+	}
 }

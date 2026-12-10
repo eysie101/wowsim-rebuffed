@@ -45,6 +45,9 @@ type Unit struct {
 	// Unique label for logging.
 	Label string
 
+	// CAST_SWING_RESET (station switch): called when a hardcast starts (cast.go); nil by default
+	X37HardcastStart func(sim *Simulation, spell *Spell)
+
 	Level int32 // Level of Unit, e.g. Bosses are 83.
 
 	MobType proto.MobType

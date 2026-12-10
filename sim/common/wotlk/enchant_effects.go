@@ -178,7 +178,8 @@ func init() {
 		character := agent.GetCharacter()
 
 		procMask := character.GetProcMaskForEnchant(3789)
-		ppmm := character.AutoAttacks.NewPPMManager(1.0, procMask)
+		// BERSERKING_PPM (station switch): PPM per enchanted hand, default 1.0
+		ppmm := character.AutoAttacks.NewPPMManager(core.X37BerserkingPPM, procMask)
 
 		// Modify only gear armor, including from agility
 		fivePercentOfArmor := (character.EquipStats()[stats.Armor] + 2.0*character.EquipStats()[stats.Agility]) * 0.05
@@ -206,7 +207,7 @@ func init() {
 			},
 		})
 
-		character.ItemSwap.RegisterOnSwapItemForEffectWithPPMManager(3789, 1.0, &ppmm, aura)
+		character.ItemSwap.RegisterOnSwapItemForEffectWithPPMManager(3789, core.X37BerserkingPPM, &ppmm, aura)
 	})
 
 	// TODO: These are stand-in values without any real reference.
@@ -258,7 +259,8 @@ func init() {
 				// Special case for spells that aren't spells that can proc black magic.
 				specialCaseSpell := spell.ActionID.SpellID == 47465 || spell.ActionID.SpellID == 12867
 
-				if !result.Landed() || !spell.ProcMask.Matches(core.ProcMaskSpellDamage|core.ProcMaskWeaponProc) && !specialCaseSpell {
+				// BLACKMAGIC_MASK_ADD (station switch): proc masks added to the trigger, none by default
+				if !result.Landed() || !spell.ProcMask.Matches(core.ProcMaskSpellDamage|core.ProcMaskWeaponProc|core.X37BlackMagicMaskAdd) && !specialCaseSpell {
 					return
 				}
 
@@ -364,7 +366,7 @@ func init() {
 		procAura.Icd = &icd
 
 		callback := func(_ *core.Aura, sim *core.Simulation, spell *core.Spell, result *core.SpellResult) {
-			if !result.Landed() || !lightweaveTrigger(spell) {
+			if !result.Landed() || !stationLightweaveTrigger(spell) {
 				return
 			}
 

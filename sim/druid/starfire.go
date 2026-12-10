@@ -13,7 +13,7 @@ func (druid *Druid) registerStarfireSpell() {
 
 	idolSpellPower := 0 +
 		core.TernaryFloat64(druid.Ranged().ID == 27518, 55, 0) + // Ivory Moongoddess
-		core.TernaryFloat64(druid.Ranged().ID == 40321, 165, 0) // Shooting Star
+		core.TernaryFloat64(druid.Ranged().ID == 40321, druid.Ranged().ScaleEffect(165), 0) // Shooting Star
 
 	hasGlyph := druid.HasMajorGlyph(proto.DruidMajorGlyph_GlyphOfStarfire)
 

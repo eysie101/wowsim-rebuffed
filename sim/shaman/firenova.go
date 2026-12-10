@@ -31,7 +31,8 @@ func (shaman *Shaman) registerFireNovaSpell() {
 			},
 		},
 		ExtraCastCondition: func(sim *core.Simulation, target *core.Unit) bool {
-			return shaman.TotemExpirations[FireTotem] > sim.CurrentTime || shaman.FireElemental.IsEnabled()
+			// station mode: castable without a fire totem, as the command-line sim had it
+			return core.StationMode || shaman.TotemExpirations[FireTotem] > sim.CurrentTime || shaman.FireElemental.IsEnabled()
 		},
 
 		BonusHitRating:   float64(shaman.Talents.ElementalPrecision) * core.SpellHitRatingPerHitChance,

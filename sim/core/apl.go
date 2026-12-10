@@ -29,11 +29,24 @@ type APLRotation struct {
 	// Used to avoid recursive APL loops.
 	inLoop bool
 
+	// reaction.go (REACTION_MS): time the postponed decision is due, and whether it is being taken now
+	reactionAt  time.Duration
+	reactionNow bool
+
 	// Validation warnings that occur during proto parsing.
 	// We return these back to the user for display in the UI.
 	curWarnings          []string
 	prepullWarnings      [][]string
 	priorityListWarnings [][]string
+
+	// the proto the rotation was built from, read by the Fire Elemental's expiry guard (sim/shaman/whitemane_waits.go)
+	// to find the spells the list can start; no effect on the rotation
+	x56Config *proto.APLRotation
+}
+
+// X56Config: the proto this rotation was built from.
+func (rot *APLRotation) X56Config() *proto.APLRotation {
+	return rot.x56Config
 }
 
 func (rot *APLRotation) ValidationWarning(message string, vals ...interface{}) {
@@ -75,6 +88,7 @@ func (unit *Unit) newAPLRotation(config *proto.APLRotation) *APLRotation {
 		unit:                 unit,
 		prepullWarnings:      make([][]string, len(config.PrepullActions)),
 		priorityListWarnings: make([][]string, len(config.PriorityList)),
+		x56Config:            config,
 	}
 
 	// Parse prepull actions
@@ -196,6 +210,7 @@ func (rot *APLRotation) reset(sim *Simulation) {
 	rot.inLoop = false
 	rot.interruptChannelIf = nil
 	rot.allowChannelRecastOnInterrupt = false
+	rot.reactionAt, rot.reactionNow = 0, false
 	for _, action := range rot.allAPLActions() {
 		action.impl.Reset(sim)
 	}
@@ -214,6 +229,10 @@ func (apl *APLRotation) DoNextAction(sim *Simulation) {
 	}
 
 	if apl.unit.ChanneledDot != nil {
+		return
+	}
+
+	if apl.delayDecision(sim) {
 		return
 	}
 

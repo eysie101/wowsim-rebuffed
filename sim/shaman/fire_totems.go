@@ -7,6 +7,13 @@ import (
 )
 
 func (shaman *Shaman) registerSearingTotemSpell() {
+	// SEARING_TICK=<s>, SEARING_FIRST=<s> (station switches): the attack rhythm measured in the combat log (first
+	// attack 2.83 s after the summon, then every 2.24 s, 26 attacks in a 60 s life). Unset = 24 ticks of 2.5 s.
+	numTicks, tickLength := int32(24), time.Second*60/24
+	if core.X48SearingTickSet {
+		tickLength = core.X48SearingTick
+		numTicks = int32((time.Second*60 + tickLength - 1) / tickLength)
+	}
 	shaman.SearingTotem = shaman.RegisterSpell(core.SpellConfig{
 		ActionID:    core.ActionID{SpellID: 58704},
 		SpellSchool: core.SpellSchoolFire,
@@ -39,8 +46,8 @@ func (shaman *Shaman) registerSearingTotemSpell() {
 			// https://wotlk.wowhead.com/spell=25530/attack
 			//NumberOfTicks:        30,
 			//TickLength:           time.Second * 2.2,
-			NumberOfTicks: 24,
-			TickLength:    time.Second * 60 / 24,
+			NumberOfTicks: numTicks,
+			TickLength:    tickLength,
 			OnTick: func(sim *core.Simulation, target *core.Unit, dot *core.Dot) {
 				baseDamage := sim.Roll(90, 120) + 0.167*dot.Spell.SpellPower()
 				dot.Spell.CalcAndDealDamage(sim, target, baseDamage, dot.Spell.OutcomeMagicHitAndCrit)
@@ -51,6 +58,9 @@ func (shaman *Shaman) registerSearingTotemSpell() {
 			shaman.MagmaTotem.AOEDot().Cancel(sim)
 			shaman.FireElemental.Disable(sim)
 			spell.Dot(sim.GetTargetUnit(0)).Apply(sim)
+			if core.X48SearingFirstSet {
+				spell.Dot(sim.GetTargetUnit(0)).DelayFirstTick(sim, core.X48SearingFirst)
+			}
 			// +1 needed because of rounding issues with totem tick time.
 			shaman.TotemExpirations[FireTotem] = sim.CurrentTime + time.Second*60 + 1
 		},

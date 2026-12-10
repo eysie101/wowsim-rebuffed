@@ -25,6 +25,8 @@ type FireElemental struct {
 
 	nextNovaAt   time.Duration
 	blastPending bool
+
+	summonedAt time.Duration // station mode: FE_FIRST_NOVA_DELAY counts from here (fire_elemental_station.go)
 }
 
 func (shaman *Shaman) NewFireElemental(bonusSpellPower float64) *FireElemental {
@@ -37,18 +39,23 @@ func (shaman *Shaman) NewFireElemental(bonusSpellPower float64) *FireElemental {
 		MainHand: core.Weapon{
 			BaseDamageMin:  1,  // Estimated from base AP
 			BaseDamageMax:  23, // Estimated from base AP
-			SwingSpeed:     2.1,
+			SwingSpeed:     core.TernaryFloat64(core.StationMode && !FireElementalLogCadence, 2, 2.1),
 			CritMultiplier: 2, // Pretty sure this is right.
 			SpellSchool:    core.SpellSchoolFire,
 		},
 		AutoSwingMelee: true,
 	})
 	fireElemental.AddStatDependency(stats.Intellect, stats.SpellCrit, core.CritRatingPerCritChance/212)
-	fireElemental.AutoAttacks.MHConfig().DamageMultiplier *= 0.929
+	if !core.StationMode || core.FireElementalLogScale {
+		fireElemental.AutoAttacks.MHConfig().DamageMultiplier *= 0.929
+	}
 
 	if bonusSpellPower > 0 {
 		fireElemental.AddStat(stats.SpellPower, float64(bonusSpellPower)*0.5218)
 		fireElemental.AddStat(stats.AttackPower, float64(bonusSpellPower)*4.45)
+	}
+	if core.StationMode {
+		fireElemental.stationFireElementalSetup(shaman)
 	}
 
 	fireElemental.OnPetEnable = fireElemental.enable
@@ -60,6 +67,10 @@ func (shaman *Shaman) NewFireElemental(bonusSpellPower float64) *FireElemental {
 }
 
 func (fireElemental *FireElemental) enable(sim *core.Simulation) {
+	if core.StationMode {
+		fireElemental.stationEnable(sim)
+		return
+	}
 	fireElemental.FireShieldAura.Activate(sim)
 	fireElemental.nextNovaAt = sim.CurrentTime + fireElemental.novaCycle(sim)
 	fireElemental.blastPending = false
@@ -78,6 +89,12 @@ func (fireElemental *FireElemental) GetPet() *core.Pet {
 }
 
 func (fireElemental *FireElemental) Initialize() {
+	if core.StationMode {
+		fireElemental.stationRegisterFireBlast()
+		fireElemental.stationRegisterFireNova()
+		fireElemental.stationRegisterFireShieldAura()
+		return
+	}
 
 	fireElemental.registerFireBlast()
 	fireElemental.registerFireNova()
@@ -90,6 +107,10 @@ func (fireElemental *FireElemental) Reset(_ *core.Simulation) {
 }
 
 func (fireElemental *FireElemental) ExecuteCustomRotation(sim *core.Simulation) {
+	if core.StationMode {
+		fireElemental.stationExecuteCustomRotation(sim)
+		return
+	}
 	target := fireElemental.CurrentTarget
 
 	if fireElemental.blastPending && fireElemental.TryCast(sim, target, fireElemental.FireBlast) {

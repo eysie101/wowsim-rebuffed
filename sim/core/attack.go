@@ -136,11 +136,12 @@ func (unit *Unit) MHNormalizedWeaponDamage(sim *Simulation, attackPower float64)
 	return unit.AutoAttacks.mh.CalculateNormalizedWeaponDamage(sim, attackPower)
 }
 
+// OH_DMG_FACTOR (station switch): the off-hand damage factor of every off-hand weapon-damage hit, default 0.5
 func (unit *Unit) OHWeaponDamage(sim *Simulation, attackPower float64) float64 {
-	return 0.5 * unit.AutoAttacks.oh.CalculateWeaponDamage(sim, attackPower)
+	return X37OHDmgFactor * unit.AutoAttacks.oh.CalculateWeaponDamage(sim, attackPower)
 }
 func (unit *Unit) OHNormalizedWeaponDamage(sim *Simulation, attackPower float64) float64 {
-	return 0.5 * unit.AutoAttacks.oh.CalculateNormalizedWeaponDamage(sim, attackPower)
+	return X37OHDmgFactor * unit.AutoAttacks.oh.CalculateNormalizedWeaponDamage(sim, attackPower)
 }
 
 func (unit *Unit) RangedWeaponDamage(sim *Simulation, attackPower float64) float64 {
@@ -264,7 +265,9 @@ func (wa *WeaponAttack) trySwing(sim *Simulation) time.Duration {
 }
 
 func (wa *WeaponAttack) swing(sim *Simulation) time.Duration {
-	if hc := &wa.unit.Hardcast; hc.Expires != startingCDTime && hc.Expires <= sim.CurrentTime {
+	// station mode keeps the command-line order: a hardcast that ends in the same instant as a due swing completes
+	// after the swing
+	if hc := &wa.unit.Hardcast; !StationMode && hc.Expires != startingCDTime && hc.Expires <= sim.CurrentTime {
 		hc.Expires = startingCDTime
 		if hc.OnComplete != nil {
 			hc.OnComplete(sim, hc.Target)

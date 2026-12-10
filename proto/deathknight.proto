@@ -133,6 +133,7 @@ enum DeathknightMajorGlyph {
 }
 enum DeathknightMinorGlyph {
 	DeathknightMinorGlyphNone = 0;
+	GlyphOfArmyOfTheDead = 1401731;
 	GlyphOfBloodTap = 43535;
 	GlyphOfCorpseExplosion = 43671;
 	GlyphOfDeathSEmbrace = 43539;

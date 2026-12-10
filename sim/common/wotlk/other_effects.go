@@ -2,6 +2,7 @@ package wotlk
 
 import (
 	"math"
+	"strconv"
 	"time"
 
 	"github.com/wowsims/wotlk/sim/core"
@@ -20,9 +21,10 @@ func init() {
 			Duration: time.Second * 10,
 		})
 
+		reduction := character.ScaleItemEffect(140)
 		character.AddDynamicDamageTakenModifier(func(sim *core.Simulation, spell *core.Spell, result *core.SpellResult) {
 			if procAura.IsActive() {
-				result.Damage = max(0, result.Damage-140)
+				result.Damage = max(0, result.Damage-reduction)
 			}
 		})
 
@@ -75,16 +77,26 @@ func init() {
 		character := agent.GetCharacter()
 		actionID := core.ActionID{ItemID: 37734}
 
+		healingTaken := character.ScaleItemEffect(58)
+		// One aura per talisman item: its copies are other client spells (60518, 9250485, 9260260, ...) and stack apart
+		// on a target, while the same item on two healers is one spell without a per-caster flag and shares the aura.
+		label := "Touched by a Troll"
+		for _, eq := range character.Equipment {
+			if eq.ID == 37734 && eq.RealID() != 37734 && eq.ScaleEffect(58) == healingTaken {
+				label += " " + strconv.Itoa(int(eq.RealID()))
+				break
+			}
+		}
 		procAuras := make([]*core.Aura, len(character.Env.AllUnits))
 		for _, target := range character.Env.AllUnits {
 			if !character.IsOpponent(target) {
 				procAuras[target.UnitIndex] = target.GetOrRegisterAura(core.Aura{
-					Label:     "Touched by a Troll",
+					Label:     label,
 					ActionID:  core.ActionID{SpellID: 60518},
 					Duration:  time.Second * 10,
 					MaxStacks: 5,
 					OnStacksChange: func(aura *core.Aura, sim *core.Simulation, oldStacks, newStacks int32) {
-						aura.Unit.PseudoStats.BonusHealingTaken += 58 * float64(newStacks-oldStacks)
+						aura.Unit.PseudoStats.BonusHealingTaken += healingTaken * float64(newStacks-oldStacks)
 					},
 				})
 			}
@@ -97,6 +109,7 @@ func init() {
 			Callback: core.CallbackOnHealDealt,
 			Handler: func(sim *core.Simulation, _ *core.Spell, result *core.SpellResult) {
 				procAuras[result.Target.UnitIndex].Activate(sim)
+				procAuras[result.Target.UnitIndex].AddStack(sim)
 			},
 		})
 
@@ -205,6 +218,7 @@ func init() {
 
 	core.NewItemEffect(40258, func(agent core.Agent) {
 		character := agent.GetCharacter()
+		healPerTick := character.ScaleItemEffect(893) // spell 60530: 893 every 3 s, 3572 in all
 
 		healSpell := character.GetOrRegisterSpell(core.SpellConfig{
 			ActionID:    core.ActionID{ItemID: 40258},
@@ -222,7 +236,7 @@ func init() {
 				NumberOfTicks: 4,
 				TickLength:    time.Second * 3,
 				OnSnapshot: func(sim *core.Simulation, target *core.Unit, dot *core.Dot, _ bool) {
-					dot.SnapshotBaseDamage = 3752.0 / 4
+					dot.SnapshotBaseDamage = healPerTick
 					dot.SnapshotAttackerMultiplier = dot.Spell.CasterHealingMultiplier()
 				},
 				OnTick: func(sim *core.Simulation, target *core.Unit, dot *core.Dot) {
@@ -248,6 +262,7 @@ func init() {
 		character := agent.GetCharacter()
 		actionID := core.ActionID{ItemID: 40382}
 		manaMetrics := character.NewManaMetrics(actionID)
+		mana := character.ScaleItemEffect(900)
 
 		core.MakeProcTriggerAura(&character.Unit, core.ProcTrigger{
 			Name:       "Soul of the Dead",
@@ -258,7 +273,7 @@ func init() {
 			ICD:        time.Second * 45,
 			ActionID:   core.ActionID{ItemID: 40382},
 			Handler: func(sim *core.Simulation, _ *core.Spell, _ *core.SpellResult) {
-				character.AddMana(sim, 900, manaMetrics)
+				character.AddMana(sim, mana, manaMetrics)
 			},
 		})
 	})
@@ -266,6 +281,7 @@ func init() {
 	core.NewItemEffect(41121, func(agent core.Agent) { // Gnomish Lightning Generator
 		character := agent.GetCharacter()
 		actionID := core.ActionID{ItemID: 41121}
+		minDamage, maxDamage := character.ScaleItemEffect(1530), character.ScaleItemEffect(1870)
 
 		spell := character.GetOrRegisterSpell(core.SpellConfig{
 			ActionID:    actionID,
@@ -289,7 +305,7 @@ func init() {
 			ThreatMultiplier: 1,
 
 			ApplyEffects: func(sim *core.Simulation, target *core.Unit, spell *core.Spell) {
-				spell.CalcAndDealDamage(sim, target, sim.Roll(1530, 1870), spell.OutcomeMagicHitAndCrit)
+				spell.CalcAndDealDamage(sim, target, sim.Roll(minDamage, maxDamage), spell.OutcomeMagicHitAndCrit)
 			},
 		})
 
@@ -520,6 +536,7 @@ func init() {
 		character := agent.GetCharacter()
 		actionID := core.ActionID{SpellID: 56186}
 		manaMetrics := character.NewManaMetrics(actionID)
+		manaPerTick := character.ScaleItemEffect(195)
 
 		spell := character.RegisterSpell(core.SpellConfig{
 			ActionID: actionID,
@@ -535,7 +552,7 @@ func init() {
 					NumTicks: 12,
 					Period:   time.Second * 1,
 					OnAction: func(sim *core.Simulation) {
-						character.AddMana(sim, 195, manaMetrics)
+						character.AddMana(sim, manaPerTick, manaMetrics)
 					},
 				})
 			},

@@ -45,7 +45,10 @@ func (shaman *Shaman) newWindfuryImbueSpell(isMH bool) *core.Spell {
 		tag = 2
 		procMask = core.ProcMaskMeleeOHSpecial
 		weaponDamageFunc = shaman.OHWeaponDamage
-		apBonus *= 2 // applied after 50% offhand penalty
+		// WF_OH_AP_DOUBLE=0 (station switch): the off-hand attack keeps 1250 AP, halved with the attack
+		if core.X37WFOHAPDouble {
+			apBonus *= 2 // applied after 50% offhand penalty
+		}
 	}
 
 	spellConfig := core.SpellConfig{
@@ -95,8 +98,9 @@ func (shaman *Shaman) RegisterWindfuryImbue(procMask core.ProcMask) {
 	}
 
 	icd := core.Cooldown{
-		Timer:    shaman.NewTimer(),
-		Duration: time.Second * 3,
+		Timer: shaman.NewTimer(),
+		// WF_ICD (station switch): the shared Windfury internal cooldown in seconds, default 3
+		Duration: core.TernaryDuration(core.X37WFICDSet, core.X37WFICD, time.Second*3),
 	}
 
 	mhSpell := shaman.newWindfuryImbueSpell(true)
@@ -197,6 +201,8 @@ func (shaman *Shaman) RegisterFlametongueImbue(procMask core.ProcMask, isDownran
 		return
 	}
 
+	mhICD, ohICD := shaman.stationFlametongueICD()
+
 	mhSpell := shaman.newFlametongueImbueSpell(shaman.MainHand(), isDownranked)
 	ohSpell := shaman.newFlametongueImbueSpell(shaman.OffHand(), isDownranked)
 
@@ -217,10 +223,20 @@ func (shaman *Shaman) RegisterFlametongueImbue(procMask core.ProcMask, isDownran
 			if !result.Landed() || !spell.ProcMask.Matches(procMask) {
 				return
 			}
+			// FT_PROC_CHANCE (station switch): a roll per landed weapon hit, only when set
+			if core.X37FTProcChanceSet && !sim.Proc(core.X37FTProcChance, "Flametongue Proc (x37)") {
+				return
+			}
 
 			if spell.IsMH() {
+				if !mhICD.use(sim) {
+					return
+				}
 				mhSpell.Cast(sim, result.Target)
 			} else {
+				if !ohICD.use(sim) {
+					return
+				}
 				ohSpell.Cast(sim, result.Target)
 			}
 		},

@@ -53,6 +53,10 @@ type Aura struct {
 
 	Duration time.Duration // Duration of aura, upon being applied.
 
+	// the stats a NewTemporaryStatsAura gives while active (zero for every other aura); read by the Fire Elemental's
+	// expiry guard (sim/shaman/whitemane_waits.go) to rank the listed buffs. No effect on the sim.
+	TempStatBonus stats.Stats
+
 	startTime time.Duration // Time at which the aura was applied.
 	expires   time.Duration // Time at which aura will be removed.
 

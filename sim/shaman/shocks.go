@@ -31,7 +31,10 @@ func (shaman *Shaman) newShockSpellConfig(spellID int32, spellSchool core.SpellS
 		},
 		Cast: core.CastConfig{
 			DefaultCast: core.Cast{
-				GCD: core.GCDDefault,
+				// station mode: Glyph of Shocking, client spell 55442: "Reduces the global cooldown triggered by your
+				// shock spells to 1 sec." (aura 107, base points -500 ms). Haste cannot take the 1 s below core.GCDMin.
+				GCD: core.TernaryDuration(core.StationMode && shaman.HasMajorGlyph(proto.ShamanMajorGlyph_GlyphOfShocking),
+					core.GCDDefault-500*time.Millisecond, core.GCDDefault),
 			},
 			CD: core.Cooldown{
 				Timer:    shockTimer,

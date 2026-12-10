@@ -43,7 +43,7 @@ func (shaman *Shaman) StormstrikeDebuffAura(target *core.Unit) *core.Aura {
 func (shaman *Shaman) newStormstrikeHitSpell(isMH bool) func(*core.Simulation, *core.Unit, *core.Spell) {
 	var flatDamageBonus float64 = 0
 	if shaman.Ranged().ID == TotemOfTheDancingFlame {
-		flatDamageBonus += 155
+		flatDamageBonus += shaman.Ranged().ScaleEffect(155)
 	}
 
 	var procMask core.ProcMask
@@ -65,6 +65,9 @@ func (shaman *Shaman) newStormstrikeHitSpell(isMH bool) func(*core.Simulation, *
 				spell.Unit.OHWeaponDamage(sim, spell.MeleeAttackPower()) +
 				spell.BonusWeaponDamage()
 		}
+		if core.X43SSDmgMultSet { // SS_DMG_MULT (station switch): factor on both strikes
+			baseDamage *= core.X43SSDmgMult
+		}
 
 		spell.CalcAndDealDamage(sim, target, baseDamage, spell.OutcomeMeleeSpecialCritOnly)
 	}
@@ -82,8 +85,11 @@ func (shaman *Shaman) registerStormstrikeSpell() {
 	}
 	var totemOfDuelingAura *core.Aura
 	if shaman.Ranged().ID == TotemOfDueling {
+		// spell 60766: 60 haste rating (scaled in the upgrade stages). Its 120 attack power (aura 99, not in the tooltip)
+		// is left out: on Whitemane the buff gives haste only (in-game test, 2026-12-06).
+		haste := shaman.Ranged().ScaleEffect(60)
 		totemOfDuelingAura = shaman.NewTemporaryStatsAura("Essense of the Storm", core.ActionID{SpellID: 60766},
-			stats.Stats{stats.MeleeHaste: 60, stats.SpellHaste: 60}, time.Second*6)
+			stats.Stats{stats.MeleeHaste: haste, stats.SpellHaste: haste}, time.Second*6)
 	}
 
 	manaMetrics := shaman.NewManaMetrics(core.ActionID{SpellID: 51522})
@@ -106,8 +112,9 @@ func (shaman *Shaman) registerStormstrikeSpell() {
 			},
 			IgnoreHaste: true,
 			CD: core.Cooldown{
-				Timer:    shaman.NewTimer(),
-				Duration: time.Second * cooldownTime,
+				Timer: shaman.NewTimer(),
+				// SS_CD (station switch): Stormstrike cooldown in seconds, default 8
+				Duration: core.TernaryDuration(core.X37SSCDSet, core.X37SSCD, time.Second*cooldownTime),
 			},
 		},
 

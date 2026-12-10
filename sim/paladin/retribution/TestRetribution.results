@@ -78,8 +78,8 @@ dps_results: {
 dps_results: {
  key: "TestRetribution-AllItems-ArmataStrigoi-130031"
  value: {
-  dps: 7754.61451
-  tps: 7840.38738
+  dps: 7618.45338
+  tps: 7704.29937
   dtps: 9.92959
  }
 }

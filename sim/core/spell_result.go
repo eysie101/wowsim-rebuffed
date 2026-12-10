@@ -98,6 +98,9 @@ func (spell *Spell) PhysicalHitChance(attackTable *AttackTable) float64 {
 }
 
 func (spell *Spell) PhysicalCritChance(attackTable *AttackTable) float64 {
+	if attackTable.x37FEHit { // FE_HIT (station switch): the Fire Elemental's fixed melee crit
+		return attackTable.x37FEMeleeCrit
+	}
 	critRating := spell.Unit.stats[stats.MeleeCrit] +
 		spell.BonusCritRating +
 		attackTable.Defender.PseudoStats.BonusCritRatingTaken
@@ -121,7 +124,12 @@ func (spell *Spell) SpellHitChance(target *Unit) float64 {
 	return hitRating / (SpellHitRatingPerHitChance * 100)
 }
 func (spell *Spell) SpellChanceToMiss(attackTable *AttackTable) float64 {
-	return math.Max(0, attackTable.BaseSpellMissChance-spell.SpellHitChance(attackTable.Defender))
+	miss := math.Max(0, attackTable.BaseSpellMissChance-spell.SpellHitChance(attackTable.Defender))
+	// FE_SPELL_MISS (station switch): an extra miss chance on the Greater Fire Elemental's tables only
+	if attackTable.x37ExtraSpellMiss != 0 {
+		miss += attackTable.x37ExtraSpellMiss
+	}
+	return miss
 }
 func (spell *Spell) MagicHitCheck(sim *Simulation, attackTable *AttackTable) bool {
 	return sim.Proc(1.0-spell.SpellChanceToMiss(attackTable), "Magical Hit Roll")
@@ -134,6 +142,9 @@ func (spell *Spell) spellCritRating(target *Unit) float64 {
 		target.PseudoStats.BonusSpellCritRatingTaken
 }
 func (spell *Spell) SpellCritChance(target *Unit) float64 {
+	if at := spell.Unit.AttackTables[target.UnitIndex]; at.x37FEHit { // FE_HIT (station switch): fixed spell crit
+		return at.x37FESpellCrit
+	}
 	return spell.spellCritRating(target)/(CritRatingPerCritChance*100) - spell.Unit.AttackTables[target.UnitIndex].SpellCritSuppression
 }
 func (spell *Spell) MagicCritCheck(sim *Simulation, target *Unit) bool {
@@ -396,6 +407,11 @@ func (result *SpellResult) applyTargetModifiers(spell *Spell, attackTable *Attac
 	}
 
 	if spell.SpellSchool.Matches(SpellSchoolPhysical) && spell.Flags.Matches(SpellFlagIncludeTargetBonusDamage) {
+		result.Damage += attackTable.Defender.PseudoStats.BonusPhysicalDamageTaken
+	} else if X37GiftAllSchools && !spell.SpellSchool.Matches(SpellSchoolPhysical) && result.Damage > 0 {
+		// GIFT_OF_ARTHAS_SCHOOLS=all (station switch): the +8 also on every non-physical damage hit and tick (client
+		// 11374 aura 14 misc 127). Shortcut: it adds all of BonusPhysicalDamageTaken, which Gift of Arthas and a
+		// rogue's Hemorrhage write.
 		result.Damage += attackTable.Defender.PseudoStats.BonusPhysicalDamageTaken
 	}
 

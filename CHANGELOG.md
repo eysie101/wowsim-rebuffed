@@ -1,5 +1,31 @@
 # Changes
 
+## 2026-12-10
+
+- Shaman: recasting Lightning Shield while it is up restores its full charges (3, plus 2 per point of Static Shock); it kept the charges it had left.
+- Items: Savage and Hateful Gladiator's Totem of Indomitability: Lava Lash gives 94 and 106 attack power for 6 sec; they had no effect.
+
+## 2026-12-05
+
+- Items: Archlich Seal upgrades. Every Naxxramas, Sartharion and Malygos Heroic item has its five upgrade stages in the upgrade slider, with the item level, stats, sockets and set of the item in game; upgraded trinkets and relics use their stage's amount (Dying Curse 808 to 1034 spell power).
+- Items: Forethought Talisman heals 3572 over 12 sec (was 3752); Libram of Radiance adds 78.75 damage to Crusader Strike (was 59.25).
+- Items: 116 more Whitemane items, and the bonus armor of 27 epic, rare and Ascended item copies as in game.
+- Items: the item level 232 relics (Totem of the First Storm, Totem of the Eruption, Totem of the Clashing Waves, Idol of the Dark Swarm, Libram of the Holy Ascension, Sigil of the Dark Tower) and the epic Essence of Gossamer, Gnomish Lightning Generator, Talisman of Troll Divinity and Figurine - Sapphire Owl use their own amounts; they used the amounts of the items they copy.
+- Items: ten Whitemane trinkets and their epic copies use their amounts in game: Mendicant's Charm and Insignia of Bloody Fire 166 spell power (was 145), Spiritist's Focus 168 (was 145), Will of the Red Dragonflight 157 (was 120), Rune of Infinite Power 232 (was 202), Badge of the Infiltrator 212 (was 183), Softly Glowing Orb 322 (was 281); Automated Weapon Coater, Scarab of Isanoth and Talon of Hatred give as much ranged attack power as attack power.
+- Items: Talisman of Troll Divinity's heals add their stack of healing taken (up to 5 stacks of 58; it added nothing).
+- Items: the Ascended versions (item level 200, 213 and 232) of twelve trinkets have their effect at their own amounts: Sphere of Red Dragon's Blood, Essence of Gossamer, Pendulum of Telluric Currents, Meteorite Whetstone, Offering of Sacrifice, Spark of Life, Forge Ember, Incisor Fragment, Talisman of Troll Divinity, Winged Talisman, Lavanthor's Talisman and Mark of the War Prisoner; they had none. Two healers with different copies of Talisman of Troll Divinity each add their own stacks.
+
+## 2026-11-24
+
+- Death Knight: Glyph of Army of the Dead is a minor glyph choice, so characters that use it can be imported (it changes no result).
+- Dwarves can be Shamans, Blood Elves Warriors, Gnomes Priests and Undead Paladins; a Blood Elf Warrior's Arcane Torrent restores 15 rage.
+
+## 2026-11-20
+
+- Items: Armata Strigoi gains a Forgotten Soul at 2.5 procs per minute (was a 20% chance per hit).
+- Trolls can be Druids and Gnomes can be Hunters.
+- Warlock: in fights that end at a target health, Decimation procs on the hit that takes the target below 35% health (it came one hit later).
+
 ## 2026-11-13
 
 - Items: Lightweave Embroidery procs only from magic spells and periodic damage; melee and ranged attacks, physical spells, totem damage and Saronite Bombs no longer proc it.
