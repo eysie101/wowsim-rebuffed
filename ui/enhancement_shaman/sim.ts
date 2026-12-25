@@ -155,6 +155,7 @@ const SPEC_CONFIG = registerSpecConfig(Spec.SpecEnhancementShaman, {
 		talents: [
 			Presets.EnhaP1SpellTalents,
 			Presets.EnhaP1WfTalents,
+			Presets.EysieP2SpellTalents,
 			Presets.WowsimsP1Talents,
 		],
 		// Preset rotations that the user can quickly select.
@@ -163,6 +164,7 @@ const SPEC_CONFIG = registerSpecConfig(Spec.SpecEnhancementShaman, {
 			Presets.ROTATION_ENHA_P1_WF,
 			Presets.ROTATION_ENHA_P1_SPELL_AOE3,
 			Presets.ROTATION_ENHA_P1_WF_AOE3,
+			Presets.ROTATION_EYSIE_P2_SPELL,
 			Presets.ROTATION_WOWSIMS_P1_SPELL,
 			Presets.ROTATION_WOWSIMS_P1_WF,
 		],
@@ -171,6 +173,7 @@ const SPEC_CONFIG = registerSpecConfig(Spec.SpecEnhancementShaman, {
 			Presets.BUILD_ENHA_P1_WF,
 			Presets.BUILD_ENHA_P1_SPELL_AOE3,
 			Presets.BUILD_ENHA_P1_WF_AOE3,
+			Presets.BUILD_EYSIE_P2_SPELL,
 			Presets.BUILD_WOWSIMS_P1_SPELL,
 			Presets.BUILD_WOWSIMS_P1_WF,
 		],
@@ -179,6 +182,7 @@ const SPEC_CONFIG = registerSpecConfig(Spec.SpecEnhancementShaman, {
 		gear: [
 			Presets.ENHA_P1_SPELL_PRESET,
 			Presets.ENHA_P1_WF_PRESET,
+			Presets.EYSIE_P2_SPELL_PRESET,
 			Presets.WOWSIMS_P1_GEAR,
 		],
 	},

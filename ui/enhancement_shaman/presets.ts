@@ -1,5 +1,7 @@
 import {
+	Conjured,
 	Consumes,
+	Explosive,
 	Flask,
 	Food,
 	Glyphs,
@@ -39,6 +41,8 @@ import EnhaP1SpellGear from './gear_sets/enha_p1_spell.gear.json';
 export const ENHA_P1_SPELL_PRESET = PresetUtils.makePresetGear('ENHA P1 Spell', EnhaP1SpellGear);
 import EnhaP1WfGear from './gear_sets/enha_p1_wf.gear.json';
 export const ENHA_P1_WF_PRESET = PresetUtils.makePresetGear('ENHA P1 WF', EnhaP1WfGear);
+import EysieP2SpellGear from './gear_sets/eysie_p2_spell.gear.json';
+export const EYSIE_P2_SPELL_PRESET = PresetUtils.makePresetGear('EYSIE P2 Spell', EysieP2SpellGear);
 
 import EnhaP1SpellApl from './apls/enha_p1_spell.apl.json';
 export const ROTATION_ENHA_P1_SPELL = PresetUtils.makePresetAPLRotation('ENHA P1 Spell', EnhaP1SpellApl);
@@ -48,6 +52,8 @@ import EnhaP1SpellAoe3Apl from './apls/enha_p1_spell_aoe3.apl.json';
 export const ROTATION_ENHA_P1_SPELL_AOE3 = PresetUtils.makePresetAPLRotation('ENHA P1 Spell AoE 3+', EnhaP1SpellAoe3Apl);
 import EnhaP1WfAoe3Apl from './apls/enha_p1_wf_aoe3.apl.json';
 export const ROTATION_ENHA_P1_WF_AOE3 = PresetUtils.makePresetAPLRotation('ENHA P1 WF AoE 3+', EnhaP1WfAoe3Apl);
+import EysieP2SpellApl from './apls/eysie_p2_spell.apl.json';
+export const ROTATION_EYSIE_P2_SPELL = PresetUtils.makePresetAPLRotation('EYSIE P2 Spell', EysieP2SpellApl);
 
 import WowsimsP1SpellApl from './apls/default_ft.apl.json';
 export const ROTATION_WOWSIMS_P1_SPELL = PresetUtils.makePresetAPLRotation('wowsims P1 Spell', WowsimsP1SpellApl);
@@ -77,6 +83,19 @@ export const EnhaP1WfTalents = {
 			major1: ShamanMajorGlyph.GlyphOfStormstrike,
 			major2: ShamanMajorGlyph.GlyphOfFeralSpirit,
 			major3: ShamanMajorGlyph.GlyphOfLightningShield,
+			//minor glyphs dont affect damage done, all convenience/QoL
+		})
+	}),
+};
+
+export const EysieP2SpellTalents = {
+	name: 'EYSIE P2 Spell',
+	data: SavedTalents.create({
+		talentsString: '053031152-00505033005001333031130231051',
+		glyphs: Glyphs.create({
+			major1: ShamanMajorGlyph.GlyphOfFlametongueWeapon,
+			major2: ShamanMajorGlyph.GlyphOfLava,
+			major3: ShamanMajorGlyph.GlyphOfStormstrike,
 			//minor glyphs dont affect damage done, all convenience/QoL
 		})
 	}),
@@ -184,6 +203,27 @@ export const BUILD_ENHA_P1_WF_AOE3: PresetUtils.PresetBuild<Spec.SpecEnhancement
 	name: 'ENHA P1 WF AoE 3+', gear: ENHA_P1_WF_PRESET, talents: enhaWfAoeTalents, rotation: ROTATION_ENHA_P1_WF_AOE3,
 	specOptions: enhaWfOptions, consumes: enhaWfConsumes, ...enhaRaid,
 	encounter: { duration: 240, durationVariation: 5, numTargets: 3 },
+};
+export const BUILD_EYSIE_P2_SPELL: PresetUtils.PresetBuild<Spec.SpecEnhancementShaman> = {
+	name: 'EYSIE P2 Spell', gear: EYSIE_P2_SPELL_PRESET, talents: EysieP2SpellTalents.data, rotation: ROTATION_EYSIE_P2_SPELL,
+	specOptions: EnhancementShamanOptions.create({
+		...enhaSpellOptions,
+		totems: ShamanTotems.create({ ...enhaTotems, water: WaterTotem.ManaSpringTotem }),
+	}),
+	consumes: Consumes.create({
+		...enhaSpellConsumes,
+		prepopPotion: Potions.PotionOfWildMagic,
+		defaultConjured: Conjured.ConjuredFlameCap,
+		thermalSapper: true,
+		fillerExplosive: Explosive.ExplosiveSaroniteBomb,
+	}),
+	race: Race.RaceOrc,
+	professions: [Profession.Engineering, Profession.Tailoring],
+	raidBuffs: RaidBuffs.create({ ...FULL_RAID_BUFFS }),
+	partyBuffs: PartyBuffs.create({ ...FULL_PARTY_BUFFS }),
+	individualBuffs: IndividualBuffs.create({ ...FULL_INDIVIDUAL_BUFFS }),
+	debuffs: Debuffs.create({ ...FULL_DEBUFFS }),
+	encounter: { duration: 175, durationVariation: 25, numTargets: 1 },
 };
 
 import WowsimsP1Gear from './gear_sets/p1.gear.json';
