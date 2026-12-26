@@ -580,6 +580,16 @@ export abstract class IndividualSimUI<SpecType extends Spec> extends SimUI {
 		});
 	}
 
+	// Restores what a first visit loads: the first visit build where the spec has one, else the defaults.
+	restoreDefaults(eventID: EventID) {
+		const build = this.individualConfig.presets.firstVisitBuild;
+		if (build && !this.isWithinRaidSim) {
+			this.applyPresetBuild(eventID, build);
+		} else {
+			this.applyDefaults(eventID);
+		}
+	}
+
 	applyPresetBuild(eventID: EventID, build: PresetBuild<SpecType>) {
 		TypedEvent.freezeAllAndDo(() => {
 			this.applyDefaults(eventID);

@@ -39,7 +39,7 @@ export class SettingsMenu extends BaseModal {
 			title: "Restores all default settings (gear, consumes, buffs, talents, EP weights, etc). Saved settings are preserved."
 		});
 		restoreDefaultsButton.addEventListener('click', event => {
-			this.simUI.applyDefaults(TypedEvent.nextEventID());
+			this.simUI.restoreDefaults(TypedEvent.nextEventID());
 		});
 
 		const fixedRngSeed = this.rootElem.getElementsByClassName('fixed-rng-seed')[0] as HTMLElement;

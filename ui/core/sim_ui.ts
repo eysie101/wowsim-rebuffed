@@ -355,6 +355,11 @@ export abstract class SimUI extends Component {
 
 	abstract applyDefaults(eventID: EventID): void;
 	abstract toLink(): string;
+
+	// The "Restore Defaults" button.
+	restoreDefaults(eventID: EventID) {
+		this.applyDefaults(eventID);
+	}
 }
 
 class CrashModal extends BaseModal {
