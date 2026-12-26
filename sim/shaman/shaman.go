@@ -16,7 +16,7 @@ const TotemRefreshTime5M = time.Second * 295
 const (
 	SpellFlagShock     = core.SpellFlagAgentReserved1
 	SpellFlagElectric  = core.SpellFlagAgentReserved2
-	SpellFlagTotem     = core.SpellFlagAgentReserved3
+	SpellFlagTotem     = core.SpellFlagTotem
 	SpellFlagFocusable = core.SpellFlagAgentReserved4
 )
 

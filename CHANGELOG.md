@@ -1,5 +1,10 @@
 # Changes
 
+## 2026-12-26
+
+- Items: Dying Curse and Flare of the Heavens also proc from Flametongue Attack, Lightning Shield orbs, warlock curses and other effects; Flare of the Heavens also from Mind Flay's ticks and Ignite.
+- Items: totem drops proc Dying Curse only, no longer Sundial of the Exiled. Flamecap Fire and explosives no longer proc Sundial of the Exiled.
+
 ## 2026-12-10
 
 - Shaman: recasting Lightning Shield while it is up restores its full charges (3, plus 2 per point of Static Shock); it kept the charges it had left.

@@ -10,6 +10,7 @@ import (
 func (shaman *Shaman) newTotemSpellConfig(baseCost float64, spellID int32) core.SpellConfig {
 	return core.SpellConfig{
 		ActionID: core.ActionID{SpellID: spellID},
+		ProcMask: core.ProcMaskEmpty, // like the fire totems: a drop can proc Dying Curse
 		Flags:    SpellFlagTotem | core.SpellFlagAPL,
 
 		ManaCost: core.ManaCostOptions{

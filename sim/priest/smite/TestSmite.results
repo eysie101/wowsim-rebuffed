@@ -168,8 +168,8 @@ dps_results: {
 dps_results: {
  key: "TestSmite-AllItems-DarkmoonCard:Death-42990"
  value: {
-  dps: 2855.92826
-  tps: 2406.4309
+  dps: 2855.67619
+  tps: 2406.27512
  }
 }
 dps_results: {
@@ -287,8 +287,8 @@ dps_results: {
 dps_results: {
  key: "TestSmite-AllItems-ExtractofNecromanticPower-40373"
  value: {
-  dps: 2846.94857
-  tps: 2398.26217
+  dps: 2849.79827
+  tps: 2400.64577
  }
 }
 dps_results: {
@@ -567,15 +567,15 @@ dps_results: {
 dps_results: {
  key: "TestSmite-AllItems-ReignoftheDead-47316"
  value: {
-  dps: 2965.40989
-  tps: 2506.23335
+  dps: 2964.92592
+  tps: 2505.99442
  }
 }
 dps_results: {
  key: "TestSmite-AllItems-ReignoftheDead-47477"
  value: {
-  dps: 2988.08626
-  tps: 2527.01752
+  dps: 2987.60228
+  tps: 2526.77859
  }
 }
 dps_results: {

@@ -161,8 +161,8 @@ dps_results: {
 dps_results: {
  key: "TestBalance-AllItems-DarkmoonCard:Death-42990"
  value: {
-  dps: 8398.88636
-  tps: 8189.67469
+  dps: 8403.32485
+  tps: 8195.28619
  }
 }
 dps_results: {
@@ -301,8 +301,8 @@ dps_results: {
 dps_results: {
  key: "TestBalance-AllItems-ExtractofNecromanticPower-40373"
  value: {
-  dps: 8420.7267
-  tps: 8212.4784
+  dps: 8424.59561
+  tps: 8216.34731
  }
 }
 dps_results: {
@@ -679,15 +679,15 @@ dps_results: {
 dps_results: {
  key: "TestBalance-AllItems-ReignoftheDead-47316"
  value: {
-  dps: 8668.42634
-  tps: 8450.15904
+  dps: 8677.62659
+  tps: 8458.82277
  }
 }
 dps_results: {
  key: "TestBalance-AllItems-ReignoftheDead-47477"
  value: {
-  dps: 8731.47207
-  tps: 8512.58056
+  dps: 8740.67231
+  tps: 8521.2443
  }
 }
 dps_results: {
@@ -1043,43 +1043,43 @@ dps_results: {
 dps_results: {
  key: "TestBalance-Settings-Tauren-p3_alliance-Default-basic_p3-FullBuffs-LongMultiTarget"
  value: {
-  dps: 17255.95915
-  tps: 19818.06222
+  dps: 17246.97927
+  tps: 19809.80367
  }
 }
 dps_results: {
  key: "TestBalance-Settings-Tauren-p3_alliance-Default-basic_p3-FullBuffs-LongSingleTarget"
  value: {
-  dps: 12267.57609
-  tps: 12057.8898
+  dps: 12280.40669
+  tps: 12071.40213
  }
 }
 dps_results: {
  key: "TestBalance-Settings-Tauren-p3_alliance-Default-basic_p3-FullBuffs-ShortSingleTarget"
  value: {
-  dps: 13441.50772
-  tps: 12614.36993
+  dps: 13455.80026
+  tps: 12628.66246
  }
 }
 dps_results: {
  key: "TestBalance-Settings-Tauren-p3_alliance-Default-basic_p3-NoBuffs-LongMultiTarget"
  value: {
-  dps: 7153.9385
-  tps: 8088.16136
+  dps: 7158.72122
+  tps: 8093.32835
  }
 }
 dps_results: {
  key: "TestBalance-Settings-Tauren-p3_alliance-Default-basic_p3-NoBuffs-LongSingleTarget"
  value: {
-  dps: 5033.13256
-  tps: 4940.4671
+  dps: 5036.84142
+  tps: 4944.53617
  }
 }
 dps_results: {
  key: "TestBalance-Settings-Tauren-p3_alliance-Default-basic_p3-NoBuffs-ShortSingleTarget"
  value: {
-  dps: 8262.02791
-  tps: 7986.79274
+  dps: 8269.64886
+  tps: 7994.41369
  }
 }
 dps_results: {

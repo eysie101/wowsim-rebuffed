@@ -842,6 +842,7 @@ func registerConjuredCD(agent Agent, consumes *proto.Consumes) {
 			ActionID:    actionID,
 			ProcMask:    ProcMaskEmpty,
 			SpellSchool: SpellSchoolFire,
+			Flags:       SpellFlagConsumableDamage,
 
 			DamageMultiplier: 1,
 			CritMultiplier:   character.DefaultSpellCritMultiplier(),
@@ -987,6 +988,7 @@ func (character *Character) newBasicExplosiveSpellConfig(sharedTimer *Timer, act
 		ActionID:    actionID,
 		SpellSchool: school,
 		ProcMask:    ProcMaskEmpty,
+		Flags:       SpellFlagConsumableDamage,
 
 		Cast: CastConfig{
 			CD: cooldown,

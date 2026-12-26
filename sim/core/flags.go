@@ -198,6 +198,8 @@ const (
 	SpellFlagPrepullPotion                                  // Indicates this spell is the prepull potion.
 	SpellFlagCombatPotion                                   // Indicates this spell is the combat potion.
 	SpellFlagTriggered
+	SpellFlagTotem            // Drops a totem.
+	SpellFlagConsumableDamage // Damage of a consumable: Flamecap Fire and explosives.
 
 	// Used to let agents categorize their spells.
 	SpellFlagAgentReserved1

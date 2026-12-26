@@ -24,6 +24,8 @@ func (shaman *Shaman) registerFireElementalTotem() {
 
 	shaman.FireElementalTotem = shaman.RegisterSpell(core.SpellConfig{
 		ActionID: actionID,
+		ProcMask: core.ProcMaskEmpty, // like the other totems: a drop can proc Dying Curse
+		Flags:    SpellFlagTotem,
 
 		ManaCost: core.ManaCostOptions{
 			BaseCost: 0.23,

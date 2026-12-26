@@ -21,6 +21,9 @@ type ProcStatBonusEffect struct {
 	PPM        float64
 	ICD        time.Duration
 
+	// Spells with one of these flags never roll the proc.
+	SpellFlagsExclude core.SpellFlag
+
 	// For ignoring a hardcoded spell.
 	IgnoreSpellID int32
 }
@@ -48,16 +51,17 @@ func newProcStatBonusEffect(config ProcStatBonusEffect) {
 		}
 
 		triggerAura := core.MakeProcTriggerAura(&character.Unit, core.ProcTrigger{
-			ActionID:   core.ActionID{ItemID: config.ID},
-			Name:       config.Name,
-			Callback:   config.Callback,
-			ProcMask:   config.ProcMask,
-			Outcome:    config.Outcome,
-			Harmful:    config.Harmful,
-			ProcChance: config.ProcChance,
-			PPM:        config.PPM,
-			ICD:        config.ICD,
-			Handler:    handler,
+			ActionID:          core.ActionID{ItemID: config.ID},
+			Name:              config.Name,
+			Callback:          config.Callback,
+			ProcMask:          config.ProcMask,
+			SpellFlagsExclude: config.SpellFlagsExclude,
+			Outcome:           config.Outcome,
+			Harmful:           config.Harmful,
+			ProcChance:        config.ProcChance,
+			PPM:               config.PPM,
+			ICD:               config.ICD,
+			Handler:           handler,
 		})
 		procAura.Icd = triggerAura.Icd
 	})
@@ -152,9 +156,11 @@ func init() {
 		Bonus:      stats.Stats{stats.SpellPower: 765},
 		Duration:   time.Second * 10,
 		Callback:   core.CallbackOnCastComplete,
-		ProcMask:   core.ProcMaskSpellOrProc,
+		ProcMask:   core.ProcMaskSpellOrProc | core.ProcMaskWeaponProc | core.ProcMaskEmpty,
 		ProcChance: 0.15,
 		ICD:        time.Second * 45,
+
+		SpellFlagsExclude: core.SpellFlagConsumableDamage,
 	})
 	newProcStatBonusEffect(ProcStatBonusEffect{
 		Name:       "Grim Toll",
@@ -178,6 +184,8 @@ func init() {
 		ProcMask:   core.ProcMaskSpellOrProc | core.ProcMaskWeaponProc | core.ProcMaskEmpty,
 		ProcChance: 0.10,
 		ICD:        time.Second * 45,
+
+		SpellFlagsExclude: core.SpellFlagConsumableDamage | core.SpellFlagTotem,
 	})
 	newProcStatBonusEffect(ProcStatBonusEffect{
 		Name:       "Mirror of Truth",
@@ -349,9 +357,11 @@ func init() {
 		Bonus:      stats.Stats{stats.SpellPower: 850},
 		Duration:   time.Second * 10,
 		Callback:   core.CallbackOnCastComplete,
-		ProcMask:   core.ProcMaskSpellDamage,
+		ProcMask:   core.ProcMaskSpellOrProc | core.ProcMaskWeaponProc | core.ProcMaskEmpty,
 		ProcChance: 0.1,
 		ICD:        time.Second * 45,
+
+		SpellFlagsExclude: core.SpellFlagConsumableDamage | core.SpellFlagTotem | core.SpellFlagHelpful, // harmful spells only
 	})
 	newProcStatBonusEffect(ProcStatBonusEffect{
 		Name:       "Show of Faith",
