@@ -37,6 +37,16 @@ const leftoversUrlBin = '/wowsim-rebuffed/assets/database/leftover_db.bin';
 // When changing this value, don't forget to change the html <link> for preloading!
 const READ_JSON = true;
 
+const WHITEMANE_SPELL_ICONS: Array<IconData> = [
+	{ id: 8251314, name: 'Lava Surge', icon: 'spell_shaman_lavaburst' },
+	{ id: 9250494, name: 'Purified Spirit', icon: 'spell_holy_mindsooth' },
+	{ id: 9250553, name: 'Crusader\'s Glory', icon: 'inv_bannerpvp_02' },
+	{ id: 9250561, name: 'Tentacles', icon: 'inv_misc_monstertail_06' },
+	{ id: 9250856, name: 'Reflection of Torment', icon: 'ability_rogue_sinistercalling' },
+	{ id: 9250858, name: 'Now is the time!', icon: 'ability_hunter_readiness' },
+	{ id: 9250860, name: 'Essence of Life', icon: 'spell_holy_searinglight' },
+];
+
 export class Database {
 	private static loadPromise: Promise<Database> | null = null;
 	static get(): Promise<Database> {
@@ -129,7 +139,7 @@ export class Database {
 			icon: gem.icon,
 		})));
 		db.itemIcons.forEach(data => this.itemIcons[data.id] = Promise.resolve(data));
-		db.spellIcons.forEach(data => this.spellIcons[data.id] = Promise.resolve(data));
+		db.spellIcons.concat(WHITEMANE_SPELL_ICONS).forEach(data => this.spellIcons[data.id] = Promise.resolve(data));
 		db.glyphIds.forEach(id => this.glyphIds.push(id));
 	}
 
