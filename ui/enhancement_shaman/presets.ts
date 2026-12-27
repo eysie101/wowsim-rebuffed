@@ -38,20 +38,22 @@ import { FULL_DEBUFFS, FULL_INDIVIDUAL_BUFFS, FULL_PARTY_BUFFS, FULL_RAID_BUFFS 
 // keep them in a separate file.
 
 import EnhaP1SpellGear from './gear_sets/enha_p1_spell.gear.json';
-export const ENHA_P1_SPELL_PRESET = PresetUtils.makePresetGear('ENHA P1 Spell', EnhaP1SpellGear);
+export const ENHA_P1_SPELL_PRESET = PresetUtils.makePresetGear('EYSIE P1 Spell', EnhaP1SpellGear);
 import EnhaP1WfGear from './gear_sets/enha_p1_wf.gear.json';
-export const ENHA_P1_WF_PRESET = PresetUtils.makePresetGear('ENHA P1 WF', EnhaP1WfGear);
-import EysieP2SpellGear from './gear_sets/eysie_p2_spell.gear.json';
-export const EYSIE_P2_SPELL_PRESET = PresetUtils.makePresetGear('EYSIE P2 Spell', EysieP2SpellGear);
+export const ENHA_P1_WF_PRESET = PresetUtils.makePresetGear('EYSIE P1 WF', EnhaP1WfGear);
+import EysieP2SpellGear1 from './gear_sets/eysie_p2_spell_1.gear.json';
+import EysieP2SpellGear2 from './gear_sets/eysie_p2_spell_2.gear.json';
+import EysieP2SpellGear3 from './gear_sets/eysie_p2_spell_3.gear.json';
+import EysieP2SpellGear4 from './gear_sets/eysie_p2_spell_4.gear.json';
+import EysieP2SpellGear5 from './gear_sets/eysie_p2_spell_5.gear.json';
+export const EYSIE_P2_SPELL_PRESETS = [EysieP2SpellGear1, EysieP2SpellGear2, EysieP2SpellGear3, EysieP2SpellGear4, EysieP2SpellGear5].map((gear, i) =>
+	PresetUtils.makePresetGear(`EYSIE P2 Spell - Setup ${i + 1}`, gear),
+);
 
 import EnhaP1SpellApl from './apls/enha_p1_spell.apl.json';
-export const ROTATION_ENHA_P1_SPELL = PresetUtils.makePresetAPLRotation('ENHA P1 Spell', EnhaP1SpellApl);
+export const ROTATION_ENHA_P1_SPELL = PresetUtils.makePresetAPLRotation('EYSIE P1 Spell', EnhaP1SpellApl);
 import EnhaP1WfApl from './apls/enha_p1_wf.apl.json';
-export const ROTATION_ENHA_P1_WF = PresetUtils.makePresetAPLRotation('ENHA P1 WF', EnhaP1WfApl);
-import EnhaP1SpellAoe3Apl from './apls/enha_p1_spell_aoe3.apl.json';
-export const ROTATION_ENHA_P1_SPELL_AOE3 = PresetUtils.makePresetAPLRotation('ENHA P1 Spell AoE 3+', EnhaP1SpellAoe3Apl);
-import EnhaP1WfAoe3Apl from './apls/enha_p1_wf_aoe3.apl.json';
-export const ROTATION_ENHA_P1_WF_AOE3 = PresetUtils.makePresetAPLRotation('ENHA P1 WF AoE 3+', EnhaP1WfAoe3Apl);
+export const ROTATION_ENHA_P1_WF = PresetUtils.makePresetAPLRotation('EYSIE P1 WF', EnhaP1WfApl);
 import EysieP2SpellApl from './apls/eysie_p2_spell.apl.json';
 export const ROTATION_EYSIE_P2_SPELL = PresetUtils.makePresetAPLRotation('EYSIE P2 Spell', EysieP2SpellApl);
 
@@ -63,7 +65,7 @@ export const ROTATION_WOWSIMS_P1_WF = PresetUtils.makePresetAPLRotation('wowsims
 // Default talents. Uses the wowhead calculator format, make the talents on
 // https://wowhead.com/wotlk/talent-calc and copy the numbers in the url.
 export const EnhaP1SpellTalents = {
-	name: 'ENHA P1 Spell',
+	name: 'EYSIE P1 Spell',
 	data: SavedTalents.create({
 		talentsString: '053030152-00505033105001333031130231051',
 		glyphs: Glyphs.create({
@@ -76,7 +78,7 @@ export const EnhaP1SpellTalents = {
 };
 
 export const EnhaP1WfTalents = {
-	name: 'ENHA P1 WF',
+	name: 'EYSIE P1 WF',
 	data: SavedTalents.create({
 		talentsString: '053030152-00505033105001333031130231051',
 		glyphs: Glyphs.create({
@@ -175,37 +177,19 @@ const enhaRaid = {
 	individualBuffs: IndividualBuffs.create({ ...FULL_INDIVIDUAL_BUFFS, judgementsOfTheWise: false }),
 	debuffs: Debuffs.create({ ...FULL_DEBUFFS }),
 };
-const enhaWfAoeTalents = SavedTalents.create({
-	...EnhaP1WfTalents.data,
-	glyphs: Glyphs.create({
-		major1: ShamanMajorGlyph.GlyphOfFireNova,
-		major2: ShamanMajorGlyph.GlyphOfFlametongueWeapon,
-		major3: ShamanMajorGlyph.GlyphOfFeralSpirit,
-	}),
-});
 
 export const BUILD_ENHA_P1_SPELL: PresetUtils.PresetBuild<Spec.SpecEnhancementShaman> = {
-	name: 'ENHA P1 Spell', gear: ENHA_P1_SPELL_PRESET, talents: EnhaP1SpellTalents.data, rotation: ROTATION_ENHA_P1_SPELL,
+	name: 'EYSIE P1 Spell', gear: ENHA_P1_SPELL_PRESET, talents: EnhaP1SpellTalents.data, rotation: ROTATION_ENHA_P1_SPELL,
 	specOptions: enhaSpellOptions, consumes: enhaSpellConsumes, ...enhaRaid,
 	encounter: { duration: 240, durationVariation: 5, numTargets: 1 },
 };
 export const BUILD_ENHA_P1_WF: PresetUtils.PresetBuild<Spec.SpecEnhancementShaman> = {
-	name: 'ENHA P1 WF', gear: ENHA_P1_WF_PRESET, talents: EnhaP1WfTalents.data, rotation: ROTATION_ENHA_P1_WF,
+	name: 'EYSIE P1 WF', gear: ENHA_P1_WF_PRESET, talents: EnhaP1WfTalents.data, rotation: ROTATION_ENHA_P1_WF,
 	specOptions: enhaWfOptions, consumes: enhaWfConsumes, ...enhaRaid,
 	encounter: { duration: 240, durationVariation: 5, numTargets: 1 },
 };
-export const BUILD_ENHA_P1_SPELL_AOE3: PresetUtils.PresetBuild<Spec.SpecEnhancementShaman> = {
-	name: 'ENHA P1 Spell AoE 3+', gear: ENHA_P1_SPELL_PRESET, talents: EnhaP1SpellTalents.data, rotation: ROTATION_ENHA_P1_SPELL_AOE3,
-	specOptions: enhaSpellOptions, consumes: enhaSpellConsumes, ...enhaRaid,
-	encounter: { duration: 240, durationVariation: 5, numTargets: 3 },
-};
-export const BUILD_ENHA_P1_WF_AOE3: PresetUtils.PresetBuild<Spec.SpecEnhancementShaman> = {
-	name: 'ENHA P1 WF AoE 3+', gear: ENHA_P1_WF_PRESET, talents: enhaWfAoeTalents, rotation: ROTATION_ENHA_P1_WF_AOE3,
-	specOptions: enhaWfOptions, consumes: enhaWfConsumes, ...enhaRaid,
-	encounter: { duration: 240, durationVariation: 5, numTargets: 3 },
-};
-export const BUILD_EYSIE_P2_SPELL: PresetUtils.PresetBuild<Spec.SpecEnhancementShaman> = {
-	name: 'EYSIE P2 Spell', gear: EYSIE_P2_SPELL_PRESET, talents: EysieP2SpellTalents.data, rotation: ROTATION_EYSIE_P2_SPELL,
+export const BUILDS_EYSIE_P2_SPELL: PresetUtils.PresetBuild<Spec.SpecEnhancementShaman>[] = EYSIE_P2_SPELL_PRESETS.map(gear => ({
+	name: gear.name, gear, talents: EysieP2SpellTalents.data, rotation: ROTATION_EYSIE_P2_SPELL,
 	specOptions: EnhancementShamanOptions.create({
 		...enhaSpellOptions,
 		totems: ShamanTotems.create({ ...enhaTotems, water: WaterTotem.ManaSpringTotem }),
@@ -224,7 +208,7 @@ export const BUILD_EYSIE_P2_SPELL: PresetUtils.PresetBuild<Spec.SpecEnhancementS
 	individualBuffs: IndividualBuffs.create({ ...FULL_INDIVIDUAL_BUFFS }),
 	debuffs: Debuffs.create({ ...FULL_DEBUFFS }),
 	encounter: { duration: 175, durationVariation: 25, numTargets: 1 },
-};
+}));
 
 import WowsimsP1Gear from './gear_sets/p1.gear.json';
 export const WOWSIMS_P1_GEAR = PresetUtils.makePresetGear('wowsims P1', WowsimsP1Gear);
