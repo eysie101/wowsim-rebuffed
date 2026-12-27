@@ -212,6 +212,10 @@ export const BUILDS_EYSIE_P2_SPELL: PresetUtils.PresetBuild<Spec.SpecEnhancement
 
 import WowsimsP1Gear from './gear_sets/p1.gear.json';
 export const WOWSIMS_P1_GEAR = PresetUtils.makePresetGear('wowsims P1', WowsimsP1Gear);
+import WowsimsP2SpellGear from './gear_sets/p2_ft.gear.json';
+export const WOWSIMS_P2_SPELL_GEAR = PresetUtils.makePresetGear('wowsims P2 Spell', WowsimsP2SpellGear);
+import WowsimsP2WfGear from './gear_sets/p2_wf.gear.json';
+export const WOWSIMS_P2_WF_GEAR = PresetUtils.makePresetGear('wowsims P2 WF', WowsimsP2WfGear);
 export const WowsimsP1Talents = {
 	name: 'wowsims P1',
 	data: SavedTalents.create({
@@ -256,4 +260,10 @@ export const BUILD_WOWSIMS_P1_WF: PresetUtils.PresetBuild<Spec.SpecEnhancementSh
 		totems: wowsimsTotems,
 	}),
 	consumes: wowsimsConsumes,
+};
+export const BUILD_WOWSIMS_P2_SPELL: PresetUtils.PresetBuild<Spec.SpecEnhancementShaman> = {
+	...BUILD_WOWSIMS_P1_SPELL, name: 'wowsims P2 Spell', gear: WOWSIMS_P2_SPELL_GEAR,
+};
+export const BUILD_WOWSIMS_P2_WF: PresetUtils.PresetBuild<Spec.SpecEnhancementShaman> = {
+	...BUILD_WOWSIMS_P1_WF, name: 'wowsims P2 WF', gear: WOWSIMS_P2_WF_GEAR,
 };

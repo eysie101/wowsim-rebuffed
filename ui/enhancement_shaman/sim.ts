@@ -172,6 +172,8 @@ const SPEC_CONFIG = registerSpecConfig(Spec.SpecEnhancementShaman, {
 			...Presets.BUILDS_EYSIE_P2_SPELL,
 			Presets.BUILD_WOWSIMS_P1_SPELL,
 			Presets.BUILD_WOWSIMS_P1_WF,
+			Presets.BUILD_WOWSIMS_P2_SPELL,
+			Presets.BUILD_WOWSIMS_P2_WF,
 		],
 		firstVisitBuild: Presets.BUILDS_EYSIE_P2_SPELL[0],
 		// Preset gear configurations that the user can quickly select.
@@ -180,6 +182,8 @@ const SPEC_CONFIG = registerSpecConfig(Spec.SpecEnhancementShaman, {
 			Presets.ENHA_P1_WF_PRESET,
 			...Presets.EYSIE_P2_SPELL_PRESETS,
 			Presets.WOWSIMS_P1_GEAR,
+			Presets.WOWSIMS_P2_SPELL_GEAR,
+			Presets.WOWSIMS_P2_WF_GEAR,
 		],
 	},
 
