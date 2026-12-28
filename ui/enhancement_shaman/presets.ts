@@ -43,35 +43,30 @@ export const ENHA_P1_SPELL_PRESET = PresetUtils.makePresetGear('EYSIE P1 Spell',
 import EnhaP1WfGear from './gear_sets/enha_p1_wf.gear.json';
 export const ENHA_P1_WF_PRESET = PresetUtils.makePresetGear('EYSIE P1 WF', EnhaP1WfGear);
 import EysieP2SpellGear1 from './gear_sets/eysie_p2_spell_1.gear.json';
-import EysieP2SpellGear1Comet from './gear_sets/eysie_p2_spell_1_2.gear.json';
 import EysieP2SpellGear2 from './gear_sets/eysie_p2_spell_2.gear.json';
-import EysieP2SpellGear2Comet from './gear_sets/eysie_p2_spell_2_2.gear.json';
 import EysieP2SpellGear3 from './gear_sets/eysie_p2_spell_3.gear.json';
-import EysieP2SpellGear3Comet from './gear_sets/eysie_p2_spell_3_2.gear.json';
 import EysieP2SpellGear4 from './gear_sets/eysie_p2_spell_4.gear.json';
-import EysieP2SpellGear4Comet from './gear_sets/eysie_p2_spell_4_2.gear.json';
 import EysieP2SpellGear5 from './gear_sets/eysie_p2_spell_5.gear.json';
-import EysieP2SpellGear5Comet from './gear_sets/eysie_p2_spell_5_2.gear.json';
 import EysieP2SpellGear6 from './gear_sets/eysie_p2_spell_6.gear.json';
-import EysieP2SpellGear6Comet from './gear_sets/eysie_p2_spell_6_2.gear.json';
-export const EYSIE_P2_SPELL_PRESETS = [
-	[EysieP2SpellGear1, EysieP2SpellGear1Comet],
-	[EysieP2SpellGear2, EysieP2SpellGear2Comet],
-	[EysieP2SpellGear3, EysieP2SpellGear3Comet],
-	[EysieP2SpellGear4, EysieP2SpellGear4Comet],
-	[EysieP2SpellGear5, EysieP2SpellGear5Comet],
-	[EysieP2SpellGear6, EysieP2SpellGear6Comet],
-].flatMap(([gear, comet], i) => [
-	PresetUtils.makePresetGear(`EYSIE P2 Spell - Setup ${i + 1}`, gear),
-	PresetUtils.makePresetGear(`EYSIE P2 Spell - Setup ${i + 1}-2`, comet),
-]);
+import EysieP2SpellGearCT1 from './gear_sets/eysie_p2_spell_ct_1.gear.json';
+import EysieP2SpellGearCT2 from './gear_sets/eysie_p2_spell_ct_2.gear.json';
+import EysieP2SpellGearCT3 from './gear_sets/eysie_p2_spell_ct_3.gear.json';
+import EysieP2SpellGearCT4 from './gear_sets/eysie_p2_spell_ct_4.gear.json';
+import EysieP2SpellGearCT5 from './gear_sets/eysie_p2_spell_ct_5.gear.json';
+import EysieP2SpellGearCT6 from './gear_sets/eysie_p2_spell_ct_6.gear.json';
+export const EYSIE_P2_SPELL_PRESETS = Object.entries({
+	DC: [EysieP2SpellGear1, EysieP2SpellGear2, EysieP2SpellGear3, EysieP2SpellGear4, EysieP2SpellGear5, EysieP2SpellGear6],
+	CT: [EysieP2SpellGearCT1, EysieP2SpellGearCT2, EysieP2SpellGearCT3, EysieP2SpellGearCT4, EysieP2SpellGearCT5, EysieP2SpellGearCT6],
+}).flatMap(([trinket, gears]) => gears.map((gear, i) => PresetUtils.makePresetGear(`EYSIE P2 Spell - Setup ${i + 1} (${trinket})`, gear)));
 
 import EnhaP1SpellApl from './apls/enha_p1_spell.apl.json';
 export const ROTATION_ENHA_P1_SPELL = PresetUtils.makePresetAPLRotation('EYSIE P1 Spell', EnhaP1SpellApl);
 import EnhaP1WfApl from './apls/enha_p1_wf.apl.json';
 export const ROTATION_ENHA_P1_WF = PresetUtils.makePresetAPLRotation('EYSIE P1 WF', EnhaP1WfApl);
 import EysieP2SpellApl from './apls/eysie_p2_spell.apl.json';
-export const ROTATION_EYSIE_P2_SPELL = PresetUtils.makePresetAPLRotation('EYSIE P2 Spell', EysieP2SpellApl);
+export const ROTATION_EYSIE_P2_SPELL_DC = PresetUtils.makePresetAPLRotation('EYSIE P2 Spell (DC)', EysieP2SpellApl);
+import EysieP2SpellCTApl from './apls/eysie_p2_spell_ct.apl.json';
+export const ROTATION_EYSIE_P2_SPELL_CT = PresetUtils.makePresetAPLRotation('EYSIE P2 Spell (CT)', EysieP2SpellCTApl);
 
 import WowsimsP1SpellApl from './apls/default_ft.apl.json';
 export const ROTATION_WOWSIMS_P1_SPELL = PresetUtils.makePresetAPLRotation('wowsims P1 Spell', WowsimsP1SpellApl);
@@ -207,7 +202,8 @@ export const BUILD_ENHA_P1_WF: PresetUtils.PresetBuild<Spec.SpecEnhancementShama
 	encounter: { duration: 240, durationVariation: 5, numTargets: 1 },
 };
 export const BUILDS_EYSIE_P2_SPELL: PresetUtils.PresetBuild<Spec.SpecEnhancementShaman>[] = EYSIE_P2_SPELL_PRESETS.map(gear => ({
-	name: gear.name, gear, talents: EysieP2SpellTalents.data, rotation: ROTATION_EYSIE_P2_SPELL,
+	name: gear.name, gear, talents: EysieP2SpellTalents.data,
+	rotation: gear.name.endsWith('(CT)') ? ROTATION_EYSIE_P2_SPELL_CT : ROTATION_EYSIE_P2_SPELL_DC,
 	specOptions: EnhancementShamanOptions.create({
 		...enhaSpellOptions,
 		totems: ShamanTotems.create({ ...enhaTotems, water: WaterTotem.ManaSpringTotem }),

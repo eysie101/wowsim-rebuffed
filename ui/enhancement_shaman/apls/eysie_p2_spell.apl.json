@@ -84,10 +84,90 @@
 											}
 										},
 										{
-											"auraIsActive": {
-												"auraId": {
-													"spellId": 53909
-												}
+											"or": {
+												"vals": [
+													{
+														"cmp": {
+															"op": "OpLe",
+															"lhs": {
+																"auraRemainingTime": {
+																	"auraId": {
+																		"spellId": 64713
+																	}
+																}
+															},
+															"rhs": {
+																"const": {
+																	"val": "1.75s"
+																}
+															}
+														}
+													},
+													{
+														"cmp": {
+															"op": "OpLe",
+															"lhs": {
+																"auraRemainingTime": {
+																	"auraId": {
+																		"spellId": 60494
+																	}
+																}
+															},
+															"rhs": {
+																"const": {
+																	"val": "1.75s"
+																}
+															}
+														}
+													},
+													{
+														"cmp": {
+															"op": "OpLe",
+															"lhs": {
+																"auraRemainingTime": {
+																	"auraId": {
+																		"spellId": 55637
+																	}
+																}
+															},
+															"rhs": {
+																"const": {
+																	"val": "1.75s"
+																}
+															}
+														}
+													},
+													{
+														"and": {
+															"vals": [
+																{
+																	"auraIsActive": {
+																		"auraId": {
+																			"itemId": 40212
+																		}
+																	}
+																},
+																{
+																	"cmp": {
+																		"op": "OpLe",
+																		"lhs": {
+																			"auraRemainingTime": {
+																				"auraId": {
+																					"itemId": 40212
+																				}
+																			}
+																		},
+																		"rhs": {
+																			"const": {
+																				"val": "1.75s"
+																			}
+																		}
+																	}
+																}
+															]
+														}
+													}
+												]
 											}
 										}
 									]
@@ -151,11 +231,23 @@
 											}
 										},
 										{
-											"not": {
-												"val": {
+											"cmp": {
+												"op": "OpEq",
+												"lhs": {
 													"auraIsActive": {
 														"auraId": {
-															"spellId": 64713
+															"spellId": 60494
+														}
+													}
+												},
+												"rhs": {
+													"not": {
+														"val": {
+															"auraIsActive": {
+																"auraId": {
+																	"spellId": 64713
+																}
+															}
 														}
 													}
 												}
@@ -192,23 +284,41 @@
 											}
 										},
 										{
-											"not": {
-												"val": {
+											"cmp": {
+												"op": "OpEq",
+												"lhs": {
 													"auraIsActive": {
 														"auraId": {
-															"spellId": 64713
+															"spellId": 55637
 														}
 													}
-												}
-											}
-										},
-										{
-											"not": {
-												"val": {
-													"auraIsActive": {
-														"auraId": {
-															"spellId": 60494
-														}
+												},
+												"rhs": {
+													"and": {
+														"vals": [
+															{
+																"not": {
+																	"val": {
+																		"auraIsActive": {
+																			"auraId": {
+																				"spellId": 64713
+																			}
+																		}
+																	}
+																}
+															},
+															{
+																"not": {
+																	"val": {
+																		"auraIsActive": {
+																			"auraId": {
+																				"spellId": 60494
+																			}
+																		}
+																	}
+																}
+															}
+														]
 													}
 												}
 											}
@@ -222,7 +332,7 @@
 										{
 											"auraIsActive": {
 												"auraId": {
-													"spellId": 53909
+													"itemId": 40212
 												}
 											}
 										},
@@ -232,7 +342,7 @@
 												"lhs": {
 													"auraRemainingTime": {
 														"auraId": {
-															"spellId": 53909
+															"itemId": 40212
 														}
 													}
 												},
@@ -244,34 +354,52 @@
 											}
 										},
 										{
-											"not": {
-												"val": {
+											"cmp": {
+												"op": "OpEq",
+												"lhs": {
 													"auraIsActive": {
 														"auraId": {
-															"spellId": 64713
+															"itemId": 40212
 														}
 													}
-												}
-											}
-										},
-										{
-											"not": {
-												"val": {
-													"auraIsActive": {
-														"auraId": {
-															"spellId": 60494
-														}
-													}
-												}
-											}
-										},
-										{
-											"not": {
-												"val": {
-													"auraIsActive": {
-														"auraId": {
-															"spellId": 55637
-														}
+												},
+												"rhs": {
+													"and": {
+														"vals": [
+															{
+																"not": {
+																	"val": {
+																		"auraIsActive": {
+																			"auraId": {
+																				"spellId": 64713
+																			}
+																		}
+																	}
+																}
+															},
+															{
+																"not": {
+																	"val": {
+																		"auraIsActive": {
+																			"auraId": {
+																				"spellId": 60494
+																			}
+																		}
+																	}
+																}
+															},
+															{
+																"not": {
+																	"val": {
+																		"auraIsActive": {
+																			"auraId": {
+																				"spellId": 55637
+																			}
+																		}
+																	}
+																}
+															}
+														]
 													}
 												}
 											}
@@ -320,7 +448,7 @@
 												"val": {
 													"auraIsActive": {
 														"auraId": {
-															"spellId": 53909
+															"itemId": 40212
 														}
 													}
 												}
