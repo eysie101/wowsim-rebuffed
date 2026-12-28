@@ -1002,43 +1002,43 @@ dps_results: {
 dps_results: {
  key: "TestEnhancement-Settings-Orc-enha_p1_spell-FT-enha_p1_spell-FullBuffs-LongMultiTarget"
  value: {
-  dps: 24001.55598
-  tps: 14113.88489
+  dps: 23991.46525
+  tps: 14093.30387
  }
 }
 dps_results: {
  key: "TestEnhancement-Settings-Orc-enha_p1_spell-FT-enha_p1_spell-FullBuffs-LongSingleTarget"
  value: {
-  dps: 8122.90582
-  tps: 4795.67532
+  dps: 8126.16184
+  tps: 4795.57647
  }
 }
 dps_results: {
  key: "TestEnhancement-Settings-Orc-enha_p1_spell-FT-enha_p1_spell-FullBuffs-ShortSingleTarget"
  value: {
-  dps: 10126.14234
-  tps: 5344.02886
+  dps: 10133.99347
+  tps: 5343.79006
  }
 }
 dps_results: {
  key: "TestEnhancement-Settings-Orc-enha_p1_spell-FT-enha_p1_spell-NoBuffs-LongMultiTarget"
  value: {
-  dps: 10563.02158
-  tps: 6183.73277
+  dps: 10585.60142
+  tps: 6183.66824
  }
 }
 dps_results: {
  key: "TestEnhancement-Settings-Orc-enha_p1_spell-FT-enha_p1_spell-NoBuffs-LongSingleTarget"
  value: {
-  dps: 4099.22232
-  tps: 2320.33356
+  dps: 4106.25657
+  tps: 2320.30169
  }
 }
 dps_results: {
  key: "TestEnhancement-Settings-Orc-enha_p1_spell-FT-enha_p1_spell-NoBuffs-ShortSingleTarget"
  value: {
-  dps: 6343.49697
-  tps: 3227.36678
+  dps: 6360.29956
+  tps: 3227.34191
  }
 }
 dps_results: {

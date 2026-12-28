@@ -47,6 +47,15 @@
 		},
 		{
 			"action": {
+				"castSpell": {
+					"spellId": {
+						"spellId": 33697
+					}
+				}
+			}
+		},
+		{
+			"action": {
 				"condition": {
 					"or": {
 						"vals": [
