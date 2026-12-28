@@ -1,4 +1,4 @@
-import { REPO_NAME } from '../constants/other.js'
+import { ENHANCEMENT_REACTION_TIME_MS, REPO_NAME } from '../constants/other.js'
 import { camelToSnakeCase } from '../utils.js';
 import { getEnumValues } from '../utils.js';
 import { intersection } from '../utils.js';
@@ -692,9 +692,10 @@ export const specTypeFunctions: Record<Spec, SpecTypeFunctions<any>> = {
 		optionsCopy: (a) => EnhancementShamanOptions.clone(a as EnhancementShamanOptions),
 		optionsToJson: (a) => EnhancementShamanOptions.toJson(a as EnhancementShamanOptions),
 		optionsFromJson: (obj) => EnhancementShamanOptions.fromJson(obj),
-		optionsFromPlayer: (player) => player.spec.oneofKind == 'enhancementShaman'
-			? player.spec.enhancementShaman.options || EnhancementShamanOptions.create()
-			: EnhancementShamanOptions.create(),
+		optionsFromPlayer: (player) => {
+			const options = (player.spec.oneofKind == 'enhancementShaman' && player.spec.enhancementShaman.options) || EnhancementShamanOptions.create();
+			return { ...options, reactionTimeMs: options.reactionTimeMs ?? ENHANCEMENT_REACTION_TIME_MS };
+		},
 	},
 	[Spec.SpecRestorationShaman]: {
 		rotationCreate: () => RestorationShamanRotation.create(),

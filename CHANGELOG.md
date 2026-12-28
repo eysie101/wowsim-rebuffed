@@ -1,5 +1,10 @@
 # Changes
 
+## 2026-12-28
+
+- Enhancement: in the EYSIE P2 Spell rotation, Fire Elemental Totem waits for the highest spell power. It is dropped when Flare of the Heavens, Dying Curse, Lightweave Embroidery and Potion of Wild Magic are all up, otherwise just before the strongest one that is up runs out, and after 20 sec if none is up.
+- Enhancement: new setting Reaction Time, 250 ms by default. Every action starts this long after the end of the global cooldown or cast before it, so the DPS shown is lower than before; 0 acts at once, as before.
+
 ## 2026-12-26
 
 - Items: Dying Curse and Flare of the Heavens also proc from Flametongue Attack, Lightning Shield orbs, warlock curses and other effects; Flare of the Heavens also from Mind Flay's ticks and Ignite.

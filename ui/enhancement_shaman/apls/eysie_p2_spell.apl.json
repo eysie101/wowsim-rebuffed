@@ -47,6 +47,304 @@
 		},
 		{
 			"action": {
+				"condition": {
+					"or": {
+						"vals": [
+							{
+								"and": {
+									"vals": [
+										{
+											"auraIsActive": {
+												"auraId": {
+													"spellId": 64713
+												}
+											}
+										},
+										{
+											"auraIsActive": {
+												"auraId": {
+													"spellId": 60494
+												}
+											}
+										},
+										{
+											"auraIsActive": {
+												"auraId": {
+													"spellId": 55637
+												}
+											}
+										},
+										{
+											"auraIsActive": {
+												"auraId": {
+													"spellId": 53909
+												}
+											}
+										}
+									]
+								}
+							},
+							{
+								"and": {
+									"vals": [
+										{
+											"auraIsActive": {
+												"auraId": {
+													"spellId": 64713
+												}
+											}
+										},
+										{
+											"cmp": {
+												"op": "OpLe",
+												"lhs": {
+													"auraRemainingTime": {
+														"auraId": {
+															"spellId": 64713
+														}
+													}
+												},
+												"rhs": {
+													"const": {
+														"val": "1.75s"
+													}
+												}
+											}
+										}
+									]
+								}
+							},
+							{
+								"and": {
+									"vals": [
+										{
+											"auraIsActive": {
+												"auraId": {
+													"spellId": 60494
+												}
+											}
+										},
+										{
+											"cmp": {
+												"op": "OpLe",
+												"lhs": {
+													"auraRemainingTime": {
+														"auraId": {
+															"spellId": 60494
+														}
+													}
+												},
+												"rhs": {
+													"const": {
+														"val": "1.75s"
+													}
+												}
+											}
+										},
+										{
+											"not": {
+												"val": {
+													"auraIsActive": {
+														"auraId": {
+															"spellId": 64713
+														}
+													}
+												}
+											}
+										}
+									]
+								}
+							},
+							{
+								"and": {
+									"vals": [
+										{
+											"auraIsActive": {
+												"auraId": {
+													"spellId": 55637
+												}
+											}
+										},
+										{
+											"cmp": {
+												"op": "OpLe",
+												"lhs": {
+													"auraRemainingTime": {
+														"auraId": {
+															"spellId": 55637
+														}
+													}
+												},
+												"rhs": {
+													"const": {
+														"val": "1.75s"
+													}
+												}
+											}
+										},
+										{
+											"not": {
+												"val": {
+													"auraIsActive": {
+														"auraId": {
+															"spellId": 64713
+														}
+													}
+												}
+											}
+										},
+										{
+											"not": {
+												"val": {
+													"auraIsActive": {
+														"auraId": {
+															"spellId": 60494
+														}
+													}
+												}
+											}
+										}
+									]
+								}
+							},
+							{
+								"and": {
+									"vals": [
+										{
+											"auraIsActive": {
+												"auraId": {
+													"spellId": 53909
+												}
+											}
+										},
+										{
+											"cmp": {
+												"op": "OpLe",
+												"lhs": {
+													"auraRemainingTime": {
+														"auraId": {
+															"spellId": 53909
+														}
+													}
+												},
+												"rhs": {
+													"const": {
+														"val": "1.75s"
+													}
+												}
+											}
+										},
+										{
+											"not": {
+												"val": {
+													"auraIsActive": {
+														"auraId": {
+															"spellId": 64713
+														}
+													}
+												}
+											}
+										},
+										{
+											"not": {
+												"val": {
+													"auraIsActive": {
+														"auraId": {
+															"spellId": 60494
+														}
+													}
+												}
+											}
+										},
+										{
+											"not": {
+												"val": {
+													"auraIsActive": {
+														"auraId": {
+															"spellId": 55637
+														}
+													}
+												}
+											}
+										}
+									]
+								}
+							},
+							{
+								"and": {
+									"vals": [
+										{
+											"not": {
+												"val": {
+													"auraIsActive": {
+														"auraId": {
+															"spellId": 64713
+														}
+													}
+												}
+											}
+										},
+										{
+											"not": {
+												"val": {
+													"auraIsActive": {
+														"auraId": {
+															"spellId": 60494
+														}
+													}
+												}
+											}
+										},
+										{
+											"not": {
+												"val": {
+													"auraIsActive": {
+														"auraId": {
+															"spellId": 55637
+														}
+													}
+												}
+											}
+										},
+										{
+											"not": {
+												"val": {
+													"auraIsActive": {
+														"auraId": {
+															"spellId": 53909
+														}
+													}
+												}
+											}
+										},
+										{
+											"cmp": {
+												"op": "OpGe",
+												"lhs": {
+													"currentTime": {}
+												},
+												"rhs": {
+													"const": {
+														"val": "20s"
+													}
+												}
+											}
+										}
+									]
+								}
+							}
+						]
+					}
+				},
+				"castSpell": {
+					"spellId": {
+						"spellId": 2894
+					}
+				}
+			}
+		},
+		{
+			"action": {
 				"autocastOtherCooldowns": {}
 			}
 		},

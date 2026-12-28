@@ -136,6 +136,7 @@ const SPEC_CONFIG = registerSpecConfig(Spec.SpecEnhancementShaman, {
 	otherInputs: {
 		inputs: [
 			ShamanInputs.SyncTypeInput,
+			ShamanInputs.ReactionTimeInput,
 			OtherInputs.TankAssignment,
 			OtherInputs.InFrontOfTarget,
 		],

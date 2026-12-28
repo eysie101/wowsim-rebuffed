@@ -31,6 +31,7 @@ import {
 } from '../core/proto/shaman.js';
 
 import * as PresetUtils from '../core/preset_utils.js';
+import { ENHANCEMENT_REACTION_TIME_MS as reactionTimeMs } from '../core/constants/other.js';
 import { FULL_DEBUFFS, FULL_INDIVIDUAL_BUFFS, FULL_PARTY_BUFFS, FULL_RAID_BUFFS } from '../core/constants/full_raid_buffs.js';
 
 // Preset options for this spec.
@@ -42,13 +43,28 @@ export const ENHA_P1_SPELL_PRESET = PresetUtils.makePresetGear('EYSIE P1 Spell',
 import EnhaP1WfGear from './gear_sets/enha_p1_wf.gear.json';
 export const ENHA_P1_WF_PRESET = PresetUtils.makePresetGear('EYSIE P1 WF', EnhaP1WfGear);
 import EysieP2SpellGear1 from './gear_sets/eysie_p2_spell_1.gear.json';
+import EysieP2SpellGear1Comet from './gear_sets/eysie_p2_spell_1_2.gear.json';
 import EysieP2SpellGear2 from './gear_sets/eysie_p2_spell_2.gear.json';
+import EysieP2SpellGear2Comet from './gear_sets/eysie_p2_spell_2_2.gear.json';
 import EysieP2SpellGear3 from './gear_sets/eysie_p2_spell_3.gear.json';
+import EysieP2SpellGear3Comet from './gear_sets/eysie_p2_spell_3_2.gear.json';
 import EysieP2SpellGear4 from './gear_sets/eysie_p2_spell_4.gear.json';
+import EysieP2SpellGear4Comet from './gear_sets/eysie_p2_spell_4_2.gear.json';
 import EysieP2SpellGear5 from './gear_sets/eysie_p2_spell_5.gear.json';
-export const EYSIE_P2_SPELL_PRESETS = [EysieP2SpellGear1, EysieP2SpellGear2, EysieP2SpellGear3, EysieP2SpellGear4, EysieP2SpellGear5].map((gear, i) =>
+import EysieP2SpellGear5Comet from './gear_sets/eysie_p2_spell_5_2.gear.json';
+import EysieP2SpellGear6 from './gear_sets/eysie_p2_spell_6.gear.json';
+import EysieP2SpellGear6Comet from './gear_sets/eysie_p2_spell_6_2.gear.json';
+export const EYSIE_P2_SPELL_PRESETS = [
+	[EysieP2SpellGear1, EysieP2SpellGear1Comet],
+	[EysieP2SpellGear2, EysieP2SpellGear2Comet],
+	[EysieP2SpellGear3, EysieP2SpellGear3Comet],
+	[EysieP2SpellGear4, EysieP2SpellGear4Comet],
+	[EysieP2SpellGear5, EysieP2SpellGear5Comet],
+	[EysieP2SpellGear6, EysieP2SpellGear6Comet],
+].flatMap(([gear, comet], i) => [
 	PresetUtils.makePresetGear(`EYSIE P2 Spell - Setup ${i + 1}`, gear),
-);
+	PresetUtils.makePresetGear(`EYSIE P2 Spell - Setup ${i + 1}-2`, comet),
+]);
 
 import EnhaP1SpellApl from './apls/enha_p1_spell.apl.json';
 export const ROTATION_ENHA_P1_SPELL = PresetUtils.makePresetAPLRotation('EYSIE P1 Spell', EnhaP1SpellApl);
@@ -67,10 +83,10 @@ export const ROTATION_WOWSIMS_P1_WF = PresetUtils.makePresetAPLRotation('wowsims
 export const EnhaP1SpellTalents = {
 	name: 'EYSIE P1 Spell',
 	data: SavedTalents.create({
-		talentsString: '053030152-00505033105001333031130231051',
+		talentsString: '053031152-00505033005001333031130231051',
 		glyphs: Glyphs.create({
-			major1: ShamanMajorGlyph.GlyphOfFireNova,
-			major2: ShamanMajorGlyph.GlyphOfFlametongueWeapon,
+			major1: ShamanMajorGlyph.GlyphOfFlametongueWeapon,
+			major2: ShamanMajorGlyph.GlyphOfLava,
 			major3: ShamanMajorGlyph.GlyphOfStormstrike,
 			//minor glyphs dont affect damage done, all convenience/QoL
 		})
@@ -104,6 +120,7 @@ export const EysieP2SpellTalents = {
 };
 
 export const DefaultOptions = EnhancementShamanOptions.create({
+	reactionTimeMs,
 	shield: ShamanShield.LightningShield,
 	imbueMh: ShamanImbue.FlametongueWeapon,
 	imbueOh: ShamanImbue.FlametongueWeapon,
@@ -155,6 +172,7 @@ const enhaTotems = ShamanTotems.create({
 	useFireElemental: true,
 });
 const enhaSpellOptions = EnhancementShamanOptions.create({
+	reactionTimeMs,
 	shield: ShamanShield.LightningShield,
 	syncType: ShamanSyncType.Auto,
 	imbueMh: ShamanImbue.FlametongueWeapon,
@@ -242,6 +260,7 @@ const wowsimsConsumes = Consumes.create({
 export const BUILD_WOWSIMS_P1_SPELL: PresetUtils.PresetBuild<Spec.SpecEnhancementShaman> = {
 	name: 'wowsims P1 Spell', gear: WOWSIMS_P1_GEAR, talents: WowsimsP1Talents.data, rotation: ROTATION_WOWSIMS_P1_SPELL,
 	specOptions: EnhancementShamanOptions.create({
+		reactionTimeMs,
 		shield: ShamanShield.LightningShield,
 		syncType: ShamanSyncType.Auto,
 		imbueMh: ShamanImbue.FlametongueWeaponDownrank,
@@ -253,6 +272,7 @@ export const BUILD_WOWSIMS_P1_SPELL: PresetUtils.PresetBuild<Spec.SpecEnhancemen
 export const BUILD_WOWSIMS_P1_WF: PresetUtils.PresetBuild<Spec.SpecEnhancementShaman> = {
 	name: 'wowsims P1 WF', gear: WOWSIMS_P1_GEAR, talents: WowsimsP1Talents.data, rotation: ROTATION_WOWSIMS_P1_WF,
 	specOptions: EnhancementShamanOptions.create({
+		reactionTimeMs,
 		shield: ShamanShield.LightningShield,
 		syncType: ShamanSyncType.Auto,
 		imbueMh: ShamanImbue.WindfuryWeapon,

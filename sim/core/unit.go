@@ -56,6 +56,8 @@ type Unit struct {
 	// Used by certain APL values and actions.
 	ReactionTime time.Duration
 
+	RotationDelay time.Duration
+
 	// Amount of time following a post-GCD channel tick, to when the next action can be performed.
 	ChannelClipDelay time.Duration
 

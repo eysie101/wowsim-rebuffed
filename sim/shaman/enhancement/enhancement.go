@@ -42,6 +42,7 @@ func NewEnhancementShaman(character *core.Character, options *proto.Player) *Enh
 	enh := &EnhancementShaman{
 		Shaman: shaman.NewShaman(character, options.TalentsString, totems, selfBuffs, true),
 	}
+	enh.RotationDelay = time.Duration(max(0, enhOptions.Options.GetReactionTimeMs())) * time.Millisecond
 
 	// Enable Auto Attacks for this spec
 	enh.EnableAutoAttacks(enh, core.AutoAttackOptions{

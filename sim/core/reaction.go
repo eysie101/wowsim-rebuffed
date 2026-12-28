@@ -21,13 +21,23 @@ func loadReactionDelay() time.Duration {
 
 // delayDecision returns true when the decision was postponed (the caller must return).
 func (apl *APLRotation) delayDecision(sim *Simulation) bool {
-	if ReactionDelay <= 0 || apl.unit.Type != PlayerUnit || apl.reactionNow {
+	delay := ReactionDelay
+	if delay <= 0 {
+		delay = apl.unit.RotationDelay
+	}
+	if delay <= 0 || apl.unit.Type != PlayerUnit || apl.reactionNow {
 		return false
 	}
 	if apl.reactionAt > sim.CurrentTime {
 		return true // already scheduled
 	}
-	apl.reactionAt = sim.CurrentTime + ReactionDelay
+	if !apl.unit.GCD.IsReady(sim) || apl.unit.Hardcast.Expires > sim.CurrentTime {
+		if apl.unit.gcdAction.consumed && !apl.unit.GCD.IsReady(sim) {
+			apl.unit.SetGCDTimer(sim, apl.unit.GCD.ReadyAt())
+		}
+		return true
+	}
+	apl.reactionAt = sim.CurrentTime + delay
 	sim.AddPendingAction(&PendingAction{
 		NextActionAt: apl.reactionAt,
 		OnAction: func(sim *Simulation) {

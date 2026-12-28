@@ -236,6 +236,8 @@ message EnhancementShaman {
 		ShamanImbue imbue_mh = 4;
 		ShamanImbue imbue_oh = 5;
 		ShamanTotems totems = 6;
+
+		optional int32 reaction_time_ms = 7;
 	}
 
 	Options options = 3;

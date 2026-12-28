@@ -60,3 +60,10 @@ export const SyncTypeInput = InputHelpers.makeSpecOptionsEnumInput<Spec.SpecEnha
 		{ name: 'Delayed Offhand', value: ShamanSyncType.DelayOffhandSwings },
 	],
 });
+
+export const ReactionTimeInput = InputHelpers.makeSpecOptionsNumberInput<Spec.SpecEnhancementShaman>({
+	fieldName: 'reactionTimeMs',
+	label: 'Reaction Time (ms)',
+	labelTooltip: 'Time between the end of a global cooldown or cast and the next action, in milliseconds. 0 acts at once.',
+	positive: true,
+});
