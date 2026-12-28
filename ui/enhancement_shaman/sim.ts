@@ -5,6 +5,7 @@ import {
 	ItemSlot,
 	PartyBuffs,
 	PseudoStat,
+	Profession,
 	Race,
 	Spec,
 	Stat,
@@ -114,6 +115,7 @@ const SPEC_CONFIG = registerSpecConfig(Spec.SpecEnhancementShaman, {
 			judgementsOfTheWise: true,
 		}),
 		debuffs: Presets.DefaultDebuffs,
+		other: { profession1: Profession.Engineering, profession2: Profession.Tailoring },
 	},
 
 	// IconInputs to include in the 'Player' section on the settings tab.
@@ -213,6 +215,7 @@ const SPEC_CONFIG = registerSpecConfig(Spec.SpecEnhancementShaman, {
 			talents: Presets.EnhaP1SpellTalents.data,
 			specOptions: Presets.DefaultOptions,
 			consumes: Presets.DefaultConsumes,
+			otherDefaults: { profession1: Profession.Engineering, profession2: Profession.Tailoring },
 			defaultFactionRaces: {
 				[Faction.Unknown]: Race.RaceUnknown,
 				[Faction.Alliance]: Race.RaceDraenei,

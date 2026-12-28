@@ -4,6 +4,7 @@ import {
 	Faction,
 	IndividualBuffs,
 	PartyBuffs,
+	Profession,
 	Race,
 	RaidBuffs,
 	Spec,
@@ -187,6 +188,7 @@ const SPEC_CONFIG = registerSpecConfig(Spec.SpecElementalShaman, {
 			talents: Presets.StandardTalents.data,
 			specOptions: Presets.DefaultOptions,
 			consumes: Presets.DefaultConsumes,
+			otherDefaults: { profession1: Profession.Engineering, profession2: Profession.Tailoring },
 			defaultFactionRaces: {
 				[Faction.Unknown]: Race.RaceUnknown,
 				[Faction.Alliance]: Race.RaceDraenei,

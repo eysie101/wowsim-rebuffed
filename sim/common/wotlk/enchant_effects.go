@@ -357,6 +357,9 @@ func init() {
 
 	core.NewEnchantEffect(3722, func(agent core.Agent) {
 		character := agent.GetCharacter()
+		if !core.StationMode && !character.HasProfession(proto.Profession_Tailoring) {
+			return
+		}
 
 		procAura := character.NewTemporaryStatsAura("Lightweave Embroidery Proc", core.ActionID{SpellID: 55637}, stats.Stats{stats.SpellPower: 295}, time.Second*15)
 		icd := core.Cooldown{

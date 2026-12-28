@@ -172,6 +172,7 @@ func (combos *SettingsCombos) GetTest(testIdx int) (string, *proto.ComputeStatsR
 				Consumes:           buffsCombo.Consumes,
 				Buffs:              buffsCombo.Player,
 				Profession1:        proto.Profession_Engineering,
+				Profession2:        proto.Profession_Tailoring,
 				Cooldowns:          combos.Cooldowns,
 				Rotation:           rotationsCombo.Rotation,
 				DistanceFromTarget: 30,
@@ -473,6 +474,7 @@ func FullCharacterTestSuiteGenerator(config CharacterSuiteConfig) TestGenerator 
 			TalentsString: config.Talents,
 			Glyphs:        config.Glyphs,
 			Profession1:   proto.Profession_Engineering,
+			Profession2:   proto.Profession_Tailoring,
 			Rotation:      config.Rotation.Rotation,
 			Cooldowns:     config.Cooldowns,
 
