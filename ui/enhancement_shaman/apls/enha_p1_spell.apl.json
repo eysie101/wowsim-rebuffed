@@ -136,6 +136,36 @@
 																}
 															}
 														}
+													},
+													{
+														"and": {
+															"vals": [
+																{
+																	"auraIsActive": {
+																		"auraId": {
+																			"itemId": 40212
+																		}
+																	}
+																},
+																{
+																	"cmp": {
+																		"op": "OpLe",
+																		"lhs": {
+																			"auraRemainingTime": {
+																				"auraId": {
+																					"itemId": 40212
+																				}
+																			}
+																		},
+																		"rhs": {
+																			"const": {
+																				"val": "1.75s"
+																			}
+																		}
+																	}
+																}
+															]
+														}
 													}
 												]
 											}
@@ -300,6 +330,87 @@
 								"and": {
 									"vals": [
 										{
+											"auraIsActive": {
+												"auraId": {
+													"itemId": 40212
+												}
+											}
+										},
+										{
+											"cmp": {
+												"op": "OpLe",
+												"lhs": {
+													"auraRemainingTime": {
+														"auraId": {
+															"itemId": 40212
+														}
+													}
+												},
+												"rhs": {
+													"const": {
+														"val": "1.75s"
+													}
+												}
+											}
+										},
+										{
+											"cmp": {
+												"op": "OpEq",
+												"lhs": {
+													"auraIsActive": {
+														"auraId": {
+															"itemId": 40212
+														}
+													}
+												},
+												"rhs": {
+													"and": {
+														"vals": [
+															{
+																"not": {
+																	"val": {
+																		"auraIsActive": {
+																			"auraId": {
+																				"spellId": 60494
+																			}
+																		}
+																	}
+																}
+															},
+															{
+																"not": {
+																	"val": {
+																		"auraIsActive": {
+																			"auraId": {
+																				"spellId": 60064
+																			}
+																		}
+																	}
+																}
+															},
+															{
+																"not": {
+																	"val": {
+																		"auraIsActive": {
+																			"auraId": {
+																				"spellId": 55637
+																			}
+																		}
+																	}
+																}
+															}
+														]
+													}
+												}
+											}
+										}
+									]
+								}
+							},
+							{
+								"and": {
+									"vals": [
+										{
 											"not": {
 												"val": {
 													"auraIsActive": {
@@ -327,6 +438,17 @@
 													"auraIsActive": {
 														"auraId": {
 															"spellId": 55637
+														}
+													}
+												}
+											}
+										},
+										{
+											"not": {
+												"val": {
+													"auraIsActive": {
+														"auraId": {
+															"itemId": 40212
 														}
 													}
 												}

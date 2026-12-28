@@ -2,6 +2,7 @@ package enhancement
 
 import (
 	"fmt"
+	"math"
 	"sort"
 	"strings"
 	"testing"
@@ -12,7 +13,7 @@ import (
 
 // Rolls each spell power trinket's trigger on single casts, with its cooldown reset before every cast.
 func TestWhitemaneSpellPowerTrinketTriggers(t *testing.T) {
-	const casts = 400 // at 10 %, no proc at all has a chance of 5e-19
+	const casts = 2000
 	const (
 		all       = "every trinket"
 		curseOnly = "Dying Curse only"
@@ -93,6 +94,43 @@ func TestWhitemaneSpellPowerTrinketTriggers(t *testing.T) {
 				if (procs > 0) != want {
 					t.Errorf("%s %d: %d procs from %d casts of %s, which procs %s", trinket.name, trinket.item, procs, casts, c.name, c.procs)
 				}
+			}
+		}
+	}
+}
+
+func TestWhitemaneDyingCurseTotemChance(t *testing.T) {
+	const casts = 40000
+	for _, item := range []int32{40255, 1400485} {
+		rsr := whitemaneRequest(1)
+		items := rsr.Raid.Parties[0].Players[0].Equipment.Items
+		items[proto.ItemSlot_ItemSlotTrinket1].Id = item
+		items[proto.ItemSlot_ItemSlotTrinket2].Id = 37390
+		sim := core.NewSim(rsr)
+		sim.Reset()
+		enh := sim.Raid.Parties[0].Players[0].(*EnhancementShaman)
+		trigger := enh.GetAura("Dying Curse")
+		for _, c := range []struct {
+			name  string
+			spell *core.Spell
+			want  float64
+		}{
+			{"Lightning Bolt", enh.LightningBolt, 0.15},
+			{"Magma Totem", enh.MagmaTotem, 0.01},
+			{"Fire Elemental Totem", enh.FireElementalTotem, 0.01},
+			{"Windfury Totem", enh.WindfuryTotem, 0.01},
+		} {
+			procs := 0
+			for i := 0; i < casts; i++ {
+				trigger.Icd.Reset()
+				trigger.OnCastComplete(trigger, sim, c.spell)
+				if !trigger.Icd.IsReady(sim) {
+					procs++
+				}
+			}
+			spread := 5 * math.Sqrt(c.want*(1-c.want)/casts)
+			if got := float64(procs) / casts; math.Abs(got-c.want) > spread {
+				t.Errorf("%d: %s procs at %.4f, want %.4f +- %.4f", item, c.name, got, c.want, spread)
 			}
 		}
 	}

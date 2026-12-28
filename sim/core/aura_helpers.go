@@ -39,6 +39,7 @@ type ProcTrigger struct {
 	Outcome           HitOutcome
 	Harmful           bool
 	ProcChance        float64
+	TotemProcChance   float64
 	PPM               float64
 	ICD               time.Duration
 	Handler           ProcHandler
@@ -134,7 +135,11 @@ func ApplyProcTriggerCallback(unit *Unit, aura *Aura, config ProcTrigger) {
 			if icd.Duration != 0 && !icd.IsReady(sim) {
 				return
 			}
-			if config.ProcChance != 1 && sim.RandomFloat(config.Name) > config.ProcChance {
+			procChance := config.ProcChance
+			if config.TotemProcChance != 0 && spell.Flags.Matches(SpellFlagTotem) {
+				procChance = config.TotemProcChance
+			}
+			if procChance != 1 && sim.RandomFloat(config.Name) > procChance {
 				return
 			}
 

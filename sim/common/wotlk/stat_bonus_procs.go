@@ -21,6 +21,8 @@ type ProcStatBonusEffect struct {
 	PPM        float64
 	ICD        time.Duration
 
+	TotemProcChance float64
+
 	// Spells with one of these flags never roll the proc.
 	SpellFlagsExclude core.SpellFlag
 
@@ -59,6 +61,7 @@ func newProcStatBonusEffect(config ProcStatBonusEffect) {
 			Outcome:           config.Outcome,
 			Harmful:           config.Harmful,
 			ProcChance:        config.ProcChance,
+			TotemProcChance:   config.TotemProcChance,
 			PPM:               config.PPM,
 			ICD:               config.ICD,
 			Handler:           handler,
@@ -160,6 +163,7 @@ func init() {
 		ProcChance: 0.15,
 		ICD:        time.Second * 45,
 
+		TotemProcChance:   0.01,
 		SpellFlagsExclude: core.SpellFlagConsumableDamage,
 	})
 	newProcStatBonusEffect(ProcStatBonusEffect{

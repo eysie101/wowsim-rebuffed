@@ -162,7 +162,7 @@ export const DefaultDebuffs = Debuffs.create({
 const enhaTotems = ShamanTotems.create({
 	earth: EarthTotem.StrengthOfEarthTotem,
 	air: AirTotem.WindfuryTotem,
-	water: WaterTotem.HealingStreamTotem,
+	water: WaterTotem.ManaSpringTotem,
 	fire: FireTotem.MagmaTotem,
 	useFireElemental: true,
 });
@@ -179,42 +179,13 @@ const enhaSpellConsumes = Consumes.create({
 	flask: Flask.FlaskOfTheFrostWyrm,
 	food: Food.FoodFishFeast,
 	defaultPotion: Potions.PotionOfSpeed,
-	prepopPotion: Potions.PotionOfSpeed,
+	prepopPotion: Potions.PotionOfWildMagic,
+	defaultConjured: Conjured.ConjuredFlameCap,
+	thermalSapper: true,
+	fillerExplosive: Explosive.ExplosiveSaroniteBomb,
 });
 const enhaWfConsumes = Consumes.create({ ...enhaSpellConsumes, flask: Flask.FlaskOfEndlessRage });
 const enhaRaid = {
-	race: Race.RaceOrc,
-	professions: [Profession.Engineering, Profession.Tailoring],
-	raidBuffs: RaidBuffs.create({ ...FULL_RAID_BUFFS, manaSpringTotem: TristateEffect.TristateEffectMissing }),
-	partyBuffs: PartyBuffs.create({ ...FULL_PARTY_BUFFS, manaTideTotems: 0, heroicPresence: true }),
-	individualBuffs: IndividualBuffs.create({ ...FULL_INDIVIDUAL_BUFFS, judgementsOfTheWise: false }),
-	debuffs: Debuffs.create({ ...FULL_DEBUFFS }),
-};
-
-export const BUILD_ENHA_P1_SPELL: PresetUtils.PresetBuild<Spec.SpecEnhancementShaman> = {
-	name: 'EYSIE P1 Spell', gear: ENHA_P1_SPELL_PRESET, talents: EnhaP1SpellTalents.data, rotation: ROTATION_ENHA_P1_SPELL,
-	specOptions: enhaSpellOptions, consumes: enhaSpellConsumes, ...enhaRaid,
-	encounter: { duration: 240, durationVariation: 5, numTargets: 1 },
-};
-export const BUILD_ENHA_P1_WF: PresetUtils.PresetBuild<Spec.SpecEnhancementShaman> = {
-	name: 'EYSIE P1 WF', gear: ENHA_P1_WF_PRESET, talents: EnhaP1WfTalents.data, rotation: ROTATION_ENHA_P1_WF,
-	specOptions: enhaWfOptions, consumes: enhaWfConsumes, ...enhaRaid,
-	encounter: { duration: 240, durationVariation: 5, numTargets: 1 },
-};
-export const BUILDS_EYSIE_P2_SPELL: PresetUtils.PresetBuild<Spec.SpecEnhancementShaman>[] = EYSIE_P2_SPELL_PRESETS.map(gear => ({
-	name: gear.name, gear, talents: EysieP2SpellTalents.data,
-	rotation: gear.name.endsWith('(CT)') ? ROTATION_EYSIE_P2_SPELL_CT : ROTATION_EYSIE_P2_SPELL_DC,
-	specOptions: EnhancementShamanOptions.create({
-		...enhaSpellOptions,
-		totems: ShamanTotems.create({ ...enhaTotems, water: WaterTotem.ManaSpringTotem }),
-	}),
-	consumes: Consumes.create({
-		...enhaSpellConsumes,
-		prepopPotion: Potions.PotionOfWildMagic,
-		defaultConjured: Conjured.ConjuredFlameCap,
-		thermalSapper: true,
-		fillerExplosive: Explosive.ExplosiveSaroniteBomb,
-	}),
 	race: Race.RaceOrc,
 	professions: [Profession.Engineering, Profession.Tailoring],
 	raidBuffs: RaidBuffs.create({ ...FULL_RAID_BUFFS }),
@@ -222,6 +193,20 @@ export const BUILDS_EYSIE_P2_SPELL: PresetUtils.PresetBuild<Spec.SpecEnhancement
 	individualBuffs: IndividualBuffs.create({ ...FULL_INDIVIDUAL_BUFFS }),
 	debuffs: Debuffs.create({ ...FULL_DEBUFFS }),
 	encounter: { duration: 175, durationVariation: 25, numTargets: 1 },
+};
+
+export const BUILD_ENHA_P1_SPELL: PresetUtils.PresetBuild<Spec.SpecEnhancementShaman> = {
+	name: 'EYSIE P1 Spell', gear: ENHA_P1_SPELL_PRESET, talents: EnhaP1SpellTalents.data, rotation: ROTATION_ENHA_P1_SPELL,
+	specOptions: enhaSpellOptions, consumes: enhaSpellConsumes, ...enhaRaid,
+};
+export const BUILD_ENHA_P1_WF: PresetUtils.PresetBuild<Spec.SpecEnhancementShaman> = {
+	name: 'EYSIE P1 WF', gear: ENHA_P1_WF_PRESET, talents: EnhaP1WfTalents.data, rotation: ROTATION_ENHA_P1_WF,
+	specOptions: enhaWfOptions, consumes: enhaWfConsumes, ...enhaRaid,
+};
+export const BUILDS_EYSIE_P2_SPELL: PresetUtils.PresetBuild<Spec.SpecEnhancementShaman>[] = EYSIE_P2_SPELL_PRESETS.map(gear => ({
+	name: gear.name, gear, talents: EysieP2SpellTalents.data,
+	rotation: gear.name.endsWith('(CT)') ? ROTATION_EYSIE_P2_SPELL_CT : ROTATION_EYSIE_P2_SPELL_DC,
+	specOptions: enhaSpellOptions, consumes: enhaSpellConsumes, ...enhaRaid,
 }));
 
 import WowsimsP1Gear from './gear_sets/p1.gear.json';

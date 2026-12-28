@@ -6,13 +6,13 @@ character_stats_results: {
   final_stats: 1346.95
   final_stats: 945.648
   final_stats: 320.1
-  final_stats: 3227.76684
+  final_stats: 3241.26684
   final_stats: 109
   final_stats: 349
   final_stats: 1576.18832
   final_stats: 500
   final_stats: 0
-  final_stats: 5050.9228
+  final_stats: 4995.9228
   final_stats: 545.73993
   final_stats: 1689.35172
   final_stats: 500
@@ -22,7 +22,7 @@ character_stats_results: {
   final_stats: 0
   final_stats: 0
   final_stats: 12333.5
-  final_stats: 2367.2
+  final_stats: 2312.2
   final_stats: 0
   final_stats: 0
   final_stats: 0
@@ -46,1467 +46,1467 @@ character_stats_results: {
 dps_results: {
  key: "TestEnhancement-AllItems-Althor'sAbacus-50359"
  value: {
-  dps: 7915.66495
-  tps: 4743.1646
+  dps: 7904.1262
+  tps: 4737.70839
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-Althor'sAbacus-50366"
  value: {
-  dps: 7939.32857
-  tps: 4757.12784
+  dps: 7927.76958
+  tps: 4751.67622
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-ArmataStrigoi-130031"
  value: {
-  dps: 8007.74975
-  tps: 4769.18533
+  dps: 8006.8935
+  tps: 4772.73863
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-AustereEarthsiegeDiamond"
  value: {
-  dps: 7797.85528
-  tps: 4631.19585
+  dps: 7806.13644
+  tps: 4638.30969
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-Bandit'sInsignia-40371"
  value: {
-  dps: 7898.03607
-  tps: 4738.34066
+  dps: 7896.93688
+  tps: 4741.63565
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-BaubleofTrueBlood-50354"
  value: {
-  dps: 7744.95538
-  tps: 4638.88158
-  hps: 94.70106
+  dps: 7752.06753
+  tps: 4646.9896
+  hps: 94.71033
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-BaubleofTrueBlood-50726"
  value: {
-  dps: 7752.94972
-  tps: 4643.71466
-  hps: 94.42326
+  dps: 7732.90928
+  tps: 4628.65219
+  hps: 94.72737
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-BeamingEarthsiegeDiamond"
  value: {
-  dps: 7834.04482
-  tps: 4656.75743
+  dps: 7826.48394
+  tps: 4652.50439
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-Beast-tamer'sShoulders-30892"
  value: {
-  dps: 7627.30474
-  tps: 4509.25822
+  dps: 7574.64967
+  tps: 4478.82112
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-Bizuri'sTotemofShatteredIce-50458"
  value: {
-  dps: 8278.0269
-  tps: 4970.19313
+  dps: 8295.48653
+  tps: 4977.53528
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-BlackBruise-50035"
  value: {
-  dps: 7640.19261
-  tps: 4574.29173
+  dps: 7609.96122
+  tps: 4553.72966
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-BlackBruise-50692"
  value: {
-  dps: 7675.27323
-  tps: 4600.25777
+  dps: 7639.27573
+  tps: 4575.22158
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-BlessedGarboftheUndeadSlayer"
  value: {
-  dps: 6395.25823
-  tps: 3761.245
+  dps: 6489.8713
+  tps: 3825.51039
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-BlessedRegaliaofUndeadCleansing"
  value: {
-  dps: 6368.51946
-  tps: 3731.79945
+  dps: 6371.52898
+  tps: 3743.88337
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-BracingEarthsiegeDiamond"
  value: {
-  dps: 7824.41897
-  tps: 4556.16929
+  dps: 7832.70859
+  tps: 4563.13387
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-Bryntroll,theBoneArbiter-50415"
  value: {
-  dps: 8007.74975
-  tps: 4769.18533
+  dps: 8006.8935
+  tps: 4772.73863
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-Bryntroll,theBoneArbiter-50709"
  value: {
-  dps: 8007.74975
-  tps: 4769.18533
+  dps: 8006.8935
+  tps: 4772.73863
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-ChaoticSkyflareDiamond"
  value: {
-  dps: 8002.75062
-  tps: 4770.12432
+  dps: 8004.16183
+  tps: 4771.57471
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-CorpseTongueCoin-50349"
  value: {
-  dps: 7723.12911
-  tps: 4629.55463
+  dps: 7711.75509
+  tps: 4624.06102
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-CorpseTongueCoin-50352"
  value: {
-  dps: 7723.12911
-  tps: 4629.55463
+  dps: 7711.75509
+  tps: 4624.06102
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-CorrodedSkeletonKey-50356"
  value: {
-  dps: 7723.12911
-  tps: 4629.55463
+  dps: 7711.75509
+  tps: 4624.06102
   hps: 64
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-DarkmoonCard:Berserker!-42989"
  value: {
-  dps: 7858.25273
-  tps: 4720.30508
+  dps: 7842.085
+  tps: 4716.24301
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-DarkmoonCard:Death-42990"
  value: {
-  dps: 7887.60783
-  tps: 4732.24762
+  dps: 7888.55425
+  tps: 4740.78334
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-DarkmoonCard:Greatness-44255"
  value: {
-  dps: 7942.77908
-  tps: 4752.98653
+  dps: 7959.10518
+  tps: 4767.28971
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-Death'sChoice-47464"
  value: {
-  dps: 8089.82036
-  tps: 4857.49813
+  dps: 8103.86768
+  tps: 4868.78725
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-DeathKnight'sAnguish-38212"
  value: {
-  dps: 7855.44008
-  tps: 4720.82018
+  dps: 7831.9539
+  tps: 4709.72044
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-Deathbringer'sWill-50362"
  value: {
-  dps: 8028.04274
-  tps: 4826.23597
+  dps: 8026.95945
+  tps: 4820.31434
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-Deathbringer'sWill-50363"
  value: {
-  dps: 8108.44474
-  tps: 4868.25606
+  dps: 8086.45261
+  tps: 4857.16895
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-Defender'sCode-40257"
  value: {
-  dps: 7723.12911
-  tps: 4629.55463
+  dps: 7711.71942
+  tps: 4624.06102
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-DestructiveSkyflareDiamond"
  value: {
-  dps: 7823.26201
-  tps: 4651.46623
+  dps: 7831.7107
+  tps: 4657.97352
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-DislodgedForeignObject-50348"
  value: {
-  dps: 8187.32253
-  tps: 4942.82788
+  dps: 8214.76304
+  tps: 4958.37115
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-DislodgedForeignObject-50353"
  value: {
-  dps: 8199.79579
-  tps: 4954.75845
+  dps: 8168.81721
+  tps: 4929.61547
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-EarthshatterBattlegear"
  value: {
-  dps: 7218.43368
-  tps: 4246.97008
+  dps: 7241.60653
+  tps: 4267.3618
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-EarthshatterGarb"
  value: {
-  dps: 6941.30014
-  tps: 4071.7251
+  dps: 6963.22653
+  tps: 4081.50351
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-EffulgentSkyflareDiamond"
  value: {
-  dps: 7797.85528
-  tps: 4631.19585
+  dps: 7806.13644
+  tps: 4638.30969
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-EmberSkyflareDiamond"
  value: {
-  dps: 7836.0367
-  tps: 4655.06224
+  dps: 7828.05201
+  tps: 4655.3792
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-EnigmaticSkyflareDiamond"
  value: {
-  dps: 7824.87833
-  tps: 4652.23272
+  dps: 7826.4223
+  tps: 4653.96636
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-EnigmaticStarflareDiamond"
  value: {
-  dps: 7816.09342
-  tps: 4646.13287
+  dps: 7820.90544
+  tps: 4650.17734
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-EphemeralSnowflake-50260"
  value: {
-  dps: 7931.13389
-  tps: 4781.30567
+  dps: 7926.93273
+  tps: 4776.6463
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-EssenceofGossamer-37220"
  value: {
-  dps: 7723.12911
-  tps: 4629.55463
+  dps: 7711.75509
+  tps: 4624.06102
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-EternalEarthsiegeDiamond"
  value: {
-  dps: 7797.85528
-  tps: 4631.19585
+  dps: 7806.13644
+  tps: 4638.30969
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-ExtractofNecromanticPower-40373"
  value: {
-  dps: 7848.39113
-  tps: 4702.41862
+  dps: 7871.01304
+  tps: 4725.37153
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-EyeoftheBroodmother-45308"
  value: {
-  dps: 7970.5065
-  tps: 4780.98849
+  dps: 7964.08193
+  tps: 4786.80797
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-Figurine-SapphireOwl-42413"
  value: {
-  dps: 7749.40674
-  tps: 4637.06714
+  dps: 7765.7517
+  tps: 4649.38353
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-ForethoughtTalisman-40258"
  value: {
-  dps: 7842.52284
-  tps: 4700.00551
+  dps: 7831.04667
+  tps: 4694.53509
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-ForgeEmber-37660"
  value: {
-  dps: 7903.05897
-  tps: 4724.59957
+  dps: 7894.28185
+  tps: 4731.77853
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-ForlornSkyflareDiamond"
  value: {
-  dps: 7824.41897
-  tps: 4646.84309
+  dps: 7832.70859
+  tps: 4653.98196
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-ForlornStarflareDiamond"
  value: {
-  dps: 7819.10623
-  tps: 4643.71364
+  dps: 7827.39416
+  tps: 4650.84751
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-FrostWitch'sBattlegear"
  value: {
-  dps: 8623.83834
-  tps: 5136.95189
+  dps: 8607.05276
+  tps: 5124.96161
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-FrostWitch'sRegalia"
  value: {
-  dps: 8650.99099
-  tps: 5146.03469
+  dps: 8638.74192
+  tps: 5136.38167
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-FuriousGladiator'sTotemofSurvival-42603"
  value: {
-  dps: 8022.70166
-  tps: 4777.99809
+  dps: 8021.88777
+  tps: 4781.59424
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-FuryoftheFiveFlights-40431"
  value: {
-  dps: 7921.80193
-  tps: 4748.24276
+  dps: 7927.69418
+  tps: 4758.26831
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-FuturesightRune-38763"
  value: {
-  dps: 7789.8175
-  tps: 4668.90557
+  dps: 7778.35075
+  tps: 4663.42491
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-Gladiator'sEarthshaker"
  value: {
-  dps: 7431.58268
-  tps: 4359.03205
+  dps: 7413.81606
+  tps: 4352.55054
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-Gladiator'sWartide"
  value: {
-  dps: 6726.84808
-  tps: 3860.40809
+  dps: 6749.58933
+  tps: 3884.99449
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-GlowingTwilightScale-54573"
  value: {
-  dps: 7927.49676
-  tps: 4750.14622
+  dps: 7915.94789
+  tps: 4744.6923
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-GlowingTwilightScale-54589"
  value: {
-  dps: 7954.38724
-  tps: 4766.01353
+  dps: 7942.81536
+  tps: 4760.56484
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-GnomishLightningGenerator-41121"
  value: {
-  dps: 7897.4141
-  tps: 4740.59331
+  dps: 7881.16086
+  tps: 4738.32868
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-HatefulGladiator'sTotemofSurvival-42601"
  value: {
-  dps: 7980.18062
-  tps: 4751.20691
+  dps: 7978.88362
+  tps: 4754.66631
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-Heartpierce-49982"
  value: {
-  dps: 8007.74975
-  tps: 4769.18533
+  dps: 8006.8935
+  tps: 4772.73863
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-Heartpierce-50641"
  value: {
-  dps: 8007.74975
-  tps: 4769.18533
+  dps: 8006.8935
+  tps: 4772.73863
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-IllustrationoftheDragonSoul-40432"
  value: {
-  dps: 7920.92359
-  tps: 4751.99494
+  dps: 7914.03686
+  tps: 4746.65272
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-ImpassiveSkyflareDiamond"
  value: {
-  dps: 7824.87833
-  tps: 4652.23272
+  dps: 7826.4223
+  tps: 4653.96636
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-ImpassiveStarflareDiamond"
  value: {
-  dps: 7816.09342
-  tps: 4646.13287
+  dps: 7820.90544
+  tps: 4650.17734
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-IncisorFragment-37723"
  value: {
-  dps: 7845.42355
-  tps: 4705.41468
+  dps: 7840.4114
+  tps: 4706.30566
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-InsightfulEarthsiegeDiamond"
  value: {
-  dps: 7823.97828
-  tps: 4648.17357
+  dps: 7834.52377
+  tps: 4657.97992
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-InvigoratingEarthsiegeDiamond"
  value: {
-  dps: 7838.81509
-  tps: 4656.72807
-  hps: 10.66474
+  dps: 7830.61453
+  tps: 4655.31681
+  hps: 10.73224
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-LastWord-50179"
  value: {
-  dps: 8007.74975
-  tps: 4769.18533
+  dps: 8006.8935
+  tps: 4772.73863
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-LastWord-50708"
  value: {
-  dps: 8007.74975
-  tps: 4769.18533
+  dps: 8006.8935
+  tps: 4772.73863
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-Lavanthor'sTalisman-37872"
  value: {
-  dps: 7723.12357
-  tps: 4629.55463
+  dps: 7711.74955
+  tps: 4624.06102
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-MajesticDragonFigurine-40430"
  value: {
-  dps: 7723.12911
-  tps: 4629.55463
+  dps: 7711.75509
+  tps: 4624.06102
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-MeteoriteWhetstone-37390"
  value: {
-  dps: 7943.24062
-  tps: 4781.47688
+  dps: 7938.95394
+  tps: 4782.69324
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-NevermeltingIceCrystal-50259"
  value: {
-  dps: 7862.57398
-  tps: 4712.34501
+  dps: 7850.32611
+  tps: 4707.05315
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-Nibelung-49992"
  value: {
-  dps: 8007.74975
-  tps: 4769.18533
+  dps: 8006.8935
+  tps: 4772.73863
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-Nibelung-50648"
  value: {
-  dps: 8007.74975
-  tps: 4769.18533
+  dps: 8006.8935
+  tps: 4772.73863
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-OfferingofSacrifice-37638"
  value: {
-  dps: 7723.12911
-  tps: 4629.55463
+  dps: 7711.75509
+  tps: 4624.06102
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-PersistentEarthshatterDiamond"
  value: {
-  dps: 7824.95948
-  tps: 4648.13965
+  dps: 7821.87273
+  tps: 4648.8607
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-PersistentEarthsiegeDiamond"
  value: {
-  dps: 7838.81509
-  tps: 4656.72807
+  dps: 7830.61453
+  tps: 4655.31681
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-PetrifiedScarab-21685"
  value: {
-  dps: 7723.12911
-  tps: 4629.55463
+  dps: 7711.75509
+  tps: 4624.06102
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-PetrifiedTwilightScale-54571"
  value: {
-  dps: 7723.12911
-  tps: 4629.55463
+  dps: 7711.75509
+  tps: 4624.06102
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-PetrifiedTwilightScale-54591"
  value: {
-  dps: 7723.12911
-  tps: 4629.55463
+  dps: 7711.75509
+  tps: 4624.06102
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-PowerfulEarthshatterDiamond"
  value: {
-  dps: 7797.85528
-  tps: 4631.19585
+  dps: 7806.13644
+  tps: 4638.30969
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-PowerfulEarthsiegeDiamond"
  value: {
-  dps: 7797.85528
-  tps: 4631.19585
+  dps: 7806.13644
+  tps: 4638.30969
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-PurifiedShardoftheGods"
  value: {
-  dps: 7723.12911
-  tps: 4629.55463
+  dps: 7711.75509
+  tps: 4624.06102
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-ReignoftheDead-47316"
  value: {
-  dps: 8149.65425
-  tps: 4907.57183
+  dps: 8164.48006
+  tps: 4928.27074
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-ReignoftheDead-47477"
  value: {
-  dps: 8201.51286
-  tps: 4941.73942
+  dps: 8216.60035
+  tps: 4962.65529
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-RelentlessEarthsiegeDiamond"
  value: {
-  dps: 8007.74975
-  tps: 4769.18533
+  dps: 8006.8935
+  tps: 4772.73863
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-RelentlessGladiator'sTotemofSurvival-42604"
  value: {
-  dps: 8040.85756
-  tps: 4788.69931
+  dps: 8040.09509
+  tps: 4792.34748
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-RevitalizingSkyflareDiamond"
  value: {
-  dps: 7814.18098
-  tps: 4640.86347
+  dps: 7823.24205
+  tps: 4651.38874
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-RuneofRepulsion-40372"
  value: {
-  dps: 7723.12911
-  tps: 4629.55463
+  dps: 7711.71942
+  tps: 4624.06102
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-SavageGladiator'sTotemofSurvival-42594"
  value: {
-  dps: 7972.56482
-  tps: 4746.99958
+  dps: 7971.31463
+  tps: 4750.43959
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-SealofthePantheon-36993"
  value: {
-  dps: 7723.12911
-  tps: 4629.55463
+  dps: 7711.71942
+  tps: 4624.06102
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-Shadowmourne-49623"
  value: {
-  dps: 8007.74975
-  tps: 4769.18533
+  dps: 8006.8935
+  tps: 4772.73863
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-ShinyShardoftheGods"
  value: {
-  dps: 7732.32334
-  tps: 4627.96524
+  dps: 7748.73372
+  tps: 4642.99113
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-Sindragosa'sFlawlessFang-50361"
  value: {
-  dps: 7723.12911
-  tps: 4629.55463
+  dps: 7711.75509
+  tps: 4624.06102
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-SkycallTotem-33506"
  value: {
-  dps: 7902.8528
-  tps: 4705.12352
+  dps: 7910.37906
+  tps: 4711.17915
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-SkyshatterHarness"
  value: {
-  dps: 5853.32574
-  tps: 3382.50072
+  dps: 5867.6794
+  tps: 3398.587
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-SkyshatterRegalia"
  value: {
-  dps: 5820.83963
-  tps: 3377.30417
+  dps: 5817.98501
+  tps: 3370.87717
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-SliverofPureIce-50339"
  value: {
-  dps: 7884.01476
-  tps: 4720.23752
+  dps: 7883.2826
+  tps: 4725.12
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-SliverofPureIce-50346"
  value: {
-  dps: 7921.52412
-  tps: 4750.54981
+  dps: 7915.31259
+  tps: 4749.67367
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-SoulPreserver-37111"
  value: {
-  dps: 7803.80055
-  tps: 4677.15657
+  dps: 7792.35751
+  tps: 4671.67863
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-SouloftheDead-40382"
  value: {
-  dps: 7830.33318
-  tps: 4700.30717
+  dps: 7834.61527
+  tps: 4707.77136
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-SparkofLife-37657"
  value: {
-  dps: 7838.60488
-  tps: 4707.199
+  dps: 7847.31219
+  tps: 4717.22322
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-SphereofRedDragon'sBlood-37166"
  value: {
-  dps: 7897.29987
-  tps: 4727.43764
+  dps: 7912.88974
+  tps: 4731.22543
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-Stonebreaker'sTotem-33507"
  value: {
-  dps: 7955.82539
-  tps: 4740.43511
+  dps: 7964.25552
+  tps: 4748.84455
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-StormshroudArmor"
  value: {
-  dps: 6001.88493
-  tps: 3513.66124
+  dps: 5904.1201
+  tps: 3449.5267
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-Sulfuras,HandofRagnaros(Whitemane)-132001"
  value: {
-  dps: 8007.74975
-  tps: 4769.18533
+  dps: 8006.8935
+  tps: 4772.73863
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-SwiftSkyflareDiamond"
  value: {
-  dps: 7838.81509
-  tps: 4656.72807
+  dps: 7830.61453
+  tps: 4655.31681
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-SwiftStarflareDiamond"
  value: {
-  dps: 7824.95948
-  tps: 4648.13965
+  dps: 7821.87273
+  tps: 4648.8607
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-SwiftWindfireDiamond"
  value: {
-  dps: 7820.47972
-  tps: 4645.63301
+  dps: 7820.48693
+  tps: 4647.67675
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-TalismanofTrollDivinity-37734"
  value: {
-  dps: 7723.12911
-  tps: 4629.55463
+  dps: 7711.71942
+  tps: 4624.06102
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-TearsoftheVanquished-47215"
  value: {
-  dps: 7804.40239
-  tps: 4672.70758
+  dps: 7830.8426
+  tps: 4697.40233
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-TheFistsofFury"
  value: {
-  dps: 6846.58584
-  tps: 4035.96667
+  dps: 6898.7899
+  tps: 4070.34781
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-TheGeneral'sHeart-45507"
  value: {
-  dps: 7723.12911
-  tps: 4629.55463
+  dps: 7711.75509
+  tps: 4624.06102
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-Thrall'sBattlegear"
  value: {
-  dps: 7744.90168
-  tps: 4593.66326
+  dps: 7764.90342
+  tps: 4603.38851
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-Thrall'sRegalia"
  value: {
-  dps: 7617.02965
-  tps: 4502.1579
+  dps: 7606.36989
+  tps: 4504.16308
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-ThunderingSkyflareDiamond"
  value: {
-  dps: 7848.33
-  tps: 4670.43145
+  dps: 7872.10764
+  tps: 4683.67632
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-TidefuryRaiment"
  value: {
-  dps: 5696.87649
-  tps: 3294.46045
+  dps: 5677.62554
+  tps: 3289.25225
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-TinyAbominationinaJar-50351"
  value: {
-  dps: 8000.11468
-  tps: 4819.9451
+  dps: 8020.20115
+  tps: 4832.54172
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-TinyAbominationinaJar-50706"
  value: {
-  dps: 8072.09184
-  tps: 4874.58257
+  dps: 8058.59934
+  tps: 4873.6216
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-TirelessSkyflareDiamond"
  value: {
-  dps: 7824.41897
-  tps: 4646.84309
+  dps: 7832.70859
+  tps: 4653.98196
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-TirelessStarflareDiamond"
  value: {
-  dps: 7819.10623
-  tps: 4643.71364
+  dps: 7827.39416
+  tps: 4650.84751
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-TomeofArcanePhenomena-36972"
  value: {
-  dps: 7947.44783
-  tps: 4778.10587
+  dps: 7896.41953
+  tps: 4744.69724
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-TotemofElectrifyingWind-47666"
  value: {
-  dps: 8223.89062
-  tps: 4935.99142
+  dps: 8217.42767
+  tps: 4930.26073
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-TotemofQuakingEarth-47667"
  value: {
-  dps: 7932.99019
-  tps: 4725.1215
+  dps: 7931.92218
+  tps: 4728.4606
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-TotemoftheAvalanche-50463"
  value: {
-  dps: 8188.43154
-  tps: 4889.58956
+  dps: 8202.82426
+  tps: 4902.40446
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-TotemoftheElementalPlane-40708"
  value: {
-  dps: 7963.11812
-  tps: 4747.47717
+  dps: 7928.74148
+  tps: 4729.22621
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-TrenchantEarthshatterDiamond"
  value: {
-  dps: 7819.10623
-  tps: 4643.71364
+  dps: 7827.39416
+  tps: 4650.84751
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-TrenchantEarthsiegeDiamond"
  value: {
-  dps: 7824.41897
-  tps: 4646.84309
+  dps: 7832.70859
+  tps: 4653.98196
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-UndeadSlayer'sBlessedArmor"
  value: {
-  dps: 6301.30884
-  tps: 3714.59585
+  dps: 6353.35436
+  tps: 3736.93671
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-Val'anyr,HammerofAncientKings-46017"
  value: {
-  dps: 7968.93302
-  tps: 4721.15089
+  dps: 7990.14391
+  tps: 4728.91494
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-WingedTalisman-37844"
  value: {
-  dps: 7846.83828
-  tps: 4681.63756
+  dps: 7830.89903
+  tps: 4672.96556
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-WorldbreakerBattlegear"
  value: {
-  dps: 7587.91359
-  tps: 4502.42705
+  dps: 7597.17287
+  tps: 4512.31551
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-WorldbreakerGarb"
  value: {
-  dps: 7467.37469
-  tps: 4397.00233
+  dps: 7460.19538
+  tps: 4399.07337
  }
 }
 dps_results: {
  key: "TestEnhancement-AllItems-WrathfulGladiator'sTotemofSurvival-51513"
  value: {
-  dps: 8060.08144
-  tps: 4800.03001
+  dps: 8059.37343
+  tps: 4803.73326
  }
 }
 dps_results: {
  key: "TestEnhancement-Average-Default"
  value: {
-  dps: 8007.18904
-  tps: 4776.95617
+  dps: 8017.39592
+  tps: 4779.32052
  }
 }
 dps_results: {
  key: "TestEnhancement-Settings-Orc-enha_p1_spell-FT-enha_p1_spell-FullBuffs-LongMultiTarget"
  value: {
-  dps: 23768.31117
-  tps: 13956.52345
+  dps: 23881.05901
+  tps: 13984.17844
  }
 }
 dps_results: {
  key: "TestEnhancement-Settings-Orc-enha_p1_spell-FT-enha_p1_spell-FullBuffs-LongSingleTarget"
  value: {
-  dps: 8125.59786
-  tps: 4790.61444
+  dps: 8153.61073
+  tps: 4813.22349
  }
 }
 dps_results: {
  key: "TestEnhancement-Settings-Orc-enha_p1_spell-FT-enha_p1_spell-FullBuffs-ShortSingleTarget"
  value: {
-  dps: 10211.24444
-  tps: 5442.75385
+  dps: 10185.1622
+  tps: 5444.38594
  }
 }
 dps_results: {
  key: "TestEnhancement-Settings-Orc-enha_p1_spell-FT-enha_p1_spell-NoBuffs-LongMultiTarget"
  value: {
-  dps: 10742.62324
-  tps: 6304.00433
+  dps: 10788.95726
+  tps: 6278.87519
  }
 }
 dps_results: {
  key: "TestEnhancement-Settings-Orc-enha_p1_spell-FT-enha_p1_spell-NoBuffs-LongSingleTarget"
  value: {
-  dps: 4138.50295
-  tps: 2328.17691
+  dps: 4078.71529
+  tps: 2290.55443
  }
 }
 dps_results: {
  key: "TestEnhancement-Settings-Orc-enha_p1_spell-FT-enha_p1_spell-NoBuffs-ShortSingleTarget"
  value: {
-  dps: 6303.97199
-  tps: 3199.3666
+  dps: 6312.29619
+  tps: 3234.63864
  }
 }
 dps_results: {
  key: "TestEnhancement-Settings-Orc-enha_p1_spell-FT-enha_p1_spell_aoe3-FullBuffs-LongMultiTarget"
  value: {
-  dps: 29996.71529
-  tps: 19298.49806
+  dps: 29930.29396
+  tps: 19220.55009
  }
 }
 dps_results: {
  key: "TestEnhancement-Settings-Orc-enha_p1_spell-FT-enha_p1_spell_aoe3-FullBuffs-LongSingleTarget"
  value: {
-  dps: 7579.85335
-  tps: 4604.95633
+  dps: 7574.18497
+  tps: 4596.13374
  }
 }
 dps_results: {
  key: "TestEnhancement-Settings-Orc-enha_p1_spell-FT-enha_p1_spell_aoe3-FullBuffs-ShortSingleTarget"
  value: {
-  dps: 9671.98724
-  tps: 5274.60718
+  dps: 9668.50991
+  tps: 5271.90585
  }
 }
 dps_results: {
  key: "TestEnhancement-Settings-Orc-enha_p1_spell-FT-enha_p1_spell_aoe3-NoBuffs-LongMultiTarget"
  value: {
-  dps: 12178.69593
-  tps: 7730.36097
+  dps: 12109.44922
+  tps: 7673.80159
  }
 }
 dps_results: {
  key: "TestEnhancement-Settings-Orc-enha_p1_spell-FT-enha_p1_spell_aoe3-NoBuffs-LongSingleTarget"
  value: {
-  dps: 3616.35633
-  tps: 2056.67246
+  dps: 3618.97712
+  tps: 2063.97822
  }
 }
 dps_results: {
  key: "TestEnhancement-Settings-Orc-enha_p1_spell-FT-enha_p1_spell_aoe3-NoBuffs-ShortSingleTarget"
  value: {
-  dps: 5902.61742
-  tps: 3021.62317
+  dps: 5882.49868
+  tps: 3007.80964
  }
 }
 dps_results: {
  key: "TestEnhancement-Settings-Orc-enha_p1_spell-FT-enha_p1_wf-FullBuffs-LongMultiTarget"
  value: {
-  dps: 29521.69613
-  tps: 18498.31992
+  dps: 30333.04586
+  tps: 18803.31035
  }
 }
 dps_results: {
  key: "TestEnhancement-Settings-Orc-enha_p1_spell-FT-enha_p1_wf-FullBuffs-LongSingleTarget"
  value: {
-  dps: 7881.76735
-  tps: 4761.52231
+  dps: 8039.11196
+  tps: 4774.01175
  }
 }
 dps_results: {
  key: "TestEnhancement-Settings-Orc-enha_p1_spell-FT-enha_p1_wf-FullBuffs-ShortSingleTarget"
  value: {
-  dps: 9859.96038
-  tps: 5400.19279
+  dps: 10018.97306
+  tps: 5401.34865
  }
 }
 dps_results: {
  key: "TestEnhancement-Settings-Orc-enha_p1_spell-FT-enha_p1_wf-NoBuffs-LongMultiTarget"
  value: {
-  dps: 12850.04181
-  tps: 8071.79019
+  dps: 13051.21495
+  tps: 7952.78554
  }
 }
 dps_results: {
  key: "TestEnhancement-Settings-Orc-enha_p1_spell-FT-enha_p1_wf-NoBuffs-LongSingleTarget"
  value: {
-  dps: 3873.13766
-  tps: 2239.05161
+  dps: 3901.62786
+  tps: 2193.83191
  }
 }
 dps_results: {
  key: "TestEnhancement-Settings-Orc-enha_p1_spell-FT-enha_p1_wf-NoBuffs-ShortSingleTarget"
  value: {
-  dps: 6224.12672
-  tps: 3270.65054
+  dps: 6182.77262
+  tps: 3187.90496
  }
 }
 dps_results: {
  key: "TestEnhancement-Settings-Orc-enha_p1_spell-WF-enha_p1_spell-FullBuffs-LongMultiTarget"
  value: {
-  dps: 19563.40395
-  tps: 11733.12172
+  dps: 19525.49135
+  tps: 11703.41785
  }
 }
 dps_results: {
  key: "TestEnhancement-Settings-Orc-enha_p1_spell-WF-enha_p1_spell-FullBuffs-LongSingleTarget"
  value: {
-  dps: 6507.63734
-  tps: 4086.42987
+  dps: 6477.87034
+  tps: 4067.1284
  }
 }
 dps_results: {
  key: "TestEnhancement-Settings-Orc-enha_p1_spell-WF-enha_p1_spell-FullBuffs-ShortSingleTarget"
  value: {
-  dps: 7616.5848
-  tps: 4519.13073
+  dps: 7604.79614
+  tps: 4512.74768
  }
 }
 dps_results: {
  key: "TestEnhancement-Settings-Orc-enha_p1_spell-WF-enha_p1_spell-NoBuffs-LongMultiTarget"
  value: {
-  dps: 7703.44279
-  tps: 5008.24071
+  dps: 7720.181
+  tps: 4986.66031
  }
 }
 dps_results: {
  key: "TestEnhancement-Settings-Orc-enha_p1_spell-WF-enha_p1_spell-NoBuffs-LongSingleTarget"
  value: {
-  dps: 2751.57802
-  tps: 1721.91765
+  dps: 2738.0369
+  tps: 1711.95943
  }
 }
 dps_results: {
  key: "TestEnhancement-Settings-Orc-enha_p1_spell-WF-enha_p1_spell-NoBuffs-ShortSingleTarget"
  value: {
-  dps: 4047.99717
-  tps: 2373.61607
+  dps: 4038.85423
+  tps: 2367.02535
  }
 }
 dps_results: {
  key: "TestEnhancement-Settings-Orc-enha_p1_spell-WF-enha_p1_spell_aoe3-FullBuffs-LongMultiTarget"
  value: {
-  dps: 28496.21772
-  tps: 18879.10045
+  dps: 28473.7023
+  tps: 18837.56556
  }
 }
 dps_results: {
  key: "TestEnhancement-Settings-Orc-enha_p1_spell-WF-enha_p1_spell_aoe3-FullBuffs-LongSingleTarget"
  value: {
-  dps: 6286.84923
-  tps: 3997.60644
+  dps: 6255.32558
+  tps: 3973.576
  }
 }
 dps_results: {
  key: "TestEnhancement-Settings-Orc-enha_p1_spell-WF-enha_p1_spell_aoe3-FullBuffs-ShortSingleTarget"
  value: {
-  dps: 7405.27641
-  tps: 4393.34063
+  dps: 7382.12973
+  tps: 4379.27492
  }
 }
 dps_results: {
  key: "TestEnhancement-Settings-Orc-enha_p1_spell-WF-enha_p1_spell_aoe3-NoBuffs-LongMultiTarget"
  value: {
-  dps: 9562.03372
-  tps: 6582.75427
+  dps: 9497.17081
+  tps: 6490.70899
  }
 }
 dps_results: {
  key: "TestEnhancement-Settings-Orc-enha_p1_spell-WF-enha_p1_spell_aoe3-NoBuffs-LongSingleTarget"
  value: {
-  dps: 2370.74521
-  tps: 1493.28919
+  dps: 2358.87621
+  tps: 1488.85592
  }
 }
 dps_results: {
  key: "TestEnhancement-Settings-Orc-enha_p1_spell-WF-enha_p1_spell_aoe3-NoBuffs-ShortSingleTarget"
  value: {
-  dps: 3742.96382
-  tps: 2176.81882
+  dps: 3733.75101
+  tps: 2172.93556
  }
 }
 dps_results: {
  key: "TestEnhancement-Settings-Orc-enha_p1_spell-WF-enha_p1_wf-FullBuffs-LongMultiTarget"
  value: {
-  dps: 26147.04576
-  tps: 16741.70237
+  dps: 26097.14458
+  tps: 16702.24736
  }
 }
 dps_results: {
  key: "TestEnhancement-Settings-Orc-enha_p1_spell-WF-enha_p1_wf-FullBuffs-LongSingleTarget"
  value: {
-  dps: 6466.29534
-  tps: 4083.84958
+  dps: 6457.38717
+  tps: 4079.21479
  }
 }
 dps_results: {
  key: "TestEnhancement-Settings-Orc-enha_p1_spell-WF-enha_p1_wf-FullBuffs-ShortSingleTarget"
  value: {
-  dps: 7624.63157
-  tps: 4516.33942
+  dps: 7600.4189
+  tps: 4501.78849
  }
 }
 dps_results: {
  key: "TestEnhancement-Settings-Orc-enha_p1_spell-WF-enha_p1_wf-NoBuffs-LongMultiTarget"
  value: {
-  dps: 9745.83745
-  tps: 6524.1266
+  dps: 9605.62628
+  tps: 6427.22158
  }
 }
 dps_results: {
  key: "TestEnhancement-Settings-Orc-enha_p1_spell-WF-enha_p1_wf-NoBuffs-LongSingleTarget"
  value: {
-  dps: 2607.01852
-  tps: 1637.98547
+  dps: 2593.72699
+  tps: 1629.92443
  }
 }
 dps_results: {
  key: "TestEnhancement-Settings-Orc-enha_p1_spell-WF-enha_p1_wf-NoBuffs-ShortSingleTarget"
  value: {
-  dps: 4075.36606
-  tps: 2390.03411
+  dps: 4059.50935
+  tps: 2378.96758
  }
 }
 dps_results: {
  key: "TestEnhancement-Settings-Troll-enha_p1_spell-FT-enha_p1_spell-FullBuffs-LongMultiTarget"
  value: {
-  dps: 23462.33403
-  tps: 13936.07873
+  dps: 23582.87353
+  tps: 13977.81737
  }
 }
 dps_results: {
  key: "TestEnhancement-Settings-Troll-enha_p1_spell-FT-enha_p1_spell-FullBuffs-LongSingleTarget"
  value: {
-  dps: 8007.74975
-  tps: 4769.18533
+  dps: 8006.8935
+  tps: 4772.73863
  }
 }
 dps_results: {
  key: "TestEnhancement-Settings-Troll-enha_p1_spell-FT-enha_p1_spell-FullBuffs-ShortSingleTarget"
  value: {
-  dps: 9968.95004
-  tps: 5414.46334
+  dps: 9928.11303
+  tps: 5405.62485
  }
 }
 dps_results: {
  key: "TestEnhancement-Settings-Troll-enha_p1_spell-FT-enha_p1_spell-NoBuffs-LongMultiTarget"
  value: {
-  dps: 10365.75368
-  tps: 6111.08173
+  dps: 10343.18292
+  tps: 6026.41829
  }
 }
 dps_results: {
  key: "TestEnhancement-Settings-Troll-enha_p1_spell-FT-enha_p1_spell-NoBuffs-LongSingleTarget"
  value: {
-  dps: 3995.32826
-  tps: 2284.82438
+  dps: 4016.42939
+  tps: 2294.50722
  }
 }
 dps_results: {
  key: "TestEnhancement-Settings-Troll-enha_p1_spell-FT-enha_p1_spell-NoBuffs-ShortSingleTarget"
  value: {
-  dps: 6184.28993
-  tps: 3221.14739
+  dps: 6191.66322
+  tps: 3256.81615
  }
 }
 dps_results: {
  key: "TestEnhancement-Settings-Troll-enha_p1_spell-FT-enha_p1_spell_aoe3-FullBuffs-LongMultiTarget"
  value: {
-  dps: 29684.84869
-  tps: 19237.98303
+  dps: 29609.42682
+  tps: 19172.47803
  }
 }
 dps_results: {
  key: "TestEnhancement-Settings-Troll-enha_p1_spell-FT-enha_p1_spell_aoe3-FullBuffs-LongSingleTarget"
  value: {
-  dps: 7463.11442
-  tps: 4577.94331
+  dps: 7459.79315
+  tps: 4571.01928
  }
 }
 dps_results: {
  key: "TestEnhancement-Settings-Troll-enha_p1_spell-FT-enha_p1_spell_aoe3-FullBuffs-ShortSingleTarget"
  value: {
-  dps: 9444.29427
-  tps: 5248.51715
+  dps: 9439.28392
+  tps: 5244.7731
  }
 }
 dps_results: {
  key: "TestEnhancement-Settings-Troll-enha_p1_spell-FT-enha_p1_spell_aoe3-NoBuffs-LongMultiTarget"
  value: {
-  dps: 12020.7616
-  tps: 7787.34709
+  dps: 12059.11117
+  tps: 7780.83006
  }
 }
 dps_results: {
  key: "TestEnhancement-Settings-Troll-enha_p1_spell-FT-enha_p1_spell_aoe3-NoBuffs-LongSingleTarget"
  value: {
-  dps: 3525.03269
-  tps: 2040.39363
+  dps: 3533.35103
+  tps: 2047.42478
  }
 }
 dps_results: {
  key: "TestEnhancement-Settings-Troll-enha_p1_spell-FT-enha_p1_spell_aoe3-NoBuffs-ShortSingleTarget"
  value: {
-  dps: 5717.30483
-  tps: 3010.02264
+  dps: 5704.36709
+  tps: 2999.24579
  }
 }
 dps_results: {
  key: "TestEnhancement-Settings-Troll-enha_p1_spell-FT-enha_p1_wf-FullBuffs-LongMultiTarget"
  value: {
-  dps: 29203.81519
-  tps: 18500.94221
+  dps: 29567.10105
+  tps: 18445.82178
  }
 }
 dps_results: {
  key: "TestEnhancement-Settings-Troll-enha_p1_spell-FT-enha_p1_wf-FullBuffs-LongSingleTarget"
  value: {
-  dps: 7763.66479
-  tps: 4733.8289
+  dps: 7936.1857
+  tps: 4756.33154
  }
 }
 dps_results: {
  key: "TestEnhancement-Settings-Troll-enha_p1_spell-FT-enha_p1_wf-FullBuffs-ShortSingleTarget"
  value: {
-  dps: 9704.83588
-  tps: 5421.22534
+  dps: 9922.53804
+  tps: 5449.02963
  }
 }
 dps_results: {
  key: "TestEnhancement-Settings-Troll-enha_p1_spell-FT-enha_p1_wf-NoBuffs-LongMultiTarget"
  value: {
-  dps: 12333.39674
-  tps: 7872.21221
+  dps: 12555.19571
+  tps: 7762.4136
  }
 }
 dps_results: {
  key: "TestEnhancement-Settings-Troll-enha_p1_spell-FT-enha_p1_wf-NoBuffs-LongSingleTarget"
  value: {
-  dps: 3774.94858
-  tps: 2217.7259
+  dps: 3763.17381
+  tps: 2145.90936
  }
 }
 dps_results: {
  key: "TestEnhancement-Settings-Troll-enha_p1_spell-FT-enha_p1_wf-NoBuffs-ShortSingleTarget"
  value: {
-  dps: 6021.92149
-  tps: 3232.14968
+  dps: 5974.5061
+  tps: 3151.7018
  }
 }
 dps_results: {
  key: "TestEnhancement-Settings-Troll-enha_p1_spell-WF-enha_p1_spell-FullBuffs-LongMultiTarget"
  value: {
-  dps: 19536.80779
-  tps: 11830.39152
+  dps: 19549.73754
+  tps: 11826.56654
  }
 }
 dps_results: {
  key: "TestEnhancement-Settings-Troll-enha_p1_spell-WF-enha_p1_spell-FullBuffs-LongSingleTarget"
  value: {
-  dps: 6454.07123
-  tps: 4062.52565
+  dps: 6427.04102
+  tps: 4045.42364
  }
 }
 dps_results: {
  key: "TestEnhancement-Settings-Troll-enha_p1_spell-WF-enha_p1_spell-FullBuffs-ShortSingleTarget"
  value: {
-  dps: 7520.47057
-  tps: 4473.42344
+  dps: 7508.93548
+  tps: 4466.75053
  }
 }
 dps_results: {
  key: "TestEnhancement-Settings-Troll-enha_p1_spell-WF-enha_p1_spell-NoBuffs-LongMultiTarget"
  value: {
-  dps: 7581.70967
-  tps: 4908.75307
+  dps: 7552.14983
+  tps: 4926.39454
  }
 }
 dps_results: {
  key: "TestEnhancement-Settings-Troll-enha_p1_spell-WF-enha_p1_spell-NoBuffs-LongSingleTarget"
  value: {
-  dps: 2725.77266
-  tps: 1711.09807
+  dps: 2676.66533
+  tps: 1680.75145
  }
 }
 dps_results: {
  key: "TestEnhancement-Settings-Troll-enha_p1_spell-WF-enha_p1_spell-NoBuffs-ShortSingleTarget"
  value: {
-  dps: 4006.20813
-  tps: 2367.77339
+  dps: 3997.76454
+  tps: 2361.81997
  }
 }
 dps_results: {
  key: "TestEnhancement-Settings-Troll-enha_p1_spell-WF-enha_p1_spell_aoe3-FullBuffs-LongMultiTarget"
  value: {
-  dps: 28272.75935
-  tps: 18730.02884
+  dps: 28286.07694
+  tps: 18716.08129
  }
 }
 dps_results: {
  key: "TestEnhancement-Settings-Troll-enha_p1_spell-WF-enha_p1_spell_aoe3-FullBuffs-LongSingleTarget"
  value: {
-  dps: 6279.70724
-  tps: 4002.15797
+  dps: 6223.38551
+  tps: 3961.19286
  }
 }
 dps_results: {
  key: "TestEnhancement-Settings-Troll-enha_p1_spell-WF-enha_p1_spell_aoe3-FullBuffs-ShortSingleTarget"
  value: {
-  dps: 7417.77899
-  tps: 4427.60287
+  dps: 7397.81339
+  tps: 4415.34654
  }
 }
 dps_results: {
  key: "TestEnhancement-Settings-Troll-enha_p1_spell-WF-enha_p1_spell_aoe3-NoBuffs-LongMultiTarget"
  value: {
-  dps: 9304.0645
-  tps: 6376.27976
+  dps: 9225.79896
+  tps: 6350.91922
  }
 }
 dps_results: {
  key: "TestEnhancement-Settings-Troll-enha_p1_spell-WF-enha_p1_spell_aoe3-NoBuffs-LongSingleTarget"
  value: {
-  dps: 2365.82771
-  tps: 1500.59965
+  dps: 2322.32836
+  tps: 1470.74527
  }
 }
 dps_results: {
  key: "TestEnhancement-Settings-Troll-enha_p1_spell-WF-enha_p1_spell_aoe3-NoBuffs-ShortSingleTarget"
  value: {
-  dps: 3631.83269
-  tps: 2116.39859
+  dps: 3602.40479
+  tps: 2101.40756
  }
 }
 dps_results: {
  key: "TestEnhancement-Settings-Troll-enha_p1_spell-WF-enha_p1_wf-FullBuffs-LongMultiTarget"
  value: {
-  dps: 26011.82571
-  tps: 16685.76634
+  dps: 26061.42169
+  tps: 16716.34077
  }
 }
 dps_results: {
  key: "TestEnhancement-Settings-Troll-enha_p1_spell-WF-enha_p1_wf-FullBuffs-LongSingleTarget"
  value: {
-  dps: 6432.31015
-  tps: 4070.29666
+  dps: 6402.21055
+  tps: 4049.00206
  }
 }
 dps_results: {
  key: "TestEnhancement-Settings-Troll-enha_p1_spell-WF-enha_p1_wf-FullBuffs-ShortSingleTarget"
  value: {
-  dps: 7477.59097
-  tps: 4440.85103
+  dps: 7458.56616
+  tps: 4429.15814
  }
 }
 dps_results: {
  key: "TestEnhancement-Settings-Troll-enha_p1_spell-WF-enha_p1_wf-NoBuffs-LongMultiTarget"
  value: {
-  dps: 9566.30759
-  tps: 6416.78083
+  dps: 9591.65122
+  tps: 6416.12476
  }
 }
 dps_results: {
  key: "TestEnhancement-Settings-Troll-enha_p1_spell-WF-enha_p1_wf-NoBuffs-LongSingleTarget"
  value: {
-  dps: 2566.89841
-  tps: 1612.84079
+  dps: 2533.47703
+  tps: 1598.43009
  }
 }
 dps_results: {
  key: "TestEnhancement-Settings-Troll-enha_p1_spell-WF-enha_p1_wf-NoBuffs-ShortSingleTarget"
  value: {
-  dps: 3967.02643
-  tps: 2326.20005
+  dps: 3933.99299
+  tps: 2303.04717
  }
 }
 dps_results: {
  key: "TestEnhancement-SwitchInFrontOfTarget-Default"
  value: {
-  dps: 7603.59428
-  tps: 4513.14027
+  dps: 7619.7505
+  tps: 4517.67045
  }
 }
