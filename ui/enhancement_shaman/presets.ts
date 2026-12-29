@@ -67,6 +67,8 @@ import EysieP2SpellApl from './apls/eysie_p2_spell.apl.json';
 export const ROTATION_EYSIE_P2_SPELL_DC = PresetUtils.makePresetAPLRotation('EYSIE P2 Spell (DC)', EysieP2SpellApl);
 import EysieP2SpellCTApl from './apls/eysie_p2_spell_ct.apl.json';
 export const ROTATION_EYSIE_P2_SPELL_CT = PresetUtils.makePresetAPLRotation('EYSIE P2 Spell (CT)', EysieP2SpellCTApl);
+import EysieP2Mw3Apl from './apls/eysie_p2_mw3.apl.json';
+export const ROTATION_EYSIE_P2_MW3 = PresetUtils.makePresetAPLRotation('EYSIE P2 - No LvB hardcast, LB from MW3', EysieP2Mw3Apl);
 
 import WowsimsP1SpellApl from './apls/default_ft.apl.json';
 export const ROTATION_WOWSIMS_P1_SPELL = PresetUtils.makePresetAPLRotation('wowsims P1 Spell', WowsimsP1SpellApl);
@@ -208,6 +210,10 @@ export const BUILDS_EYSIE_P2_SPELL: PresetUtils.PresetBuild<Spec.SpecEnhancement
 	rotation: gear.name.endsWith('(CT)') ? ROTATION_EYSIE_P2_SPELL_CT : ROTATION_EYSIE_P2_SPELL_DC,
 	specOptions: enhaSpellOptions, consumes: enhaSpellConsumes, ...enhaRaid,
 }));
+export const BUILD_EYSIE_P2_MW3: PresetUtils.PresetBuild<Spec.SpecEnhancementShaman> = {
+	name: 'EYSIE P2 - No LvB hardcast, LB from MW3', gear: EYSIE_P2_SPELL_PRESETS[0], talents: EysieP2SpellTalents.data, rotation: ROTATION_EYSIE_P2_MW3,
+	specOptions: enhaSpellOptions, consumes: enhaSpellConsumes, ...enhaRaid,
+};
 
 import WowsimsP1Gear from './gear_sets/p1.gear.json';
 export const WOWSIMS_P1_GEAR = PresetUtils.makePresetGear('wowsims P1', WowsimsP1Gear);
