@@ -118,6 +118,8 @@ export class ListPicker<ModObject, ItemType> extends Input<ModObject, Array<Item
 			this.rootElem.appendChild(newItemButton);
 		}
 
+		this.addOnDisposeCallback(() => this.itemPickerPairs.forEach(ipp => ipp.picker.dispose()));
+
 		this.init();
 	}
 
@@ -132,7 +134,10 @@ export class ListPicker<ModObject, ItemType> extends Input<ModObject, Array<Item
 	setInputValue(newValue: Array<ItemType>): void {
 		// Add/remove pickers to make the lengths match.
 		if (newValue.length < this.itemPickerPairs.length) {
-			this.itemPickerPairs.slice(newValue.length).forEach(ipp => ipp.elem.remove());
+			this.itemPickerPairs.slice(newValue.length).forEach(ipp => {
+				ipp.picker.dispose();
+				ipp.elem.remove();
+			});
 			this.itemPickerPairs = this.itemPickerPairs.slice(0, newValue.length);
 		} else if (newValue.length > this.itemPickerPairs.length) {
 			const numToAdd = newValue.length - this.itemPickerPairs.length;

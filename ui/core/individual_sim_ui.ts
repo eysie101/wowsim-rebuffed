@@ -26,7 +26,7 @@ import * as Tooltips from './constants/tooltips';
 import { simLaunchStatuses } from './launched_sims';
 import { Player, PlayerConfig, registerSpecConfig as registerPlayerConfig } from './player';
 import { Encounter } from './encounter';
-import { PresetBuild, PresetGear, PresetRotation } from './preset_utils';
+import { PresetBuild, PresetGear, PresetRotation, PresetRotationSetup, PresetRotationVariant } from './preset_utils';
 import { APLRotation } from './proto/apl';
 import { StatWeightsResult } from './proto/api';
 import {
@@ -157,6 +157,7 @@ export interface IndividualSimUIConfig<SpecType extends Spec> extends PlayerConf
 		talents: Array<SavedDataConfig<Player<any>, SavedTalents>>;
 		rotations: Array<PresetRotation>;
 		builds?: Array<PresetBuild<SpecType>>;
+		rotationSetups?: Array<PresetRotationSetup>;
 		firstVisitBuild?: PresetBuild<SpecType>;
 	};
 
@@ -634,6 +635,43 @@ export abstract class IndividualSimUI<SpecType extends Spec> extends SimUI {
 			&& (!build.encounter || (encounter.duration == build.encounter.duration
 				&& encounter.durationVariation == build.encounter.durationVariation
 				&& encounter.targets.length == build.encounter.numTargets));
+	}
+
+	private getRotationVariant(setup: PresetRotationSetup): PresetRotationVariant {
+		return setup.variants.find(variant => !variant.useWhen || variant.useWhen(this.player)) || setup.variants[0];
+	}
+
+	private matchesRotationVariant(variant: PresetRotationVariant): boolean {
+		return APLRotation.equals(this.player.aplRotation, variant.rotation.rotation.rotation || APLRotation.create())
+			&& Glyphs.equals(this.player.getGlyphs(), variant.glyphs);
+	}
+
+	private applyRotationVariant(eventID: EventID, variant: PresetRotationVariant) {
+		this.player.setAplRotation(eventID, variant.rotation.rotation.rotation || APLRotation.create());
+		this.player.setGlyphs(eventID, variant.glyphs);
+	}
+
+	applyRotationSetup(eventID: EventID, setup: PresetRotationSetup) {
+		TypedEvent.freezeAllAndDo(() => {
+			this.applyRotationVariant(eventID, this.getRotationVariant(setup));
+			const encounter = this.sim.encounter.toProto();
+			if (encounter.targets.length != setup.numTargets) {
+				encounter.targets = [...Array(setup.numTargets)].map(() => Encounter.defaultTargetProto());
+				this.sim.encounter.fromProto(eventID, encounter);
+			}
+		});
+	}
+
+	fitRotationToGear(eventID: EventID) {
+		const setup = (this.individualConfig.presets.rotationSetups || []).find(setup => setup.variants.some(variant => this.matchesRotationVariant(variant)));
+		if (setup) {
+			TypedEvent.freezeAllAndDo(() => this.applyRotationVariant(eventID, this.getRotationVariant(setup)));
+		}
+	}
+
+	matchesRotationSetup(setup: PresetRotationSetup): boolean {
+		return this.matchesRotationVariant(this.getRotationVariant(setup))
+			&& this.sim.encounter.toProto().targets.length == setup.numTargets;
 	}
 
 	getSavedGearStorageKey(): string {

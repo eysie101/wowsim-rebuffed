@@ -7,6 +7,7 @@ import {
 	Debuffs,
 	EquipmentSpec,
     Faction,
+	Glyphs,
 	IndividualBuffs,
 	PartyBuffs,
 	Profession,
@@ -57,6 +58,18 @@ export interface PresetBuild<SpecType extends Spec> {
 	debuffs?: Debuffs;
 	encounter?: PresetBuildEncounter;
 	tooltip?: string;
+}
+
+export interface PresetRotationVariant {
+	rotation: PresetRotation;
+	glyphs: Glyphs;
+	useWhen?: (player: Player<any>) => boolean;
+}
+
+export interface PresetRotationSetup {
+	name: string;
+	variants: Array<PresetRotationVariant>;
+	numTargets: number;
 }
 
 export interface PresetBuildEncounter {

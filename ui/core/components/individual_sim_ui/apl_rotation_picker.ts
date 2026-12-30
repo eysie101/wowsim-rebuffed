@@ -1,6 +1,6 @@
 import { Tooltip } from 'bootstrap';
 
-import { EventID, TypedEvent } from '../../typed_event.js';
+import { Disposable, EventID, TypedEvent } from '../../typed_event.js';
 import { Player } from '../../player.js';
 import { ListItemPickerConfig, ListPicker } from '../list_picker.js';
 import { AdaptiveStringPicker } from '../string_picker.js';
@@ -89,7 +89,8 @@ class APLPrepullActionPicker extends Input<Player<any>, APLPrepullAction> {
 		this.player = player;
 
 		const itemHeaderElem = ListPicker.getItemHeaderElem(this);
-		makeListItemWarnings(itemHeaderElem, player, player => player.getCurrentStats().rotationStats?.prepullActions[index]?.warnings || []);
+		const warnings = makeListItemWarnings(itemHeaderElem, player, player => player.getCurrentStats().rotationStats?.prepullActions[index]?.warnings || []);
+		this.addOnDisposeCallback(() => [warnings, this.hidePicker, this.doAtPicker, this.actionPicker].forEach(picker => picker.dispose()));
 
 		this.hidePicker = new HidePicker(itemHeaderElem, player, {
 			changedEvent: () => this.player.rotationChangeEmitter,
@@ -185,7 +186,8 @@ class APLListItemPicker extends Input<Player<any>, APLListItem> {
 		this.player = player;
 
 		const itemHeaderElem = ListPicker.getItemHeaderElem(this);
-		makeListItemWarnings(itemHeaderElem, player, player => player.getCurrentStats().rotationStats?.priorityList[index]?.warnings || []);
+		const warnings = makeListItemWarnings(itemHeaderElem, player, player => player.getCurrentStats().rotationStats?.priorityList[index]?.warnings || []);
+		this.addOnDisposeCallback(() => [warnings, this.hidePicker, this.actionPicker].forEach(picker => picker.dispose()));
 
 		this.hidePicker = new HidePicker(itemHeaderElem, player, {
 			changedEvent: () => this.player.rotationChangeEmitter,
@@ -228,7 +230,7 @@ class APLListItemPicker extends Input<Player<any>, APLListItem> {
 	}
 }
 
-function makeListItemWarnings(itemHeaderElem: HTMLElement, player: Player<any>, getWarnings: (player: Player<any>) => Array<string>) {
+function makeListItemWarnings(itemHeaderElem: HTMLElement, player: Player<any>, getWarnings: (player: Player<any>) => Array<string>): Disposable {
 	const warningsElem = ListPicker.makeActionElem('apl-warnings', 'fa-exclamation-triangle');
 	warningsElem.classList.add('warning', 'link-warning');
 	warningsElem.setAttribute('data-bs-html', 'true');
@@ -257,7 +259,7 @@ function makeListItemWarnings(itemHeaderElem: HTMLElement, player: Player<any>, 
 		}
 	};
 	updateWarnings();
-	player.currentStatsEmitter.on(updateWarnings);
+	return player.currentStatsEmitter.on(updateWarnings);
 }
 
 class HidePicker extends Input<Player<any>, boolean> {

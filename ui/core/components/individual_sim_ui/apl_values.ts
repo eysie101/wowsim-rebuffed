@@ -196,6 +196,7 @@ export class APLValuePicker extends Input<Player<any>, APLValue | undefined> {
 
 		this.currentKind = undefined;
 		this.valuePicker = null;
+		this.addOnDisposeCallback(() => [this.kindPicker, this.valuePicker].forEach(picker => picker?.dispose()));
 
 		this.init();
 	}
@@ -250,6 +251,7 @@ export class APLValuePicker extends Input<Player<any>, APLValue | undefined> {
 		this.currentKind = newKind;
 
 		if (this.valuePicker) {
+			this.valuePicker.dispose();
 			this.valuePicker.rootElem.remove();
 			this.valuePicker = null;
 		}

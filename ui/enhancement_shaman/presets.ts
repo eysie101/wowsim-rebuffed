@@ -31,6 +31,7 @@ import {
 } from '../core/proto/shaman.js';
 
 import * as PresetUtils from '../core/preset_utils.js';
+import { Player } from '../core/player.js';
 import { ENHANCEMENT_REACTION_TIME_MS as reactionTimeMs } from '../core/constants/other.js';
 import { FULL_DEBUFFS, FULL_INDIVIDUAL_BUFFS, FULL_PARTY_BUFFS, FULL_RAID_BUFFS } from '../core/constants/full_raid_buffs.js';
 
@@ -228,22 +229,34 @@ export const BUILDS_EYSIE_P2_SPELL: PresetUtils.PresetBuild<Spec.SpecEnhancement
 	rotation: gear.name.endsWith('(CT)') ? ROTATION_EYSIE_P2_SPELL_CT : ROTATION_EYSIE_P2_SPELL_DC,
 	specOptions: enhaSpellOptions, consumes: enhaSpellConsumes, ...enhaRaid,
 }));
-const [setup1DC, setup1CT] = [EYSIE_P2_SPELL_PRESETS[0], EYSIE_P2_SPELL_PRESETS[6]];
-export const BUILDS_EYSIE_P2_MW3: PresetUtils.PresetBuild<Spec.SpecEnhancementShaman>[] = [
-	{ gear: setup1DC, rotation: ROTATION_EYSIE_P2_MW3 },
-	{ gear: setup1CT, rotation: ROTATION_EYSIE_P2_MW3_CT },
-].map(build => ({
-	name: build.rotation.name, ...build, talents: EysieP2SpellTalents.data,
-	specOptions: enhaSpellOptions, consumes: enhaSpellConsumes, ...enhaRaid,
-}));
-export const BUILDS_EYSIE_P2_SPELL_AOE: PresetUtils.PresetBuild<Spec.SpecEnhancementShaman>[] = [
-	{ gear: setup1DC, rotation: ROTATION_EYSIE_P2_SPELL_AOE_DC },
-	{ gear: setup1CT, rotation: ROTATION_EYSIE_P2_SPELL_AOE_CT },
-].map(build => ({
-	name: build.rotation.name, ...build, talents: EysieP2SpellAoeTalents.data,
-	specOptions: enhaSpellOptions, consumes: enhaSpellConsumes, ...enhaRaid,
-	encounter: { ...enhaRaid.encounter, numTargets: 3 },
-}));
+import EnhaP1SpellMw3Apl from './apls/enha_p1_spell_mw3.apl.json';
+import EnhaP1SpellAoeApl from './apls/enha_p1_spell_aoe.apl.json';
+const hasTrinket = (name: string) => (player: Player<any>) => player.getGear().getTrinkets().some(trinket => trinket?.item.name == name);
+const spellGlyphs = EysieP2SpellTalents.data.glyphs!;
+const aoeGlyphs = EysieP2SpellAoeTalents.data.glyphs!;
+export const ROTATION_SETUPS_EYSIE: PresetUtils.PresetRotationSetup[] = [
+	{
+		name: 'EYSIE Spell', numTargets: 1, variants: [
+			{ rotation: ROTATION_ENHA_P1_SPELL, glyphs: spellGlyphs, useWhen: hasTrinket('Sundial of the Exiled') },
+			{ rotation: ROTATION_EYSIE_P2_SPELL_DC, glyphs: spellGlyphs, useWhen: hasTrinket('Dying Curse') },
+			{ rotation: ROTATION_EYSIE_P2_SPELL_CT, glyphs: spellGlyphs },
+		],
+	},
+	{
+		name: 'EYSIE No LvB hardcast, LB from MW3', numTargets: 1, variants: [
+			{ rotation: PresetUtils.makePresetAPLRotation('EYSIE P1 - No LvB hardcast, LB from MW3', EnhaP1SpellMw3Apl), glyphs: spellGlyphs, useWhen: hasTrinket('Sundial of the Exiled') },
+			{ rotation: ROTATION_EYSIE_P2_MW3, glyphs: spellGlyphs, useWhen: hasTrinket('Dying Curse') },
+			{ rotation: ROTATION_EYSIE_P2_MW3_CT, glyphs: spellGlyphs },
+		],
+	},
+	{
+		name: 'EYSIE Spell AoE', numTargets: 3, variants: [
+			{ rotation: PresetUtils.makePresetAPLRotation('EYSIE P1 Spell AoE', EnhaP1SpellAoeApl), glyphs: Glyphs.create({ ...aoeGlyphs, major2: ShamanMajorGlyph.GlyphOfFireNova, major3: ShamanMajorGlyph.GlyphOfStormstrike }), useWhen: hasTrinket('Sundial of the Exiled') },
+			{ rotation: ROTATION_EYSIE_P2_SPELL_AOE_DC, glyphs: aoeGlyphs, useWhen: hasTrinket('Dying Curse') },
+			{ rotation: ROTATION_EYSIE_P2_SPELL_AOE_CT, glyphs: aoeGlyphs },
+		],
+	},
+];
 
 import WowsimsP1Gear from './gear_sets/p1.gear.json';
 export const WOWSIMS_P1_GEAR = PresetUtils.makePresetGear('wowsims P1', WowsimsP1Gear);

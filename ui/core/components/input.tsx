@@ -57,10 +57,14 @@ export abstract class Input<ModObject, T, V = T> extends Component {
 		if (config.extraCssClasses) this.rootElem.classList.add(...config.extraCssClasses);
 		if (config.label) this.rootElem.appendChild(this.buildLabel(config));
 
-		config.changedEvent(this.modObject).on(eventID => {
+		const changeListener = config.changedEvent(this.modObject).on(eventID => {
+			if (this.disposed) {
+				return;
+			}
 			this.setInputValue(this.getSourceValue());
 			this.update();
 		});
+		this.addOnDisposeCallback(() => changeListener.dispose());
 	}
 
 	private buildLabel(config: InputConfig<ModObject, T, V>): JSX.Element {

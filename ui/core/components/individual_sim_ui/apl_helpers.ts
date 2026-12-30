@@ -274,7 +274,10 @@ export class APLActionIDPicker extends DropdownPicker<Player<any>, ActionID, Act
 			}
 		};
 		updateValues();
-		TypedEvent.onAny([player.sim.unitMetadataEmitter, player.rotationChangeEmitter]).on(updateValues);
+		const updateEmitter = new TypedEvent<void>();
+		updateEmitter.on(updateValues);
+		const listeners = [player.sim.unitMetadataEmitter, player.rotationChangeEmitter].map(emitter => emitter.on(eventID => updateEmitter.emit(eventID)));
+		this.addOnDisposeCallback(() => listeners.forEach(listener => listener.dispose()));
 	}
 }
 
@@ -346,7 +349,8 @@ export class APLUnitPicker extends UnitPicker<Player<any>> {
 		this.rootElem.classList.add('apl-unit-picker');
 
 		this.updateValues();
-		player.sim.unitMetadataEmitter.on(() => this.updateValues());
+		const listener = player.sim.unitMetadataEmitter.on(() => this.updateValues());
+		this.addOnDisposeCallback(() => listener.dispose());
 	}
 
 	private static refToValue(ref: UnitReference | undefined, thisPlayer: Player<any>, targetUI: boolean | undefined): UnitValue {
@@ -467,6 +471,7 @@ export class APLPickerBuilder<T> extends Input<Player<any>, T> {
 		this.config = config;
 
 		this.fieldPickers = config.fields.map(fieldConfig => APLPickerBuilder.makeFieldPicker(this, fieldConfig));
+		this.addOnDisposeCallback(() => this.fieldPickers.forEach(field => field.picker.dispose()));
 
 		this.init();
 	}

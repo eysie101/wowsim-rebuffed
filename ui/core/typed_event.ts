@@ -96,7 +96,7 @@ export class TypedEvent<T> {
 	}
 
 	private fireEventInternal(eventID: EventID, event: T) {
-		this.listeners.forEach(listener => listener(eventID, event));
+		this.listeners.slice().forEach(listener => listener(eventID, event));
 	}
 
 	// Executes the provided callback while all TypedEvents are frozen.

@@ -158,6 +158,7 @@ export class APLActionPicker extends Input<Player<any>, APLAction> {
 
 		this.currentKind = undefined;
 		this.actionPicker = null;
+		this.addOnDisposeCallback(() => [this.conditionPicker, this.kindPicker, this.actionPicker].forEach(picker => picker?.dispose()));
 
 		this.init();
 	}
@@ -215,6 +216,7 @@ export class APLActionPicker extends Input<Player<any>, APLAction> {
 		this.currentKind = newActionKind;
 
 		if (this.actionPicker) {
+			this.actionPicker.dispose();
 			this.actionPicker.rootElem.remove();
 			this.actionPicker = null;
 		}

@@ -58,6 +58,8 @@ export class DropdownPicker<ModObject, T, V = T> extends Input<ModObject, T, V> 
 		this.listElem.classList.add('dropdown-picker-list', 'dropdown-menu');
 		this.rootElem.appendChild(this.listElem);
 
+		this.addOnDisposeCallback(() => this.listElem.querySelectorAll('.dropdown-item').forEach(elem => Tooltip.getInstance(elem)?.dispose()));
+
 		this.buildDropdown(this.valueConfigs);
 		this.init();
 	}

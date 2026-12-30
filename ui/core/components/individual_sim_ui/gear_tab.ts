@@ -4,7 +4,7 @@ import { EventID, TypedEvent } from "../../typed_event";
 
 import { EquipmentSpec, Spec, UnitStats } from "../../proto/common";
 import { SavedGearSet } from "../../proto/ui";
-import { PresetBuild } from "../../preset_utils";
+import { PresetBuild, PresetRotationSetup } from "../../preset_utils";
 import { Stats } from "../../proto_utils/stats";
 
 import { GearPicker } from "../gear_picker";
@@ -38,6 +38,7 @@ export class GearTab extends SimTab {
 		this.buildGearPickers();
 		this.buildGemSummary();
 		this.buildPresetBuildPicker();
+		this.buildRotationSetupPicker();
 		this.buildSavedGearsetPicker();
 	}
 
@@ -69,6 +70,30 @@ export class GearTab extends SimTab {
 				});
 			});
 		});
+	}
+
+	private buildRotationSetupPicker() {
+		const setups = this.simUI.individualConfig.presets.rotationSetups || [];
+		if (setups.length == 0 || this.simUI.isWithinRaidSim) {
+			return;
+		}
+		const setupsManager = new SavedDataManager<IndividualSimUI<any>, PresetRotationSetup>(this.rightPanel, this.simUI, {
+			header: { title: "Rotations" },
+			label: 'Rotation',
+			presetsOnly: true,
+			storageKey: '',
+			getData: () => setups[0],
+			setData: (eventID: EventID, simUI: IndividualSimUI<any>, setup: PresetRotationSetup) => simUI.applyRotationSetup(eventID, setup),
+			changeEmitters: [this.simUI.changeEmitter, this.simUI.player.changeEmitter],
+			equals: (setup: PresetRotationSetup) => this.simUI.matchesRotationSetup(setup),
+			toJson: (setup: PresetRotationSetup) => setup.name,
+			fromJson: (_obj: any) => setups[0],
+		});
+
+		this.simUI.sim.waitForInit().then(() => {
+			setups.forEach(setup => setupsManager.addSavedData({ name: setup.name, isPreset: true, data: setup }));
+		});
+		this.simUI.player.gearChangeEmitter.on(() => this.simUI.fitRotationToGear(TypedEvent.nextEventID()));
 	}
 
 	private buildGearPickers() {
