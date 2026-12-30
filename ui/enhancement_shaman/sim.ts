@@ -168,6 +168,7 @@ const SPEC_CONFIG = registerSpecConfig(Spec.SpecEnhancementShaman, {
 			Presets.ROTATION_EYSIE_P2_SPELL_DC,
 			Presets.ROTATION_EYSIE_P2_SPELL_CT,
 			Presets.ROTATION_EYSIE_P2_MW3,
+			Presets.ROTATION_EYSIE_P2_MW3_CT,
 			Presets.ROTATION_WOWSIMS_P1_SPELL,
 			Presets.ROTATION_WOWSIMS_P1_WF,
 		],

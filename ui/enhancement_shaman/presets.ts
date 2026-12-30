@@ -69,6 +69,8 @@ import EysieP2SpellCTApl from './apls/eysie_p2_spell_ct.apl.json';
 export const ROTATION_EYSIE_P2_SPELL_CT = PresetUtils.makePresetAPLRotation('EYSIE P2 Spell (CT)', EysieP2SpellCTApl);
 import EysieP2Mw3Apl from './apls/eysie_p2_mw3.apl.json';
 export const ROTATION_EYSIE_P2_MW3 = PresetUtils.makePresetAPLRotation('EYSIE P2 - No LvB hardcast, LB from MW3', EysieP2Mw3Apl);
+import EysieP2Mw3CTApl from './apls/eysie_p2_mw3_ct.apl.json';
+export const ROTATION_EYSIE_P2_MW3_CT = PresetUtils.makePresetAPLRotation('EYSIE P2 - No LvB hardcast, LB from MW3 (CT)', EysieP2Mw3CTApl);
 
 import WowsimsP1SpellApl from './apls/default_ft.apl.json';
 export const ROTATION_WOWSIMS_P1_SPELL = PresetUtils.makePresetAPLRotation('wowsims P1 Spell', WowsimsP1SpellApl);
