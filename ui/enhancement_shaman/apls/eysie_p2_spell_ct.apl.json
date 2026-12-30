@@ -14,6 +14,20 @@
 					"val": "-3s"
 				}
 			}
+		},
+		{
+			"action": {
+				"castSpell": {
+					"spellId": {
+						"spellId": 51533
+					}
+				}
+			},
+			"doAtValue": {
+				"const": {
+					"val": "-1.5s"
+				}
+			}
 		}
 	],
 	"priorityList": [

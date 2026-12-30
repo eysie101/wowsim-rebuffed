@@ -71,6 +71,10 @@ import EysieP2Mw3Apl from './apls/eysie_p2_mw3.apl.json';
 export const ROTATION_EYSIE_P2_MW3 = PresetUtils.makePresetAPLRotation('EYSIE P2 - No LvB hardcast, LB from MW3', EysieP2Mw3Apl);
 import EysieP2Mw3CTApl from './apls/eysie_p2_mw3_ct.apl.json';
 export const ROTATION_EYSIE_P2_MW3_CT = PresetUtils.makePresetAPLRotation('EYSIE P2 - No LvB hardcast, LB from MW3 (CT)', EysieP2Mw3CTApl);
+import EysieP2SpellAoeApl from './apls/eysie_p2_spell_aoe.apl.json';
+export const ROTATION_EYSIE_P2_SPELL_AOE_DC = PresetUtils.makePresetAPLRotation('EYSIE P2 Spell AoE (DC)', EysieP2SpellAoeApl);
+import EysieP2SpellAoeCTApl from './apls/eysie_p2_spell_aoe_ct.apl.json';
+export const ROTATION_EYSIE_P2_SPELL_AOE_CT = PresetUtils.makePresetAPLRotation('EYSIE P2 Spell AoE (CT)', EysieP2SpellAoeCTApl);
 
 import WowsimsP1SpellApl from './apls/default_ft.apl.json';
 export const ROTATION_WOWSIMS_P1_SPELL = PresetUtils.makePresetAPLRotation('wowsims P1 Spell', WowsimsP1SpellApl);
@@ -114,6 +118,18 @@ export const EysieP2SpellTalents = {
 			major2: ShamanMajorGlyph.GlyphOfLava,
 			major3: ShamanMajorGlyph.GlyphOfStormstrike,
 			//minor glyphs dont affect damage done, all convenience/QoL
+		})
+	}),
+};
+
+export const EysieP2SpellAoeTalents = {
+	name: 'EYSIE P2 Spell AoE',
+	data: SavedTalents.create({
+		talentsString: EysieP2SpellTalents.data.talentsString,
+		glyphs: Glyphs.create({
+			major1: ShamanMajorGlyph.GlyphOfFlametongueWeapon,
+			major2: ShamanMajorGlyph.GlyphOfLava,
+			major3: ShamanMajorGlyph.GlyphOfFireNova,
 		})
 	}),
 };
@@ -212,10 +228,22 @@ export const BUILDS_EYSIE_P2_SPELL: PresetUtils.PresetBuild<Spec.SpecEnhancement
 	rotation: gear.name.endsWith('(CT)') ? ROTATION_EYSIE_P2_SPELL_CT : ROTATION_EYSIE_P2_SPELL_DC,
 	specOptions: enhaSpellOptions, consumes: enhaSpellConsumes, ...enhaRaid,
 }));
-export const BUILD_EYSIE_P2_MW3: PresetUtils.PresetBuild<Spec.SpecEnhancementShaman> = {
-	name: 'EYSIE P2 - No LvB hardcast, LB from MW3', gear: EYSIE_P2_SPELL_PRESETS[0], talents: EysieP2SpellTalents.data, rotation: ROTATION_EYSIE_P2_MW3,
+const [setup1DC, setup1CT] = [EYSIE_P2_SPELL_PRESETS[0], EYSIE_P2_SPELL_PRESETS[6]];
+export const BUILDS_EYSIE_P2_MW3: PresetUtils.PresetBuild<Spec.SpecEnhancementShaman>[] = [
+	{ gear: setup1DC, rotation: ROTATION_EYSIE_P2_MW3 },
+	{ gear: setup1CT, rotation: ROTATION_EYSIE_P2_MW3_CT },
+].map(build => ({
+	name: build.rotation.name, ...build, talents: EysieP2SpellTalents.data,
 	specOptions: enhaSpellOptions, consumes: enhaSpellConsumes, ...enhaRaid,
-};
+}));
+export const BUILDS_EYSIE_P2_SPELL_AOE: PresetUtils.PresetBuild<Spec.SpecEnhancementShaman>[] = [
+	{ gear: setup1DC, rotation: ROTATION_EYSIE_P2_SPELL_AOE_DC },
+	{ gear: setup1CT, rotation: ROTATION_EYSIE_P2_SPELL_AOE_CT },
+].map(build => ({
+	name: build.rotation.name, ...build, talents: EysieP2SpellAoeTalents.data,
+	specOptions: enhaSpellOptions, consumes: enhaSpellConsumes, ...enhaRaid,
+	encounter: { ...enhaRaid.encounter, numTargets: 3 },
+}));
 
 import WowsimsP1Gear from './gear_sets/p1.gear.json';
 export const WOWSIMS_P1_GEAR = PresetUtils.makePresetGear('wowsims P1', WowsimsP1Gear);
