@@ -1,6 +1,10 @@
 package core
 
-import "testing"
+import (
+	"testing"
+
+	"github.com/wowsims/wotlk/sim/core/stats"
+)
 
 // Archlich Seal (Whitemane 2026-12-03): each upgrade stage of a Naxxramas, Sartharion or Malygos Heroic trinket
 // or relic is its base item at a higher amount. The database links stage n of a base to that base with an effect
@@ -54,4 +58,38 @@ func TestWhitemaneArchlichSealEffectAmounts(t *testing.T) {
 		}
 	}
 	t.Logf("%d base amounts checked at 5 stages each", len(rows))
+}
+
+// An upgrade stage has every stat of its base item. Until 2026-12-29 the server sent the stages of Chestguard of
+// the Recluse without attack power.
+func TestWhitemaneUpgradeStats(t *testing.T) {
+	checked := 0
+	for id, item := range ItemsByID {
+		if id < 1400000 || id >= 1500000 || item.ID == item.RealID() {
+			continue
+		}
+		base, ok := ItemsByID[item.ID]
+		if !ok || base.Name != item.Name {
+			continue
+		}
+		checked++
+		for stat, v := range base.Stats {
+			if v != 0 && item.Stats[stat] == 0 {
+				t.Errorf("%s (%d): no stat %d, its base item %d has %v", item.Name, id, stat, item.ID, v)
+			}
+		}
+	}
+	if checked < 1700 {
+		t.Errorf("only %d upgrade stages checked", checked)
+	}
+	for i, want := range [5]float64{246, 260, 277, 293, 313} {
+		id := int32(1402105 + i)
+		if got := ItemsByID[id].Stats[stats.AttackPower]; got != want {
+			t.Errorf("Chestguard of the Recluse stage %d (%d): %v attack power, want %v", i+1, id, got, want)
+		}
+		if got := ItemsByID[id].Stats[stats.RangedAttackPower]; got != want {
+			t.Errorf("Chestguard of the Recluse stage %d (%d): %v ranged attack power, want %v", i+1, id, got, want)
+		}
+	}
+	t.Logf("%d upgrade stages checked", checked)
 }
